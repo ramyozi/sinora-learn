@@ -15,6 +15,7 @@ import { MEDICAL_WORDS } from './medical';
 import { NUMBERS_WORDS } from './numbers';
 import { HSK1_WORDS } from './hsk1';
 import { HSK2_WORDS } from './hsk2';
+import { HSK3_WORDS } from './hsk3';
 
 /**
  * Tous les mots Sinora, agrégés depuis les modules thématiques.
@@ -39,6 +40,7 @@ export const SEED_WORDS: Word[] = [
   ...NUMBERS_WORDS,
   ...HSK1_WORDS,
   ...HSK2_WORDS,
+  ...HSK3_WORDS,
 ];
 
 export const WORDS_BY_ID: Record<string, Word> = Object.fromEntries(
@@ -78,4 +80,5 @@ export {
   NUMBERS_WORDS,
   HSK1_WORDS,
   HSK2_WORDS,
+  HSK3_WORDS,
 };
