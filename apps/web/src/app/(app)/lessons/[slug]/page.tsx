@@ -142,7 +142,7 @@ export default function LessonRunner({ params }: { params: Promise<{ slug: strin
 
   return (
     <div className="mx-auto flex min-h-[100dvh] w-full max-w-xl flex-col px-5 pt-[calc(var(--safe-top)+1rem)] pb-[calc(var(--safe-bottom)+1.25rem)] md:px-0 md:py-10">
-      <header className="mb-4 flex items-center gap-3">
+      <header className="mb-3 flex items-center gap-3">
         <Button variant="outline" size="icon" onClick={() => router.back()} aria-label="Quitter">
           <X size={18} />
         </Button>
@@ -150,6 +150,10 @@ export default function LessonRunner({ params }: { params: Promise<{ slug: strin
           <Progress value={progressValue} max={total} tone="primary" />
         </div>
       </header>
+
+      {stage.kind !== 'intro' && stage.kind !== 'result' && lesson!.mission && (
+        <MissionBanner mission={lesson!.mission} />
+      )}
 
       <motion.div
         key={stageKey(stage)}
@@ -161,7 +165,6 @@ export default function LessonRunner({ params }: { params: Promise<{ slug: strin
         {stage.kind === 'intro' && (
           <IntroStage lesson={lesson!} onStart={startLesson} wordCount={words.length} />
         )}
-        {false && <RiveMascotte mood="idle" />}
         {stage.kind === 'flash' && words[stage.index] && (
           <FlashStage
             word={words[stage.index]!}
@@ -234,6 +237,20 @@ function buildLessonQuiz(words: Word[], mode: QuizMode): QuizQuestion[] {
   })();
 
   return buildQuiz({ words, count: QUIZ_COUNT, strategy });
+}
+
+function MissionBanner({ mission }: { mission: string }) {
+  return (
+    <div className="mb-3 flex items-start gap-3 rounded-lg border border-primary/30 bg-primary/5 px-3 py-2">
+      <span className="mt-0.5 flex h-5 w-5 flex-none items-center justify-center rounded-full bg-primary text-[10px] font-bold text-primary-foreground">
+        !
+      </span>
+      <div className="min-w-0 flex-1">
+        <p className="text-[10px] font-semibold uppercase tracking-wider text-primary">Mission</p>
+        <p className="text-sm font-medium text-foreground">{mission}</p>
+      </div>
+    </div>
+  );
 }
 
 function IntroStage({
