@@ -12,7 +12,7 @@ import {
 import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
-import { WritingPad } from '@/components/writing';
+import { WritingPad, CharacterComposition } from '@/components/writing';
 import { HanziText, SpeakButton } from '@/components/tts';
 
 export default function CharacterWritingPage({ params }: { params: Promise<{ hanzi: string }> }) {
@@ -64,6 +64,12 @@ export default function CharacterWritingPage({ params }: { params: Promise<{ han
       </Card>
 
       <WritingPad character={character} onScore={handleScore} />
+
+      {card.components && card.components.length > 0 && (
+        <Card className="mt-5 p-4">
+          <CharacterComposition components={card.components} />
+        </Card>
+      )}
 
       {recorded && (
         <Card className="mt-5 p-4">
