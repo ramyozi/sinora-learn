@@ -126,6 +126,53 @@ export const LESSONS: Lesson[] = [
     companionId: 'yuan',
     background: 'street',
   },
+  {
+    id: 'metro-ticket',
+    slug: 'acheter-billet-metro',
+    title: 'Acheter un billet de metro',
+    subtitle: 'Lignes, stations, codes QR',
+    category: 'metro',
+    difficulty: 'easy',
+    description:
+      'Les mots du metro chinois. De la borne au tourniquet, comprendre les annonces et trouver ton chemin.',
+    icon: 'transport',
+    tone: 'accent',
+    xpReward: 45,
+    wordIds: [
+      'm-line',
+      'm-transfer',
+      'm-direction',
+      'm-exit',
+      'm-card',
+      'm-qrcode',
+      'wp-scan',
+      'm-nextstop',
+    ],
+    mission: 'Trouver ta ligne, scanner ton QR, descendre a la bonne station',
+    sceneIntro:
+      "Hall d'une station de metro a Shanghai. Lumiere blanche, annonces vocales. Yuán te tend son telephone : il faut savoir lire la signaletique avant de scanner ton billet.",
+    companionId: 'yuan',
+    background: 'metro',
+  },
+  {
+    id: 'tea-choice',
+    slug: 'choisir-le-the',
+    title: 'Choisir un the',
+    subtitle: 'Vert, rouge, oolong, fleurs',
+    category: 'restaurant',
+    difficulty: 'easy',
+    xpReward: 45,
+    description:
+      'Reconnaitre les grandes familles de the chinois et savoir demander ce que tu veux gouter.',
+    icon: 'tea',
+    tone: 'accent',
+    wordIds: ['r-tea', 'r-hot', 'r-cold', 'r-sweet', 'r-thisone', 'p-howmuch', 'g-thanks'],
+    mission: 'Demander un the precis et le commander chaud ou froid',
+    sceneIntro:
+      "Comptoir de la maison de the de Mme Liu. Boites en bois alignees, petits noms calligraphies. Elle t'attend, sourit. Tu peux dire 'ce the la' ou nommer la couleur. Les deux marchent.",
+    companionId: 'liu',
+    background: 'teahouse',
+  },
 ];
 
 export const LESSON_BY_ID: Record<string, Lesson> = Object.fromEntries(
