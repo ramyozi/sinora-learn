@@ -33,6 +33,7 @@ import { HanziText, SpeakButton } from '@/components/tts';
 import { WritingPad } from '@/components/writing';
 import { CharacterPortrait } from '@/components/characters';
 import { Hero } from '@/components/visual';
+import { backgroundTone, backgroundFlavor } from '@/lib/lesson-background';
 import {
   ToneIdQuestionView,
   FillBlankQuestionView,
@@ -264,6 +265,8 @@ function IntroStage({
 }) {
   const companionId = (lesson.companionId ?? 'mei') as CharacterId;
   const companion = CHARACTER_BY_ID[companionId];
+  const tone = backgroundTone(lesson.background);
+  const decorFlavor = backgroundFlavor(lesson.background);
 
   return (
     <div className="flex flex-1 flex-col justify-between gap-5 pt-2">
@@ -272,7 +275,7 @@ function IntroStage({
           eyebrow={lesson.mission ? 'Mission' : 'Lecon'}
           title={lesson.title}
           subtitle={lesson.mission ?? lesson.subtitle}
-          tone="primary"
+          tone={tone}
           slot={
             companion ? (
               <CharacterPortrait character={companion} size={92} animated mood="happy" />
@@ -302,6 +305,9 @@ function IntroStage({
             <p className="mt-2 text-base leading-relaxed text-foreground">
               {lesson.sceneIntro}
             </p>
+            {decorFlavor && (
+              <p className="mt-2 text-xs italic text-muted-foreground">{decorFlavor}</p>
+            )}
           </Card>
         )}
 
