@@ -16,7 +16,14 @@ import {
   type QuizStrategy,
   type WritingScoreSummary,
 } from '@sinora-learn/core';
-import { LESSON_BY_SLUG, wordsByIds, type Word } from '@sinora-learn/content';
+import {
+  LESSON_BY_SLUG,
+  CHARACTER_BY_ID,
+  wordsByIds,
+  type CharacterId,
+  type Lesson,
+  type Word,
+} from '@sinora-learn/content';
 import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
 import { Progress } from '@/components/ui/progress';
@@ -24,6 +31,8 @@ import { AppIcon, type IconName } from '@/components/ui/app-icon';
 import { RiveMascotte } from '@/components/rive/RiveMascotte';
 import { HanziText, SpeakButton } from '@/components/tts';
 import { WritingPad } from '@/components/writing';
+import { CharacterPortrait } from '@/components/characters';
+import { Hero } from '@/components/visual';
 import {
   ToneIdQuestionView,
   FillBlankQuestionView,
@@ -152,6 +161,7 @@ export default function LessonRunner({ params }: { params: Promise<{ slug: strin
         {stage.kind === 'intro' && (
           <IntroStage lesson={lesson!} onStart={startLesson} wordCount={words.length} />
         )}
+        {false && <RiveMascotte mood="idle" />}
         {stage.kind === 'flash' && words[stage.index] && (
           <FlashStage
             word={words[stage.index]!}
@@ -231,28 +241,67 @@ function IntroStage({
   wordCount,
   onStart,
 }: {
-  lesson: { title: string; subtitle: string; icon: string; description: string; xpReward: number };
+  lesson: Lesson;
   wordCount: number;
   onStart: () => void;
 }) {
+  const companionId = (lesson.companionId ?? 'mei') as CharacterId;
+  const companion = CHARACTER_BY_ID[companionId];
+
   return (
-    <div className="flex flex-1 flex-col justify-between gap-6 pt-6">
-      <div className="flex flex-col items-center gap-5 text-center">
-        <RiveMascotte mood="happy" size={160} />
-        <div className="flex flex-col items-center gap-2">
-          <span className="flex h-14 w-14 items-center justify-center rounded-2xl bg-primary/10 text-primary">
-            <AppIcon name={lesson.icon as IconName} size={28} />
-          </span>
-          <h1 className="display-text text-3xl font-bold text-foreground">{lesson.title}</h1>
-          <p className="text-sm text-muted-foreground">{lesson.subtitle}</p>
-        </div>
-        <p className="text-base text-foreground">{lesson.description}</p>
-        <p className="text-sm text-muted-foreground">
-          {wordCount} mots à découvrir · {lesson.xpReward} XP en jeu
-        </p>
+    <div className="flex flex-1 flex-col justify-between gap-5 pt-2">
+      <div className="flex flex-col gap-4">
+        <Hero
+          eyebrow={lesson.mission ? 'Mission' : 'Lecon'}
+          title={lesson.title}
+          subtitle={lesson.mission ?? lesson.subtitle}
+          tone="primary"
+          slot={
+            companion ? (
+              <CharacterPortrait character={companion} size={92} animated mood="happy" />
+            ) : (
+              <RiveMascotte mood="happy" size={88} withShadow={false} />
+            )
+          }
+        >
+          <div className="mt-2 flex flex-wrap items-center gap-2 text-xs text-primary-foreground/85">
+            <span>{wordCount} mots</span>
+            <span aria-hidden>·</span>
+            <span>+{lesson.xpReward} XP</span>
+            {companion && (
+              <>
+                <span aria-hidden>·</span>
+                <span>avec {companion.name.translation}</span>
+              </>
+            )}
+          </div>
+        </Hero>
+
+        {lesson.sceneIntro && (
+          <Card className="border-l-4 border-l-primary bg-muted/30 p-5">
+            <p className="text-[10px] font-semibold uppercase tracking-wider text-primary">
+              Scene
+            </p>
+            <p className="mt-2 text-base leading-relaxed text-foreground">
+              {lesson.sceneIntro}
+            </p>
+          </Card>
+        )}
+
+        <Card className="p-4">
+          <p className="text-[10px] font-semibold uppercase tracking-wider text-muted-foreground">
+            Brief
+          </p>
+          <div className="mt-2 flex items-center gap-3">
+            <span className="flex h-10 w-10 items-center justify-center rounded-lg bg-primary/10 text-primary">
+              <AppIcon name={lesson.icon as IconName} size={18} />
+            </span>
+            <p className="flex-1 text-sm text-foreground">{lesson.description}</p>
+          </div>
+        </Card>
       </div>
       <Button size="lg" block onClick={onStart}>
-        Commencer
+        Entrer dans la scene
       </Button>
     </div>
   );
