@@ -55,6 +55,8 @@ export {
   emergencyCallStory,
   didiCallStory,
   wechatAddStory,
+  streetFoodStory,
+  shoppingClothesStory,
   type Story,
   type StoryNode,
   type StoryChoice,

@@ -10,4 +10,6 @@ export { pharmacyVisitStory } from './stories/pharmacy-visit';
 export { emergencyCallStory } from './stories/emergency-call';
 export { didiCallStory } from './stories/didi-call';
 export { wechatAddStory } from './stories/wechat-add';
+export { streetFoodStory } from './stories/street-food';
+export { shoppingClothesStory } from './stories/shopping-clothes';
 export type { Story, StoryNode, StoryChoice, StoryLine, SpeakerSide } from './story-types';
