@@ -155,6 +155,37 @@ export const HSK1_WORDS: Word[] = [
   { id: 'hsk1-front', hanzi: '前', pinyin: 'qián', translation: 'devant', category: 'directions', difficulty: 'easy', hsk: 1, tonePattern: [2] },
   { id: 'hsk1-back', hanzi: '后', pinyin: 'hòu', translation: 'derrière', category: 'directions', difficulty: 'easy', hsk: 1, tonePattern: [4], similarTo: ['hsk1-front'] },
   { id: 'hsk1-inside', hanzi: '里', pinyin: 'lǐ', translation: 'dedans', category: 'directions', difficulty: 'easy', hsk: 1, tonePattern: [3] },
+
+  // Verbes additionnels HSK1
+  { id: 'hsk1-rain', hanzi: '下雨', pinyin: 'xià yǔ', translation: 'pleuvoir', category: 'lifestyle', difficulty: 'easy', hsk: 1, tonePattern: [4, 3] },
+  { id: 'hsk1-watch-movie', hanzi: '看电影', pinyin: 'kàn diànyǐng', translation: 'regarder un film', category: 'lifestyle', difficulty: 'easy', hsk: 1, tonePattern: [4, 4, 3] },
+  { id: 'hsk1-speak-chinese', hanzi: '说汉语', pinyin: 'shuō Hànyǔ', translation: 'parler chinois', category: 'social', difficulty: 'easy', hsk: 1, tonePattern: [1, 4, 3] },
+  { id: 'hsk1-write-char', hanzi: '写字', pinyin: 'xiě zì', translation: 'ecrire des caracteres', category: 'social', difficulty: 'easy', hsk: 1, tonePattern: [3, 4] },
+  { id: 'hsk1-listen', hanzi: '听', pinyin: 'tīng', translation: 'ecouter', category: 'social', difficulty: 'starter', hsk: 1, tonePattern: [1] },
+  { id: 'hsk1-call', hanzi: '打', pinyin: 'dǎ', translation: 'frapper, faire (un appel)', category: 'social', difficulty: 'easy', hsk: 1, tonePattern: [3] },
+
+  // Temps additionnels HSK1
+  { id: 'hsk1-time-q', hanzi: '什么时候', pinyin: 'shénme shíhou', translation: 'quand ?', category: 'time', difficulty: 'easy', hsk: 1, tonePattern: [2, 5, 2, 5] },
+  { id: 'hsk1-oclock-2', hanzi: '两点', pinyin: 'liǎng diǎn', translation: 'deux heures', category: 'time', difficulty: 'easy', hsk: 1, tonePattern: [3, 3] },
+  { id: 'hsk1-quarter', hanzi: '一刻', pinyin: 'yí kè', translation: 'un quart', category: 'time', difficulty: 'medium', hsk: 1, tonePattern: [2, 4] },
+  { id: 'hsk1-half-hour', hanzi: '半', pinyin: 'bàn', translation: 'demi', category: 'time', difficulty: 'easy', hsk: 1, tonePattern: [4] },
+
+  // Adjectifs supplementaires HSK1
+  { id: 'hsk1-cold', hanzi: '冷', pinyin: 'lěng', translation: 'froid', category: 'lifestyle', difficulty: 'easy', hsk: 1, tonePattern: [3] },
+  { id: 'hsk1-hot', hanzi: '热', pinyin: 'rè', translation: 'chaud', category: 'lifestyle', difficulty: 'easy', hsk: 1, tonePattern: [4], similarTo: ['hsk1-cold'] },
+
+  // Mesures complementaires
+  { id: 'hsk1-cup-meas', hanzi: '杯', pinyin: 'bēi', translation: 'classificateur (boisson)', category: 'restaurant', difficulty: 'easy', hsk: 1, tonePattern: [1] },
+  { id: 'hsk1-yuan-meas', hanzi: '块', pinyin: 'kuài', translation: 'classificateur (yuan oral)', category: 'payment', difficulty: 'easy', hsk: 1, tonePattern: [4] },
+
+  // Lieux supplementaires
+  { id: 'hsk1-bookshop', hanzi: '书店', pinyin: 'shūdiàn', translation: 'librairie', category: 'shopping', difficulty: 'easy', hsk: 1, tonePattern: [1, 4] },
+  { id: 'hsk1-bank', hanzi: '银行', pinyin: 'yínháng', translation: 'banque', category: 'payment', difficulty: 'easy', hsk: 1, tonePattern: [2, 2] },
+  { id: 'hsk1-toilet-room', hanzi: '洗手间', pinyin: 'xǐshǒujiān', translation: 'toilettes (formel)', category: 'directions', difficulty: 'easy', hsk: 1, tonePattern: [3, 3, 1] },
+
+  // Phrases types HSK1
+  { id: 'hsk1-thanks-you', hanzi: '谢谢你', pinyin: 'xièxie nǐ', translation: 'merci a toi', category: 'social', difficulty: 'starter', hsk: 1, tonePattern: [4, 5, 3] },
+  { id: 'hsk1-no-need', hanzi: '不用', pinyin: 'bú yòng', translation: 'pas besoin', category: 'social', difficulty: 'easy', hsk: 1, tonePattern: [2, 4] },
 ];
 
 export const HSK1_BY_ID: Record<string, Word> = Object.fromEntries(
