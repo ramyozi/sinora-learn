@@ -3,6 +3,7 @@ export type {
   WordCategory,
   Difficulty,
   Lesson,
+  LessonBackground,
   DialogueScene,
   CultureCard,
   CultureCategory,

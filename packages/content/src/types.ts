@@ -124,6 +124,16 @@ export interface Word {
 
 export type LessonTone = 'primary' | 'accent' | 'success' | 'muted';
 
+export type LessonBackground =
+  | 'teahouse'
+  | 'street'
+  | 'metro'
+  | 'market'
+  | 'hotel'
+  | 'park'
+  | 'office'
+  | 'restaurant';
+
 export interface Lesson {
   id: string;
   slug: string;
@@ -138,6 +148,14 @@ export interface Lesson {
   xpReward: number;
   /** V2 : leçon liée à un niveau HSK pour les paths. */
   hsk?: HskLevel;
+  /** V2 : objectif court et concret de la lecon. */
+  mission?: string;
+  /** V2 : intro narrative pour planter la scene. */
+  sceneIntro?: string;
+  /** V2 : personnage compagnon qui accompagne la lecon. Defaut mei. */
+  companionId?: string;
+  /** V2 : decor associe pour palette visuelle. */
+  background?: LessonBackground;
 }
 
 export interface DialogueScene {

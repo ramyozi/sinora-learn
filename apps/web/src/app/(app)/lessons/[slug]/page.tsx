@@ -16,7 +16,14 @@ import {
   type QuizStrategy,
   type WritingScoreSummary,
 } from '@sinora-learn/core';
-import { LESSON_BY_SLUG, wordsByIds, type Word } from '@sinora-learn/content';
+import {
+  LESSON_BY_SLUG,
+  CHARACTER_BY_ID,
+  wordsByIds,
+  type CharacterId,
+  type Lesson,
+  type Word,
+} from '@sinora-learn/content';
 import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
 import { Progress } from '@/components/ui/progress';
@@ -24,6 +31,9 @@ import { AppIcon, type IconName } from '@/components/ui/app-icon';
 import { RiveMascotte } from '@/components/rive/RiveMascotte';
 import { HanziText, SpeakButton } from '@/components/tts';
 import { WritingPad } from '@/components/writing';
+import { CharacterPortrait } from '@/components/characters';
+import { Hero } from '@/components/visual';
+import { backgroundTone, backgroundFlavor } from '@/lib/lesson-background';
 import {
   ToneIdQuestionView,
   FillBlankQuestionView,
@@ -133,7 +143,7 @@ export default function LessonRunner({ params }: { params: Promise<{ slug: strin
 
   return (
     <div className="mx-auto flex min-h-[100dvh] w-full max-w-xl flex-col px-5 pt-[calc(var(--safe-top)+1rem)] pb-[calc(var(--safe-bottom)+1.25rem)] md:px-0 md:py-10">
-      <header className="mb-4 flex items-center gap-3">
+      <header className="mb-3 flex items-center gap-3">
         <Button variant="outline" size="icon" onClick={() => router.back()} aria-label="Quitter">
           <X size={18} />
         </Button>
@@ -141,6 +151,10 @@ export default function LessonRunner({ params }: { params: Promise<{ slug: strin
           <Progress value={progressValue} max={total} tone="primary" />
         </div>
       </header>
+
+      {stage.kind !== 'intro' && stage.kind !== 'result' && lesson!.mission && (
+        <MissionBanner mission={lesson!.mission} />
+      )}
 
       <motion.div
         key={stageKey(stage)}
@@ -226,33 +240,91 @@ function buildLessonQuiz(words: Word[], mode: QuizMode): QuizQuestion[] {
   return buildQuiz({ words, count: QUIZ_COUNT, strategy });
 }
 
+function MissionBanner({ mission }: { mission: string }) {
+  return (
+    <div className="mb-3 flex items-start gap-3 rounded-lg border border-primary/30 bg-primary/5 px-3 py-2">
+      <span className="mt-0.5 flex h-5 w-5 flex-none items-center justify-center rounded-full bg-primary text-[10px] font-bold text-primary-foreground">
+        !
+      </span>
+      <div className="min-w-0 flex-1">
+        <p className="text-[10px] font-semibold uppercase tracking-wider text-primary">Mission</p>
+        <p className="text-sm font-medium text-foreground">{mission}</p>
+      </div>
+    </div>
+  );
+}
+
 function IntroStage({
   lesson,
   wordCount,
   onStart,
 }: {
-  lesson: { title: string; subtitle: string; icon: string; description: string; xpReward: number };
+  lesson: Lesson;
   wordCount: number;
   onStart: () => void;
 }) {
+  const companionId = (lesson.companionId ?? 'mei') as CharacterId;
+  const companion = CHARACTER_BY_ID[companionId];
+  const tone = backgroundTone(lesson.background);
+  const decorFlavor = backgroundFlavor(lesson.background);
+
   return (
-    <div className="flex flex-1 flex-col justify-between gap-6 pt-6">
-      <div className="flex flex-col items-center gap-5 text-center">
-        <RiveMascotte mood="happy" size={160} />
-        <div className="flex flex-col items-center gap-2">
-          <span className="flex h-14 w-14 items-center justify-center rounded-2xl bg-primary/10 text-primary">
-            <AppIcon name={lesson.icon as IconName} size={28} />
-          </span>
-          <h1 className="display-text text-3xl font-bold text-foreground">{lesson.title}</h1>
-          <p className="text-sm text-muted-foreground">{lesson.subtitle}</p>
-        </div>
-        <p className="text-base text-foreground">{lesson.description}</p>
-        <p className="text-sm text-muted-foreground">
-          {wordCount} mots à découvrir · {lesson.xpReward} XP en jeu
-        </p>
+    <div className="flex flex-1 flex-col justify-between gap-5 pt-2">
+      <div className="flex flex-col gap-4">
+        <Hero
+          eyebrow={lesson.mission ? 'Mission' : 'Lecon'}
+          title={lesson.title}
+          subtitle={lesson.mission ?? lesson.subtitle}
+          tone={tone}
+          slot={
+            companion ? (
+              <CharacterPortrait character={companion} size={92} animated mood="happy" />
+            ) : (
+              <RiveMascotte mood="happy" size={88} withShadow={false} />
+            )
+          }
+        >
+          <div className="mt-2 flex flex-wrap items-center gap-2 text-xs text-primary-foreground/85">
+            <span>{wordCount} mots</span>
+            <span aria-hidden>·</span>
+            <span>+{lesson.xpReward} XP</span>
+            {companion && (
+              <>
+                <span aria-hidden>·</span>
+                <span>avec {companion.name.translation}</span>
+              </>
+            )}
+          </div>
+        </Hero>
+
+        {lesson.sceneIntro && (
+          <Card className="border-l-4 border-l-primary bg-muted/30 p-5">
+            <p className="text-[10px] font-semibold uppercase tracking-wider text-primary">
+              Scene
+            </p>
+            <p className="mt-2 text-base leading-relaxed text-foreground">
+              {lesson.sceneIntro}
+            </p>
+            {decorFlavor && (
+              <p className="mt-2 text-xs italic text-muted-foreground">{decorFlavor}</p>
+            )}
+          </Card>
+        )}
+
+        <Card className="p-4">
+          <p className="text-[10px] font-semibold uppercase tracking-wider text-muted-foreground">
+            Brief
+          </p>
+          <div className="mt-2 flex items-center gap-3">
+            <span className="flex h-10 w-10 items-center justify-center rounded-lg bg-primary/10 text-primary">
+              <AppIcon name={lesson.icon as IconName} size={18} />
+            </span>
+            <p className="flex-1 text-sm text-foreground">{lesson.description}</p>
+          </div>
+        </Card>
       </div>
       <Button size="lg" block onClick={onStart}>
-        Commencer
+        Entrer dans la scene
       </Button>
     </div>
   );
@@ -458,42 +530,83 @@ function ResultStage({
   quizTotal,
   onClose,
 }: {
-  lesson: { title: string; xpReward: number };
+  lesson: Lesson;
   correctCount: number;
   quizTotal: number;
   onClose: () => void;
 }) {
   const bonus = Math.round((correctCount / Math.max(quizTotal, 1)) * 10);
   const total = lesson.xpReward + bonus;
+  const accuracy = quizTotal > 0 ? Math.round((correctCount / quizTotal) * 100) : 100;
+  const companionId = (lesson.companionId ?? 'mei') as CharacterId;
+  const companion = CHARACTER_BY_ID[companionId];
+  const message =
+    accuracy >= 90
+      ? 'Tu as roule cette scene. Bien joue.'
+      : accuracy >= 60
+        ? 'Tres bien. Quelques mots a retravailler.'
+        : 'Pas mal pour une premiere passe. On reviendra dessus.';
+
   return (
-    <div className="flex flex-1 flex-col justify-between gap-6 pt-4">
-      <div className="flex flex-col items-center gap-5 text-center">
-        <RiveMascotte mood="cheer" size={200} />
-        <div className="flex flex-col gap-2">
-          <h2 className="display-text text-3xl font-bold text-foreground">Bien joué.</h2>
-          <p className="text-base text-muted-foreground">
-            Tu as terminé <span className="font-semibold text-foreground">{lesson.title}</span>.
-          </p>
+    <div className="flex flex-1 flex-col gap-5 pt-2">
+      <Hero
+        eyebrow="Scene terminee"
+        title={`+${total} XP`}
+        subtitle={message}
+        tone="primary"
+        slot={
+          companion ? (
+            <CharacterPortrait character={companion} size={92} animated mood="proud" />
+          ) : (
+            <RiveMascotte mood="cheer" size={88} withShadow={false} />
+          )
+        }
+      >
+        <div className="mt-3 flex flex-wrap gap-2 text-xs text-primary-foreground/85">
+          <span className="rounded-full bg-white/15 px-3 py-1 font-semibold">
+            base {lesson.xpReward} XP
+          </span>
+          {bonus > 0 && (
+            <span className="rounded-full bg-white/15 px-3 py-1 font-semibold">
+              +{bonus} precision
+            </span>
+          )}
+          {quizTotal > 0 && (
+            <span className="rounded-full bg-white/15 px-3 py-1 font-semibold">
+              {accuracy}% reussite
+            </span>
+          )}
         </div>
-        <Card className="w-full bg-accent text-accent-foreground">
-          <div className="p-5 text-center">
-            <p className="text-xs font-semibold uppercase tracking-wider text-accent-foreground/80">
-              XP gagnés
-            </p>
-            <p className="display-text mt-1 text-4xl font-bold">+{total}</p>
-            <p className="mt-1 text-xs text-accent-foreground/80">
-              base {lesson.xpReward} + bonus précision {bonus}
-            </p>
+      </Hero>
+
+      {lesson.mission && (
+        <Card className="border-l-4 border-l-success bg-success/5 p-4">
+          <p className="text-[10px] font-semibold uppercase tracking-wider text-success">
+            Mission validee
+          </p>
+          <p className="mt-1 text-sm font-medium text-foreground">{lesson.mission}</p>
+        </Card>
+      )}
+
+      {quizTotal > 0 && (
+        <Card className="p-4">
+          <p className="text-[10px] font-semibold uppercase tracking-wider text-muted-foreground">
+            Detail quiz
+          </p>
+          <p className="mt-1 text-sm text-foreground">
+            {correctCount} / {quizTotal} bonnes reponses
+          </p>
+          <div className="mt-2 h-2 overflow-hidden rounded-pill bg-muted">
+            <div
+              className="h-full bg-gradient-to-r from-primary to-accent"
+              style={{ width: `${accuracy}%` }}
+            />
           </div>
         </Card>
-        {quizTotal > 0 && (
-          <p className="text-sm text-muted-foreground">
-            Quiz : {correctCount} / {quizTotal} bonnes réponses
-          </p>
-        )}
-      </div>
+      )}
+
       <Button size="lg" block onClick={onClose}>
-        Retour à l&apos;accueil
+        Retour a l&apos;accueil
       </Button>
     </div>
   );
