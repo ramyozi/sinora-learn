@@ -6,4 +6,6 @@ export { marketHaggleStory } from './stories/market-haggle';
 export { metroRideStory } from './stories/metro-ride';
 export { alipayPayStory } from './stories/alipay-pay';
 export { hotelCheckinStory } from './stories/hotel-checkin';
+export { pharmacyVisitStory } from './stories/pharmacy-visit';
+export { emergencyCallStory } from './stories/emergency-call';
 export type { Story, StoryNode, StoryChoice, StoryLine, SpeakerSide } from './story-types';

@@ -15,6 +15,8 @@ import {
   metroRideStory,
   alipayPayStory,
   hotelCheckinStory,
+  pharmacyVisitStory,
+  emergencyCallStory,
   type Story,
   type StoryNode,
   type CharacterId,
@@ -34,6 +36,8 @@ const STORIES: Record<string, Story> = {
   'metro-ride': metroRideStory,
   'alipay-pay': alipayPayStory,
   'hotel-checkin': hotelCheckinStory,
+  'pharmacy-visit': pharmacyVisitStory,
+  'emergency-call': emergencyCallStory,
 };
 
 export default function DialogueRunner({ params }: { params: Promise<{ slug: string }> }) {

@@ -51,6 +51,8 @@ export {
   metroRideStory,
   alipayPayStory,
   hotelCheckinStory,
+  pharmacyVisitStory,
+  emergencyCallStory,
   type Story,
   type StoryNode,
   type StoryChoice,
