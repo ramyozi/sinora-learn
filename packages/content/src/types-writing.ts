@@ -15,4 +15,6 @@ export interface CharacterCard {
   /** Nombre de traits, utilisé pour le tri par difficulté visuelle. */
   strokes: number;
   group: CharacterGroup;
+  /** V2 : radicaux / composants du caractere pour aide pedagogique. */
+  components?: string[];
 }
