@@ -17,6 +17,8 @@ import {
   hotelCheckinStory,
   pharmacyVisitStory,
   emergencyCallStory,
+  didiCallStory,
+  wechatAddStory,
   type Story,
   type StoryNode,
   type CharacterId,
@@ -38,6 +40,8 @@ const STORIES: Record<string, Story> = {
   'hotel-checkin': hotelCheckinStory,
   'pharmacy-visit': pharmacyVisitStory,
   'emergency-call': emergencyCallStory,
+  'didi-call': didiCallStory,
+  'wechat-add': wechatAddStory,
 };
 
 export default function DialogueRunner({ params }: { params: Promise<{ slug: string }> }) {

@@ -53,6 +53,8 @@ export {
   hotelCheckinStory,
   pharmacyVisitStory,
   emergencyCallStory,
+  didiCallStory,
+  wechatAddStory,
   type Story,
   type StoryNode,
   type StoryChoice,
