@@ -19,8 +19,10 @@ export {
   allWritingCards,
   resetWritingCard,
   writingStats,
+  extendedWritingStats,
   scoreToGrade,
   type WritingCard,
   type WritingStats,
+  type ExtendedWritingStats,
   type WritingGrade,
 } from './writing';

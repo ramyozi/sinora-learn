@@ -3,12 +3,13 @@
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { ArrowRight, PenLine, Sparkles } from 'lucide-react';
-import { writingStats } from '@sinora-learn/core';
+import { extendedWritingStats, type ExtendedWritingStats } from '@sinora-learn/core';
 import { HSK1_CHARACTERS, CHARACTER_GROUPS, charactersByGroup, type CharacterCard } from '@sinora-learn/content';
 import { Card } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { Tabs, TabsList, TabsTrigger, TabsContent } from '@/components/ui/tabs';
 import { HanziText } from '@/components/tts';
+import { WritingStatsCard } from '@/components/writing';
 import { cn } from '@/lib/utils';
 
 const GROUP_LABELS: Record<string, string> = {
@@ -22,12 +23,12 @@ const GROUP_LABELS: Record<string, string> = {
 };
 
 export default function WritingHomePage() {
-  const [stats, setStats] = useState<{ dueNow: number; total: number; averageScore: number | null } | null>(null);
+  const [stats, setStats] = useState<ExtendedWritingStats | null>(null);
 
   useEffect(() => {
     let cancelled = false;
-    writingStats().then((s) => {
-      if (!cancelled) setStats({ dueNow: s.dueNow, total: s.total, averageScore: s.averageScore });
+    extendedWritingStats().then((s) => {
+      if (!cancelled) setStats(s);
     });
     return () => {
       cancelled = true;
@@ -70,6 +71,10 @@ export default function WritingHomePage() {
           <p className="mt-0.5 text-xs text-muted-foreground">sur tes quiz</p>
         </Card>
       </div>
+
+      {stats && stats.total > 0 && (
+        <WritingStatsCard stats={stats} className="mb-4" />
+      )}
 
       {stats && stats.dueNow > 0 && (
         <Link href="/learn/writing/review" className="mb-6 block">
