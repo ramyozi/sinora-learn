@@ -75,6 +75,83 @@ export const HSK2_WORDS: Word[] = [
   // Particules
   { id: 'hsk2-ba', hanzi: '吧', pinyin: 'ba', translation: 'particule de suggestion', category: 'social', difficulty: 'easy', hsk: 2, tonePattern: [5] },
   { id: 'hsk2-guo', hanzi: '过', pinyin: 'guo', translation: 'particule (expérience passée)', category: 'social', difficulty: 'medium', hsk: 2, tonePattern: [5] },
+
+  // Verbes HSK2 supplementaires
+  { id: 'hsk2-sing', hanzi: '唱歌', pinyin: 'chàng gē', translation: 'chanter', category: 'lifestyle', difficulty: 'easy', hsk: 2, tonePattern: [4, 1] },
+  { id: 'hsk2-dance', hanzi: '跳舞', pinyin: 'tiào wǔ', translation: 'danser', category: 'lifestyle', difficulty: 'easy', hsk: 2, tonePattern: [4, 3] },
+  { id: 'hsk2-swim', hanzi: '游泳', pinyin: 'yóu yǒng', translation: 'nager', category: 'lifestyle', difficulty: 'easy', hsk: 2, tonePattern: [2, 3] },
+  { id: 'hsk2-play-ball', hanzi: '踢足球', pinyin: 'tī zúqiú', translation: 'jouer au foot', category: 'lifestyle', difficulty: 'easy', hsk: 2, tonePattern: [1, 2, 2] },
+  { id: 'hsk2-play-bask', hanzi: '打篮球', pinyin: 'dǎ lánqiú', translation: 'jouer au basket', category: 'lifestyle', difficulty: 'easy', hsk: 2, tonePattern: [3, 2, 2] },
+  { id: 'hsk2-run-v', hanzi: '跑步', pinyin: 'pǎo bù', translation: 'courir', category: 'lifestyle', difficulty: 'easy', hsk: 2, tonePattern: [3, 4] },
+  { id: 'hsk2-travel', hanzi: '旅游', pinyin: 'lǚyóu', translation: 'voyager', category: 'lifestyle', difficulty: 'easy', hsk: 2, tonePattern: [3, 2] },
+  { id: 'hsk2-prepare', hanzi: '准备', pinyin: 'zhǔnbèi', translation: 'preparer', category: 'work', difficulty: 'medium', hsk: 2, tonePattern: [3, 4] },
+  { id: 'hsk2-think-v', hanzi: '觉得', pinyin: 'juéde', translation: 'penser, trouver que', category: 'social', difficulty: 'medium', hsk: 2, tonePattern: [2, 5] },
+  { id: 'hsk2-arrive-place', hanzi: '到家', pinyin: 'dào jiā', translation: 'arriver chez soi', category: 'family', difficulty: 'easy', hsk: 2, tonePattern: [4, 1] },
+  { id: 'hsk2-laugh', hanzi: '笑', pinyin: 'xiào', translation: 'rire, sourire', category: 'social', difficulty: 'easy', hsk: 2, tonePattern: [4] },
+  { id: 'hsk2-cry', hanzi: '哭', pinyin: 'kū', translation: 'pleurer', category: 'social', difficulty: 'easy', hsk: 2, tonePattern: [1], similarTo: ['hsk2-laugh'] },
+  { id: 'hsk2-help-others', hanzi: '帮助', pinyin: 'bāngzhù', translation: 'aider', category: 'social', difficulty: 'easy', hsk: 2, tonePattern: [1, 4] },
+  { id: 'hsk2-answer', hanzi: '回答', pinyin: 'huídá', translation: 'repondre', category: 'social', difficulty: 'medium', hsk: 2, tonePattern: [2, 2] },
+  { id: 'hsk2-ask', hanzi: '问', pinyin: 'wèn', translation: 'demander', category: 'social', difficulty: 'easy', hsk: 2, tonePattern: [4] },
+  { id: 'hsk2-let', hanzi: '让', pinyin: 'ràng', translation: 'laisser, faire faire', category: 'social', difficulty: 'medium', hsk: 2, tonePattern: [4] },
+  { id: 'hsk2-must', hanzi: '应该', pinyin: 'yīnggāi', translation: 'devoir, falloir', category: 'social', difficulty: 'medium', hsk: 2, tonePattern: [1, 1] },
+  { id: 'hsk2-can-allow', hanzi: '可以', pinyin: 'kěyǐ', translation: 'pouvoir (permission)', category: 'social', difficulty: 'easy', hsk: 2, tonePattern: [3, 3] },
+
+  // Temps additionnels
+  { id: 'hsk2-already', hanzi: '已经', pinyin: 'yǐjīng', translation: 'deja', category: 'time', difficulty: 'easy', hsk: 2, tonePattern: [3, 1] },
+  { id: 'hsk2-just', hanzi: '刚才', pinyin: 'gāngcái', translation: 'a l\'instant', category: 'time', difficulty: 'medium', hsk: 2, tonePattern: [1, 2] },
+  { id: 'hsk2-everyday', hanzi: '每天', pinyin: 'měi tiān', translation: 'chaque jour', category: 'time', difficulty: 'easy', hsk: 2, tonePattern: [3, 1] },
+  { id: 'hsk2-this-year', hanzi: '今年', pinyin: 'jīnnián', translation: 'cette annee', category: 'time', difficulty: 'easy', hsk: 2, tonePattern: [1, 2] },
+  { id: 'hsk2-next-year', hanzi: '明年', pinyin: 'míngnián', translation: 'l\'annee prochaine', category: 'time', difficulty: 'easy', hsk: 2, tonePattern: [2, 2] },
+  { id: 'hsk2-last-year', hanzi: '去年', pinyin: 'qùnián', translation: 'l\'an dernier', category: 'time', difficulty: 'easy', hsk: 2, tonePattern: [4, 2] },
+  { id: 'hsk2-january', hanzi: '一月', pinyin: 'yī yuè', translation: 'janvier', category: 'time', difficulty: 'easy', hsk: 2, tonePattern: [1, 4] },
+
+  // Nourriture / boissons supplementaires
+  { id: 'hsk2-rice-pack', hanzi: '盒饭', pinyin: 'héfàn', translation: 'repas en boite', category: 'food', difficulty: 'medium', hsk: 2, tonePattern: [2, 4] },
+  { id: 'hsk2-tea-2', hanzi: '茶水', pinyin: 'cháshuǐ', translation: 'eau infusee', category: 'drink', difficulty: 'easy', hsk: 2, tonePattern: [2, 3] },
+  { id: 'hsk2-beer', hanzi: '啤酒', pinyin: 'píjiǔ', translation: 'biere', category: 'drink', difficulty: 'easy', hsk: 2, tonePattern: [2, 3] },
+  { id: 'hsk2-juice', hanzi: '果汁', pinyin: 'guǒzhī', translation: 'jus de fruit', category: 'drink', difficulty: 'easy', hsk: 2, tonePattern: [3, 1] },
+  { id: 'hsk2-vegetable', hanzi: '蔬菜', pinyin: 'shūcài', translation: 'legume', category: 'food', difficulty: 'medium', hsk: 2, tonePattern: [1, 4] },
+
+  // Vie quotidienne / lieux
+  { id: 'hsk2-park', hanzi: '公园', pinyin: 'gōngyuán', translation: 'parc', category: 'lifestyle', difficulty: 'easy', hsk: 2, tonePattern: [1, 2] },
+  { id: 'hsk2-airport-2', hanzi: '机场', pinyin: 'jīchǎng', translation: 'aeroport', category: 'transport', difficulty: 'easy', hsk: 2, tonePattern: [1, 3] },
+  { id: 'hsk2-train-station', hanzi: '火车站', pinyin: 'huǒchēzhàn', translation: 'gare ferroviaire', category: 'transport', difficulty: 'easy', hsk: 2, tonePattern: [3, 1, 4] },
+  { id: 'hsk2-supermarket', hanzi: '超市', pinyin: 'chāoshì', translation: 'supermarche', category: 'shopping', difficulty: 'easy', hsk: 2, tonePattern: [1, 4] },
+  { id: 'hsk2-classroom', hanzi: '教室', pinyin: 'jiàoshì', translation: 'salle de classe', category: 'social', difficulty: 'easy', hsk: 2, tonePattern: [4, 4] },
+  { id: 'hsk2-library', hanzi: '图书馆', pinyin: 'túshūguǎn', translation: 'bibliotheque', category: 'social', difficulty: 'medium', hsk: 2, tonePattern: [2, 1, 3] },
+
+  // Adverbes / conjonctions
+  { id: 'hsk2-still', hanzi: '还', pinyin: 'hái', translation: 'encore, toujours', category: 'social', difficulty: 'easy', hsk: 2, tonePattern: [2] },
+  { id: 'hsk2-also', hanzi: '也', pinyin: 'yě', translation: 'aussi', category: 'social', difficulty: 'starter', hsk: 2, tonePattern: [3] },
+  { id: 'hsk2-very-much', hanzi: '非常', pinyin: 'fēicháng', translation: 'tres, extremement', category: 'social', difficulty: 'easy', hsk: 2, tonePattern: [1, 2] },
+  { id: 'hsk2-real', hanzi: '真', pinyin: 'zhēn', translation: 'vraiment', category: 'social', difficulty: 'easy', hsk: 2, tonePattern: [1] },
+  { id: 'hsk2-bit', hanzi: '一点儿', pinyin: 'yìdiǎnr', translation: 'un peu', category: 'social', difficulty: 'easy', hsk: 2, tonePattern: [4, 3] },
+  { id: 'hsk2-because', hanzi: '因为', pinyin: 'yīnwèi', translation: 'parce que', category: 'social', difficulty: 'medium', hsk: 2, tonePattern: [1, 4] },
+  { id: 'hsk2-so', hanzi: '所以', pinyin: 'suǒyǐ', translation: 'donc', category: 'social', difficulty: 'medium', hsk: 2, tonePattern: [3, 3] },
+  { id: 'hsk2-but', hanzi: '但是', pinyin: 'dànshì', translation: 'mais', category: 'social', difficulty: 'easy', hsk: 2, tonePattern: [4, 4] },
+
+  // Personnes / titres
+  { id: 'hsk2-mr', hanzi: '先生', pinyin: 'xiānsheng', translation: 'monsieur', category: 'social', difficulty: 'easy', hsk: 2, tonePattern: [1, 5] },
+  { id: 'hsk2-ms', hanzi: '小姐', pinyin: 'xiǎojie', translation: 'mademoiselle', category: 'social', difficulty: 'easy', hsk: 2, tonePattern: [3, 5] },
+  { id: 'hsk2-friend-best', hanzi: '好朋友', pinyin: 'hǎo péngyǒu', translation: 'bon ami', category: 'social', difficulty: 'easy', hsk: 2, tonePattern: [3, 2, 5] },
+  { id: 'hsk2-colleague', hanzi: '同事', pinyin: 'tóngshì', translation: 'collegue', category: 'work', difficulty: 'easy', hsk: 2, tonePattern: [2, 4] },
+
+  // Objets supplementaires
+  { id: 'hsk2-keyboard', hanzi: '键盘', pinyin: 'jiànpán', translation: 'clavier', category: 'lifestyle', difficulty: 'medium', hsk: 2, tonePattern: [4, 2] },
+  { id: 'hsk2-bag', hanzi: '包', pinyin: 'bāo', translation: 'sac', category: 'shopping', difficulty: 'easy', hsk: 2, tonePattern: [1] },
+  { id: 'hsk2-glasses', hanzi: '眼镜', pinyin: 'yǎnjìng', translation: 'lunettes', category: 'shopping', difficulty: 'medium', hsk: 2, tonePattern: [3, 4] },
+  { id: 'hsk2-key-h', hanzi: '钥匙', pinyin: 'yàoshi', translation: 'cle', category: 'hotel', difficulty: 'medium', hsk: 2, tonePattern: [4, 5] },
+
+  // Sentiments / etats
+  { id: 'hsk2-feel-bad', hanzi: '不舒服', pinyin: 'bù shūfu', translation: 'pas en forme', category: 'medical', difficulty: 'medium', hsk: 2, tonePattern: [4, 1, 5] },
+  { id: 'hsk2-hungry', hanzi: '饿', pinyin: 'è', translation: 'avoir faim', category: 'food', difficulty: 'easy', hsk: 2, tonePattern: [4] },
+  { id: 'hsk2-thirsty', hanzi: '渴', pinyin: 'kě', translation: 'avoir soif', category: 'drink', difficulty: 'easy', hsk: 2, tonePattern: [3] },
+  { id: 'hsk2-sleep-tired', hanzi: '困', pinyin: 'kùn', translation: 'somnolent', category: 'medical', difficulty: 'medium', hsk: 2, tonePattern: [4] },
+
+  // Questions HSK2
+  { id: 'hsk2-where-formal', hanzi: '哪里', pinyin: 'nǎli', translation: 'ou (formel)', category: 'social', difficulty: 'easy', hsk: 2, tonePattern: [3, 5] },
+  { id: 'hsk2-why', hanzi: '为什么', pinyin: 'wèi shénme', translation: 'pourquoi', category: 'social', difficulty: 'easy', hsk: 2, tonePattern: [4, 2, 5] },
+  { id: 'hsk2-how-with', hanzi: '怎样', pinyin: 'zěnyàng', translation: 'comment, de quelle facon', category: 'social', difficulty: 'medium', hsk: 2, tonePattern: [3, 4] },
 ];
 
 export const HSK2_BY_ID: Record<string, Word> = Object.fromEntries(
