@@ -2,7 +2,7 @@
 
 import { useEffect, useMemo, useState } from 'react';
 import Link from 'next/link';
-import { ArrowRight, Flame, Sparkles, Check, PenLine, Trophy, Route } from 'lucide-react';
+import { ArrowRight, Flame, Sparkles, Check, PenLine, Trophy, Route, MapPin } from 'lucide-react';
 import {
   stats as srsStats,
   useProfile,
@@ -16,10 +16,11 @@ import { LESSONS, DIALOGUES } from '@sinora-learn/content';
 import { Card } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { Progress } from '@/components/ui/progress';
-import { AppIcon } from '@/components/ui/app-icon';
+import { AppIcon, type IconName } from '@/components/ui/app-icon';
 import { RiveMascotte } from '@/components/rive/RiveMascotte';
-import { HanziText } from '@/components/tts';
 import { AchievementBadge, DailyQuestCard } from '@/components/gamification';
+import { Hero, SceneCover, EditorialSection } from '@/components/visual';
+import { cityTone } from '@/lib/city-palette';
 import { cn } from '@/lib/utils';
 
 const TONE_BG: Record<string, string> = {
@@ -71,127 +72,129 @@ export default function HomePage() {
   const lvl = levelFromXp(xp);
   const greeting = greetingFor(new Date());
   const nextLesson = LESSONS.find((l) => !completedLessons.includes(l.id)) ?? LESSONS[0];
-  const featuredDialogue = DIALOGUES[0];
+  const featuredDialogue =
+    DIALOGUES.find((d) => !completedDialogues.includes(d.id)) ?? DIALOGUES[0];
+  const remainingLessons = LESSONS.filter((l) => l.id !== nextLesson?.id);
 
   return (
     <div
       className={cn(
-        'pt-[calc(var(--safe-top)+1.5rem)] md:pt-10',
-        compact && 'pt-[calc(var(--safe-top)+0.75rem)] md:pt-6',
+        'pt-[calc(var(--safe-top)+0.5rem)] md:pt-6',
+        compact && 'pt-[calc(var(--safe-top)+0.25rem)] md:pt-3',
       )}
     >
-      <header className={cn('mb-6 flex items-end justify-between', compact && 'mb-3')}>
-        <div className="flex flex-col gap-1">
-          <span className="text-sm font-medium text-muted-foreground">{greeting}</span>
-          {name ? (
-            <h1 className="display-text break-words text-3xl font-bold text-foreground md:text-4xl">
-              {name}
-            </h1>
-          ) : (
-            <HanziText
-              text="你好"
-              as="h1"
-              className="display-text text-3xl font-bold text-foreground md:text-4xl"
+      {/* Hero : remplace XP card + greeting separes */}
+      <Hero
+        eyebrow={greeting}
+        title={name ? name : '你好'}
+        subtitle={
+          streak > 0
+            ? `Niveau ${lvl.level}. Streak de ${streak} jour${streak > 1 ? 's' : ''}. Continue.`
+            : `Niveau ${lvl.level}. Lance ton premier streak aujourd'hui.`
+        }
+        tone="primary"
+        slot={<RiveMascotte mood={streak >= 3 ? 'happy' : 'idle'} size={88} withShadow={false} />}
+        compact={compact}
+      >
+        <div className="mt-2 flex items-center gap-3">
+          <Badge variant="solid" className="!bg-primary-foreground/15 !text-primary-foreground">
+            <Flame size={12} aria-hidden /> {streak} j
+          </Badge>
+          <span className="text-xs text-primary-foreground/85">{xp} XP cumules</span>
+        </div>
+        <div className="mt-3 max-w-md">
+          <Progress
+            value={lvl.intoLevel}
+            max={lvl.needed}
+            tone="accent"
+            className="!bg-primary-foreground/20"
+          />
+          <p className="mt-1.5 text-[11px] text-primary-foreground/85">
+            {lvl.needed - lvl.intoLevel} XP avant le niveau {lvl.level + 1}
+          </p>
+        </div>
+      </Hero>
+
+      {/* Featured scene : 1 grosse card immersive + ligne d'action chips */}
+      <EditorialSection
+        eyebrow="A faire maintenant"
+        title="Ton prochain pas"
+        intro="On a prepare la suite logique. Tu peux ouvrir une scene immersive ou attaquer une action rapide."
+        variant="narrative"
+        className="mt-8"
+      >
+        <div className="grid gap-4 md:grid-cols-[2fr_1fr]">
+          {featuredDialogue ? (
+            <SceneCover
+              eyebrow="Scenario immersif"
+              title={featuredDialogue.title}
+              subtitle={featuredDialogue.subtitle}
+              tone={cityTone(featuredDialogue.city ?? null)}
+              meta={
+                <>
+                  <span>{featuredDialogue.estimatedMinutes} min</span>
+                  {featuredDialogue.city && (
+                    <>
+                      <span aria-hidden>·</span>
+                      <span className="inline-flex items-center gap-1">
+                        <MapPin size={11} /> {featuredDialogue.city}
+                      </span>
+                    </>
+                  )}
+                </>
+              }
+              href={`/dialogues/${featuredDialogue.slug}`}
             />
-          )}
-        </div>
-        <RiveMascotte mood={streak >= 3 ? 'happy' : 'idle'} size={72} withShadow={false} />
-      </header>
+          ) : null}
 
-      <Card className="overflow-hidden bg-gradient-to-br from-primary to-primary/70 text-primary-foreground">
-        <div className="p-5">
-          <div className="flex items-start justify-between gap-4">
-            <div>
-              <span className="text-xs font-semibold uppercase tracking-wider text-primary-foreground/80">
-                Niveau {lvl.level}
-              </span>
-              <p className="display-text mt-1 text-3xl font-bold">{xp} XP</p>
-            </div>
-            <Badge variant="solid" className="!bg-primary-foreground/15 !text-primary-foreground">
-              <Flame size={12} aria-hidden /> {streak} j
-            </Badge>
-          </div>
-          <div className="mt-4">
-            <Progress value={lvl.intoLevel} max={lvl.needed} tone="accent" className="!bg-primary-foreground/20" />
-            <p className="mt-1.5 text-xs text-primary-foreground/85">
-              {lvl.needed - lvl.intoLevel} XP avant le niveau {lvl.level + 1}
-            </p>
-          </div>
-        </div>
-      </Card>
-
-      <section className={cn('mt-8', compact && 'mt-4')}>
-        <h2 className="mb-3 text-xs font-semibold uppercase tracking-wider text-muted-foreground">
-          À faire maintenant
-        </h2>
-
-        <div className="grid gap-3 md:grid-cols-2">
-          {due > 0 && (
-            <Link href="/review" className="block">
-              <ActionCard
+          <div className="flex flex-col gap-3">
+            {due > 0 && (
+              <ActionChip
+                href="/review"
                 accent="success"
-                icon={<Sparkles size={16} aria-hidden />}
-                eyebrow="Révisions du jour"
-                title={`${due} carte${due > 1 ? 's' : ''} à revoir`}
+                icon={<Sparkles size={14} />}
+                title={`${due} carte${due > 1 ? 's' : ''} a revoir`}
+                eyebrow="Revisions"
               />
-            </Link>
-          )}
-
-          {nextLesson && (
-            <Link href={`/lessons/${nextLesson.slug}`} className="block">
-              <ActionCard
-                accent={nextLesson.tone as 'primary' | 'accent' | 'success' | 'muted'}
-                icon={<AppIcon name={nextLesson.icon as any} size={16} />}
-                eyebrow="Leçon recommandée"
+            )}
+            {nextLesson && (
+              <ActionChip
+                href={`/lessons/${nextLesson.slug}`}
+                accent={(nextLesson.tone as 'primary' | 'accent' | 'success' | 'muted')}
+                icon={<AppIcon name={nextLesson.icon as IconName} size={14} />}
                 title={nextLesson.title}
-                subtitle={nextLesson.subtitle}
+                eyebrow="Lecon recommandee"
               />
-            </Link>
-          )}
-
-          <Link href="/learn/writing" className="block">
-            <ActionCard
+            )}
+            <ActionChip
+              href="/learn/writing"
               accent="primary"
-              icon={<PenLine size={16} aria-hidden />}
-              eyebrow="Écriture"
-              title="Tracer les caractères"
-              subtitle="HSK1, mode trace ou challenge"
+              icon={<PenLine size={14} />}
+              title="Tracer un caractere"
+              eyebrow="Ecriture"
             />
-          </Link>
-
-          <Link href="/paths" className="block">
-            <ActionCard
+            <ActionChip
+              href="/paths"
               accent="accent"
-              icon={<Route size={16} aria-hidden />}
+              icon={<Route size={14} />}
+              title="Reprendre un parcours"
               eyebrow="Parcours"
-              title="Suivre un parcours"
-              subtitle="Travail guide chapitre par chapitre"
             />
-          </Link>
-
-          {featuredDialogue && (
-            <Link href={`/dialogues/${featuredDialogue.slug}`} className="block md:col-span-2">
-              <ActionCard
-                accent="muted"
-                icon={<AppIcon name={featuredDialogue.icon as any} size={16} />}
-                eyebrow="Scénario immersif"
-                title={featuredDialogue.title}
-                subtitle={featuredDialogue.subtitle}
-              />
-            </Link>
-          )}
+          </div>
         </div>
-      </section>
+      </EditorialSection>
 
-      <section className={cn('mt-8', compact && 'mt-4')}>
-        <div className="mb-3 flex items-center justify-between">
-          <h2 className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
-            Quetes du jour
-          </h2>
+      {/* Quetes du jour */}
+      <EditorialSection
+        eyebrow="Quetes du jour"
+        title="Trois mini objectifs"
+        action={
           <span className="text-[10px] uppercase tracking-wider text-muted-foreground">
             reset 00:00
           </span>
-        </div>
+        }
+        className="mt-8"
+      >
         <div className="grid gap-2 md:grid-cols-3">
           {dailyQuests.map((q) => (
             <DailyQuestCard
@@ -208,98 +211,100 @@ export default function HomePage() {
             />
           ))}
         </div>
-      </section>
+      </EditorialSection>
 
       {recentAchievements.length > 0 && (
-        <section className={cn('mt-8', compact && 'mt-4')}>
-          <div className="mb-3 flex items-center justify-between">
-            <h2 className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
-              Dernieres medailles
-            </h2>
+        <EditorialSection
+          eyebrow="Vitrine"
+          title="Dernieres medailles"
+          action={
             <Link
               href="/achievements"
               className="text-xs font-semibold text-primary hover:underline"
             >
               voir tout
             </Link>
-          </div>
-          <Card className="p-4">
-            <div className="flex items-center gap-4">
+          }
+          className="mt-8"
+        >
+          <Card className="bg-gradient-to-br from-card to-muted/40 p-5">
+            <div className="flex items-center gap-5">
               {recentAchievements.map((a) => (
                 <div key={a.id} className="flex flex-col items-center gap-1">
-                  <AchievementBadge achievement={a} unlocked size="md" />
-                  <span className="line-clamp-1 max-w-[80px] text-center text-[10px] text-muted-foreground">
+                  <AchievementBadge achievement={a} unlocked size="lg" />
+                  <span className="line-clamp-1 max-w-[90px] text-center text-[10px] text-muted-foreground">
                     {a.title}
                   </span>
                 </div>
               ))}
               <div className="ml-auto text-right">
-                <Trophy size={14} className="ml-auto text-primary" />
+                <Trophy size={16} className="ml-auto text-primary" />
                 <p className="mt-1 text-xs font-semibold text-foreground">
                   {unlockedAchievements.length} / 25
                 </p>
               </div>
             </div>
           </Card>
-        </section>
+        </EditorialSection>
       )}
 
-      <section className={cn('mt-8', compact && 'mt-4')}>
-        <div className="mb-3 flex items-center justify-between">
-          <h2 className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
-            Cap journalier
-          </h2>
-          {goal && <Badge variant="primary">{goal} min</Badge>}
+      {/* Cap journalier en bandeau plus compact */}
+      <EditorialSection
+        eyebrow="Cap journalier"
+        title={goal ? `Cap ${goal} min` : 'Streak'}
+        intro={
+          streak === 0
+            ? "Commence aujourd'hui pour lancer ton premier streak."
+            : `${streak} jour${streak > 1 ? 's' : ''} consecutif${streak > 1 ? 's' : ''}.`
+        }
+        className="mt-8"
+      >
+        <div className="flex gap-1.5">
+          {[...Array(7)].map((_, i) => (
+            <span
+              key={i}
+              className={cn(
+                'h-3 flex-1 rounded-pill transition-colors',
+                i < Math.min(streak, 7)
+                  ? 'bg-gradient-to-r from-primary to-primary/70'
+                  : 'bg-muted',
+              )}
+            />
+          ))}
         </div>
-        <Card className="p-5">
-          <p className="text-sm text-foreground">
-            {streak === 0
-              ? "Commence aujourd'hui pour lancer ton premier streak."
-              : `Tu es sur un streak de ${streak} jour${streak > 1 ? 's' : ''}. Continue.`}
-          </p>
-          <div className="mt-3 flex gap-1">
-            {[...Array(7)].map((_, i) => (
-              <span
-                key={i}
-                className={cn(
-                  'h-2 flex-1 rounded-pill',
-                  i < Math.min(streak, 7) ? 'bg-primary' : 'bg-muted',
-                )}
-              />
-            ))}
-          </div>
-        </Card>
-      </section>
+      </EditorialSection>
 
-      <section className={cn('mt-8', compact && 'mt-4')}>
-        <div className="mb-3 flex items-center justify-between">
-          <h2 className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
-            Toutes les leçons
-          </h2>
+      {/* Toutes les lecons : layout mixte */}
+      <EditorialSection
+        eyebrow="Bibliotheque"
+        title="Toutes les lecons"
+        action={
           <Link href="/lessons" className="text-xs font-semibold text-primary hover:underline">
             voir tout
           </Link>
-        </div>
+        }
+        className="mt-8"
+      >
         <div
           className={cn(
             'grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4',
             compact && 'gap-2 sm:grid-cols-4 lg:grid-cols-6',
           )}
         >
-          {LESSONS.map((l) => {
+          {remainingLessons.map((l) => {
             const done = completedLessons.includes(l.id);
             return (
               <Link key={l.id} href={`/lessons/${l.slug}`} className="block">
-                <Card className="h-full p-4 transition-colors hover:bg-muted/40">
-                  <div className="flex h-full flex-col justify-between gap-3">
-                    <span
-                      className={cn(
-                        'flex h-10 w-10 items-center justify-center rounded-lg',
-                        TONE_BG[l.tone] ?? TONE_BG.muted,
-                      )}
-                    >
-                      <AppIcon name={l.icon as any} size={20} />
-                    </span>
+                <Card className="group h-full overflow-hidden p-0 transition-shadow hover:shadow-md">
+                  <span
+                    className={cn(
+                      'flex h-14 w-full items-center justify-center',
+                      TONE_BG[l.tone] ?? TONE_BG.muted,
+                    )}
+                  >
+                    <AppIcon name={l.icon as IconName} size={22} />
+                  </span>
+                  <div className="flex h-full flex-col justify-between gap-2 p-3">
                     <div>
                       <p className="break-words text-sm font-bold leading-tight text-foreground">
                         {l.title}
@@ -317,49 +322,48 @@ export default function HomePage() {
             );
           })}
         </div>
-      </section>
+      </EditorialSection>
     </div>
   );
 }
 
-function ActionCard({
+/**
+ * ActionChip : petite card horizontale compact pour actions secondaires.
+ * Casse le pattern grosse ActionCard par un ratio different.
+ */
+function ActionChip({
+  href,
   accent,
   icon,
   eyebrow,
   title,
-  subtitle,
 }: {
+  href: string;
   accent: 'primary' | 'accent' | 'success' | 'muted';
   icon: React.ReactNode;
   eyebrow: string;
   title: string;
-  subtitle?: string;
 }) {
   return (
-    <Card className="h-full p-5 transition-colors hover:bg-muted/40">
-      <div className="flex items-start justify-between gap-3">
-        <div className="min-w-0 flex-1">
-          <div className="flex items-center gap-2">
-            <span
-              className={cn(
-                'flex h-7 w-7 flex-none items-center justify-center rounded-md',
-                TONE_BG[accent] ?? TONE_BG.muted,
-              )}
-            >
-              {icon}
-            </span>
-            <span className="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">
-              {eyebrow}
-            </span>
-          </div>
-          <p className="mt-2 break-words text-base font-bold text-foreground">{title}</p>
-          {subtitle && (
-            <p className="mt-0.5 line-clamp-2 text-sm text-muted-foreground">{subtitle}</p>
+    <Link href={href} className="block">
+      <Card className="flex items-center gap-3 p-3 transition-colors hover:bg-muted/40">
+        <span
+          className={cn(
+            'flex h-9 w-9 flex-none items-center justify-center rounded-md',
+            TONE_BG[accent] ?? TONE_BG.muted,
           )}
+        >
+          {icon}
+        </span>
+        <div className="min-w-0 flex-1">
+          <p className="text-[10px] font-semibold uppercase tracking-wider text-muted-foreground">
+            {eyebrow}
+          </p>
+          <p className="break-words text-sm font-semibold text-foreground">{title}</p>
         </div>
-        <ArrowRight size={18} className="mt-1 flex-none text-muted-foreground" aria-hidden />
-      </div>
-    </Card>
+        <ArrowRight size={14} className="flex-none text-muted-foreground" aria-hidden />
+      </Card>
+    </Link>
   );
 }
 
@@ -384,10 +388,6 @@ interface QuestContext {
   today: string;
 }
 
-/**
- * Calcule la progression actuelle d'une quete journaliere.
- * Note : reachLevel n'est pas trackee precisement (pas de baseline persistee).
- */
 function questCurrent(quest: DailyQuest, ctx: QuestContext): number {
   switch (quest.kind) {
     case 'completeLessonCount':
@@ -397,7 +397,6 @@ function questCurrent(quest: DailyQuest, ctx: QuestContext): number {
     case 'maintainStreak':
       return ctx.lastActiveDay === ctx.today ? 1 : 0;
     case 'reachLevel':
-      // Heuristique : on considere accompli si une action aujourd'hui a apporte du XP.
       return ctx.dailyLessonsCount + ctx.dailyDialoguesCount > 0 ? 1 : 0;
   }
 }

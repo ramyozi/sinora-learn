@@ -61,6 +61,51 @@ export const DIALOGUES: DialogueScene[] = [
     city: 'Guangzhou',
     characterIds: ['chen'],
   },
+  {
+    id: 'metro-ride',
+    slug: 'prendre-le-metro',
+    title: 'Prendre le metro',
+    subtitle: 'Station de Shanghai, Yuán comme guide',
+    description:
+      "Tu apprends a scanner ton QR code pour entrer dans le metro. Ecoute les annonces, descends a la bonne station.",
+    icon: 'transport',
+    tone: 'accent',
+    difficulty: 'easy',
+    estimatedMinutes: 4,
+    storyId: 'metro-ride',
+    city: 'Shanghai',
+    characterIds: ['yuan'],
+  },
+  {
+    id: 'alipay-pay',
+    slug: 'payer-avec-alipay',
+    title: 'Payer avec Alipay',
+    subtitle: 'Comptoir, maison de the de Mme Liu',
+    description:
+      "Tu choisis un sachet de oolong, Mme Liu te donne le total. Sors ton telephone, scanne, confirme.",
+    icon: 'payment',
+    tone: 'primary',
+    difficulty: 'easy',
+    estimatedMinutes: 3,
+    storyId: 'alipay-pay',
+    city: 'Shanghai',
+    characterIds: ['liu'],
+  },
+  {
+    id: 'hotel-checkin',
+    slug: 'arriver-a-hotel',
+    title: 'Check-in a l\'hotel',
+    subtitle: 'Lobby Shanghai, Anna t\'accompagne',
+    description:
+      "Tu poses ta valise au comptoir. Le passeport, le nombre de nuits, le code Wi-Fi. Anna t'aide en cas de doute.",
+    icon: 'hotel',
+    tone: 'success',
+    difficulty: 'starter',
+    estimatedMinutes: 4,
+    storyId: 'hotel-checkin',
+    city: 'Shanghai',
+    characterIds: ['anna'],
+  },
 ];
 
 export const DIALOGUE_BY_SLUG: Record<string, DialogueScene> = Object.fromEntries(
