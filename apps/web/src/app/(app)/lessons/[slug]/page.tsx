@@ -524,42 +524,83 @@ function ResultStage({
   quizTotal,
   onClose,
 }: {
-  lesson: { title: string; xpReward: number };
+  lesson: Lesson;
   correctCount: number;
   quizTotal: number;
   onClose: () => void;
 }) {
   const bonus = Math.round((correctCount / Math.max(quizTotal, 1)) * 10);
   const total = lesson.xpReward + bonus;
+  const accuracy = quizTotal > 0 ? Math.round((correctCount / quizTotal) * 100) : 100;
+  const companionId = (lesson.companionId ?? 'mei') as CharacterId;
+  const companion = CHARACTER_BY_ID[companionId];
+  const message =
+    accuracy >= 90
+      ? 'Tu as roule cette scene. Bien joue.'
+      : accuracy >= 60
+        ? 'Tres bien. Quelques mots a retravailler.'
+        : 'Pas mal pour une premiere passe. On reviendra dessus.';
+
   return (
-    <div className="flex flex-1 flex-col justify-between gap-6 pt-4">
-      <div className="flex flex-col items-center gap-5 text-center">
-        <RiveMascotte mood="cheer" size={200} />
-        <div className="flex flex-col gap-2">
-          <h2 className="display-text text-3xl font-bold text-foreground">Bien joué.</h2>
-          <p className="text-base text-muted-foreground">
-            Tu as terminé <span className="font-semibold text-foreground">{lesson.title}</span>.
-          </p>
+    <div className="flex flex-1 flex-col gap-5 pt-2">
+      <Hero
+        eyebrow="Scene terminee"
+        title={`+${total} XP`}
+        subtitle={message}
+        tone="primary"
+        slot={
+          companion ? (
+            <CharacterPortrait character={companion} size={92} animated mood="proud" />
+          ) : (
+            <RiveMascotte mood="cheer" size={88} withShadow={false} />
+          )
+        }
+      >
+        <div className="mt-3 flex flex-wrap gap-2 text-xs text-primary-foreground/85">
+          <span className="rounded-full bg-white/15 px-3 py-1 font-semibold">
+            base {lesson.xpReward} XP
+          </span>
+          {bonus > 0 && (
+            <span className="rounded-full bg-white/15 px-3 py-1 font-semibold">
+              +{bonus} precision
+            </span>
+          )}
+          {quizTotal > 0 && (
+            <span className="rounded-full bg-white/15 px-3 py-1 font-semibold">
+              {accuracy}% reussite
+            </span>
+          )}
         </div>
-        <Card className="w-full bg-accent text-accent-foreground">
-          <div className="p-5 text-center">
-            <p className="text-xs font-semibold uppercase tracking-wider text-accent-foreground/80">
-              XP gagnés
-            </p>
-            <p className="display-text mt-1 text-4xl font-bold">+{total}</p>
-            <p className="mt-1 text-xs text-accent-foreground/80">
-              base {lesson.xpReward} + bonus précision {bonus}
-            </p>
+      </Hero>
+
+      {lesson.mission && (
+        <Card className="border-l-4 border-l-success bg-success/5 p-4">
+          <p className="text-[10px] font-semibold uppercase tracking-wider text-success">
+            Mission validee
+          </p>
+          <p className="mt-1 text-sm font-medium text-foreground">{lesson.mission}</p>
+        </Card>
+      )}
+
+      {quizTotal > 0 && (
+        <Card className="p-4">
+          <p className="text-[10px] font-semibold uppercase tracking-wider text-muted-foreground">
+            Detail quiz
+          </p>
+          <p className="mt-1 text-sm text-foreground">
+            {correctCount} / {quizTotal} bonnes reponses
+          </p>
+          <div className="mt-2 h-2 overflow-hidden rounded-pill bg-muted">
+            <div
+              className="h-full bg-gradient-to-r from-primary to-accent"
+              style={{ width: `${accuracy}%` }}
+            />
           </div>
         </Card>
-        {quizTotal > 0 && (
-          <p className="text-sm text-muted-foreground">
-            Quiz : {correctCount} / {quizTotal} bonnes réponses
-          </p>
-        )}
-      </div>
+      )}
+
       <Button size="lg" block onClick={onClose}>
-        Retour à l&apos;accueil
+        Retour a l&apos;accueil
       </Button>
     </div>
   );
