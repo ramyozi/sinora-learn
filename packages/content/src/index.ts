@@ -37,6 +37,7 @@ export {
   HSK1_WORDS,
   HSK2_WORDS,
   HSK3_WORDS,
+  GRAMMAR_WORDS,
 } from './vocab';
 export { LESSONS, LESSON_BY_ID, LESSON_BY_SLUG } from './lessons';
 export {
