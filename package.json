@@ -1,0 +1,22 @@
+{
+  "name": "sinora-learn",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Compagnon d'apprentissage du chinois orienté voyage. Mobile-first, offline-friendly, immersif.",
+  "scripts": {
+    "dev": "pnpm --filter @sinora-learn/web dev",
+    "build": "pnpm --filter @sinora-learn/web build",
+    "start": "pnpm --filter @sinora-learn/web start",
+    "lint": "pnpm --filter @sinora-learn/web lint",
+    "typecheck": "pnpm -r typecheck"
+  },
+  "devDependencies": {
+    "prettier": "^3.3.3",
+    "prettier-plugin-tailwindcss": "^0.6.6",
+    "typescript": "^5.6.3"
+  },
+  "packageManager": "pnpm@9.12.0",
+  "engines": {
+    "node": ">=20"
+  }
+}
