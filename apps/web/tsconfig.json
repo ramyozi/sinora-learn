@@ -1,0 +1,28 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "allowJs": false,
+    "noEmit": true,
+    "jsx": "preserve",
+    "plugins": [{ "name": "next" }],
+    "paths": {
+      "@/*": ["./src/*"],
+      "@sinora-learn/core": ["../../packages/core/src"],
+      "@sinora-learn/core/*": ["../../packages/core/src/*"],
+      "@sinora-learn/ui": ["../../packages/ui/src"],
+      "@sinora-learn/ui/*": ["../../packages/ui/src/*"],
+      "@sinora-learn/content": ["../../packages/content/src"],
+      "@sinora-learn/content/*": ["../../packages/content/src/*"]
+    }
+  },
+  "include": [
+    "next-env.d.ts",
+    "**/*.ts",
+    "**/*.tsx",
+    ".next/types/**/*.ts",
+    "../../packages/core/src/**/*",
+    "../../packages/ui/src/**/*",
+    "../../packages/content/src/**/*"
+  ],
+  "exclude": ["node_modules"]
+}
