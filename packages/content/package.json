@@ -1,0 +1,21 @@
+{
+  "name": "@sinora-learn/content",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "main": "./src/index.ts",
+  "types": "./src/index.ts",
+  "exports": {
+    ".": "./src/index.ts",
+    "./vocab": "./src/vocab/index.ts",
+    "./dialogues": "./src/dialogues/index.ts",
+    "./characters": "./src/characters/index.ts",
+    "./culture": "./src/culture/index.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "typescript": "^5.6.3"
+  }
+}

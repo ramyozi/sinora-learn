@@ -1,0 +1,27 @@
+{
+  "name": "@sinora-learn/core",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "main": "./src/index.ts",
+  "types": "./src/index.ts",
+  "exports": {
+    ".": "./src/index.ts",
+    "./srs": "./src/srs/index.ts",
+    "./storage": "./src/storage/index.ts",
+    "./progression": "./src/progression/index.ts",
+    "./audio": "./src/audio/index.ts",
+    "./pinyin": "./src/pinyin/index.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "pinyin-pro": "^3.25.0",
+    "ts-fsrs": "^4.5.1",
+    "zustand": "^5.0.0"
+  },
+  "devDependencies": {
+    "typescript": "^5.6.3"
+  }
+}
