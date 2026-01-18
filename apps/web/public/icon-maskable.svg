@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect width="512" height="512" fill="#e8462a" />
+  <circle cx="256" cy="256" r="190" fill="#c5331e" />
+  <text x="50%" y="50%" font-family="Georgia, 'Songti SC', serif" font-size="240" font-weight="700" text-anchor="middle" dominant-baseline="central" fill="#fff9ec">学</text>
+</svg>

@@ -1,0 +1,16 @@
+{
+  "name": "Sinora Learn",
+  "short_name": "Sinora",
+  "description": "Compagnon d'apprentissage du chinois orienté voyage.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f7f6f3",
+  "theme_color": "#e8462a",
+  "orientation": "portrait",
+  "categories": ["education", "lifestyle", "travel"],
+  "lang": "fr",
+  "icons": [
+    { "src": "/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" },
+    { "src": "/icon-maskable.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "maskable" }
+  ]
+}
