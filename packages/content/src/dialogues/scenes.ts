@@ -1,0 +1,32 @@
+import type { DialogueScene } from '../types';
+
+export const DIALOGUES: DialogueScene[] = [
+  {
+    id: 'restaurant-order',
+    slug: 'commander-au-restaurant',
+    title: 'Commander un thé',
+    subtitle: 'Petit restaurant de quartier, Shanghai',
+    description: 'Tu entres dans une maison de thé. La patronne te salue. À toi de jouer.',
+    emoji: '🍵',
+    tone: 'gold',
+    difficulty: 'starter',
+    estimatedMinutes: 4,
+    storyId: 'restaurant-order',
+  },
+  {
+    id: 'taxi-ride',
+    slug: 'prendre-un-taxi',
+    title: 'Taxi vers l\'hôtel',
+    subtitle: 'Soir, gare de Pékin',
+    description: 'Il fait nuit, tu cherches un taxi. Le chauffeur démarre. Tu lui dis où aller.',
+    emoji: '🚖',
+    tone: 'jade',
+    difficulty: 'easy',
+    estimatedMinutes: 5,
+    storyId: 'taxi-ride',
+  },
+];
+
+export const DIALOGUE_BY_SLUG: Record<string, DialogueScene> = Object.fromEntries(
+  DIALOGUES.map((d) => [d.slug, d]),
+);
