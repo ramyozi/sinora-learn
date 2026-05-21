@@ -4,20 +4,15 @@ import { use, useEffect, useMemo, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { notFound } from 'next/navigation';
 import { motion } from 'framer-motion';
-import { Volume2, X } from 'lucide-react';
-import {
-  isSpeechAvailable,
-  review as srsReview,
-  speak,
-  speakSlow,
-  useProgression,
-} from '@sinora-learn/core';
+import { X } from 'lucide-react';
+import { review as srsReview, useProgression } from '@sinora-learn/core';
 import { LESSON_BY_SLUG, wordsByIds, type Word } from '@sinora-learn/content';
 import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
 import { Progress } from '@/components/ui/progress';
 import { AppIcon, type IconName } from '@/components/ui/app-icon';
 import { RiveMascotte } from '@/components/rive/RiveMascotte';
+import { HanziText, SpeakButton } from '@/components/tts';
 import { cn } from '@/lib/utils';
 
 type Stage =
@@ -193,30 +188,18 @@ function FlashStage({
   onReveal: () => void;
   onGrade: (grade: 'again' | 'good' | 'easy') => void;
 }) {
-  const speechOk = isSpeechAvailable();
-
   return (
     <div className="flex flex-1 flex-col justify-between gap-5">
       <Card className="flex flex-1 flex-col items-center justify-center px-6 py-12 text-center">
-        <p className="hanzi-text text-6xl font-bold text-foreground sm:text-7xl">{word.hanzi}</p>
+        <HanziText
+          text={word.hanzi}
+          as="p"
+          className="text-6xl font-bold text-foreground sm:text-7xl"
+        />
         <p className="mt-3 text-2xl text-primary">{word.pinyin}</p>
         <div className="mt-4 flex items-center justify-center gap-2">
-          <Button
-            variant="outline"
-            size="icon"
-            onClick={() => speechOk && speak(word.hanzi)}
-            aria-label="Écouter"
-          >
-            <Volume2 size={16} />
-          </Button>
-          <Button
-            variant="outline"
-            size="sm"
-            onClick={() => speechOk && speakSlow(word.hanzi)}
-            aria-label="Écouter au ralenti"
-          >
-            0.5x
-          </Button>
+          <SpeakButton text={word.hanzi} />
+          <SpeakButton text={word.hanzi} slow size="sm" variant="outline" label="0.5×" />
         </div>
 
         {revealed && (
@@ -229,9 +212,11 @@ function FlashStage({
             <p className="text-base font-semibold text-foreground">{word.translation}</p>
             {word.example && (
               <div className="mt-4 rounded-lg bg-muted p-4 text-left">
-                <p className="hanzi-text break-words text-base text-foreground">
-                  {word.example.hanzi}
-                </p>
+                <HanziText
+                  text={word.example.hanzi}
+                  as="p"
+                  className="break-words text-base text-foreground"
+                />
                 <p className="text-sm text-primary">{word.example.pinyin}</p>
                 <p className="mt-1 text-xs text-muted-foreground">{word.example.translation}</p>
               </div>
@@ -313,9 +298,11 @@ function QuizStage({
           {question.prompt}
         </p>
         <Card className="px-6 py-10 text-center">
-          <p className="hanzi-text text-5xl font-bold text-foreground sm:text-6xl">
-            {question.promptHanzi}
-          </p>
+          <HanziText
+            text={question.promptHanzi}
+            as="p"
+            className="text-5xl font-bold text-foreground sm:text-6xl"
+          />
           <p className="mt-2 text-xl text-primary">{question.promptPinyin}</p>
         </Card>
         <div className="flex flex-col gap-2">

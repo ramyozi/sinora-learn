@@ -15,6 +15,7 @@ import { Card } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { ThemeSwitcher } from '@/components/ThemeSwitcher';
+import { AudioSettings } from '@/components/tts/AudioSettings';
 
 export default function ProfilePage() {
   const router = useRouter();
@@ -103,6 +104,13 @@ export default function ProfilePage() {
             Apparence
           </h2>
           <ThemeSwitcher />
+        </Card>
+
+        <Card className="p-5 md:col-span-2">
+          <h2 className="mb-3 text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+            Lecture audio
+          </h2>
+          <AudioSettings />
         </Card>
 
         <Card className="p-5 md:col-span-2">

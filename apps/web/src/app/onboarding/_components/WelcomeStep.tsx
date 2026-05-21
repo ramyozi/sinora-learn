@@ -3,6 +3,7 @@
 import { motion } from 'framer-motion';
 import { Button } from '@/components/ui/button';
 import { RiveMascotte } from '@/components/rive/RiveMascotte';
+import { HanziText } from '@/components/tts';
 
 export function WelcomeStep({ onNext }: { onNext: () => void }) {
   return (
@@ -18,7 +19,11 @@ export function WelcomeStep({ onNext }: { onNext: () => void }) {
         </motion.div>
 
         <div className="flex flex-col gap-3 text-center">
-          <h1 className="display-text text-4xl font-bold text-foreground">你好</h1>
+          <HanziText
+            text="你好"
+            as="h1"
+            className="display-text text-4xl font-bold text-foreground"
+          />
           <p className="text-lg leading-snug text-foreground">
             Bienvenue. Je m&apos;appelle <span className="font-semibold text-primary">Mei</span>.
             <br />

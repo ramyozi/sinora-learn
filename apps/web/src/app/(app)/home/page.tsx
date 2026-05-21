@@ -15,6 +15,7 @@ import { Badge } from '@/components/ui/badge';
 import { Progress } from '@/components/ui/progress';
 import { AppIcon } from '@/components/ui/app-icon';
 import { RiveMascotte } from '@/components/rive/RiveMascotte';
+import { HanziText } from '@/components/tts';
 import { cn } from '@/lib/utils';
 
 const TONE_BG: Record<string, string> = {
@@ -50,9 +51,17 @@ export default function HomePage() {
       <header className="mb-6 flex items-end justify-between">
         <div className="flex flex-col gap-1">
           <span className="text-sm font-medium text-muted-foreground">{greeting}</span>
-          <h1 className="display-text text-3xl font-bold text-foreground md:text-4xl">
-            {name ?? '你好'}
-          </h1>
+          {name ? (
+            <h1 className="display-text break-words text-3xl font-bold text-foreground md:text-4xl">
+              {name}
+            </h1>
+          ) : (
+            <HanziText
+              text="你好"
+              as="h1"
+              className="display-text text-3xl font-bold text-foreground md:text-4xl"
+            />
+          )}
         </div>
         <RiveMascotte mood={streak >= 3 ? 'happy' : 'idle'} size={72} withShadow={false} />
       </header>

@@ -3,8 +3,8 @@
 import { use, useState } from 'react';
 import { useRouter, notFound } from 'next/navigation';
 import { motion } from 'framer-motion';
-import { Volume2, X } from 'lucide-react';
-import { isSpeechAvailable, speak, useProgression } from '@sinora-learn/core';
+import { X } from 'lucide-react';
+import { useProgression } from '@sinora-learn/core';
 import {
   DIALOGUE_BY_SLUG,
   restaurantOrderStory,
@@ -15,6 +15,7 @@ import {
 import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
 import { RiveMascotte } from '@/components/rive/RiveMascotte';
+import { HanziText, SpeakButton } from '@/components/tts';
 import { cn } from '@/lib/utils';
 
 const STORIES: Record<string, Story> = {
@@ -95,7 +96,6 @@ function NodeView({
   onAdvance: (nextId: string, xp?: number) => void;
   onAutoAdvance: () => void;
 }) {
-  const speechOk = isSpeechAvailable();
   const isUser = node.speaker === 'user';
 
   if (node.speaker === 'narrator' && node.note) {
@@ -127,19 +127,20 @@ function NodeView({
       {node.line && (
         <Card className={cn(isUser && 'border-primary/40 bg-primary/5')}>
           <div className="p-5">
-            <p className="hanzi-text break-words text-2xl font-bold text-foreground">
-              {node.line.hanzi}
-            </p>
+            <HanziText
+              text={node.line.hanzi}
+              as="p"
+              className="break-words text-2xl font-bold text-foreground"
+            />
             <p className="mt-1 text-base text-primary">{node.line.pinyin}</p>
             <p className="mt-2 text-sm text-muted-foreground">{node.line.translation}</p>
-            <Button
-              variant="outline"
+            <SpeakButton
+              text={node.line.hanzi}
               size="sm"
+              variant="outline"
+              label="Écouter"
               className="mt-3"
-              onClick={() => speechOk && speak(node.line!.hanzi)}
-            >
-              <Volume2 size={14} /> Écouter
-            </Button>
+            />
           </div>
         </Card>
       )}
@@ -155,9 +156,9 @@ function NodeView({
             >
               <p className="text-sm font-semibold text-foreground">{choice.label}</p>
               {choice.utterance && (
-                <p className="hanzi-text mt-1 break-words text-base text-foreground">
-                  {choice.utterance.hanzi}{' '}
-                  <span className="ml-1 text-xs text-primary">{choice.utterance.pinyin}</span>
+                <p className="mt-1 flex flex-wrap items-baseline gap-2 break-words text-base text-foreground">
+                  <HanziText text={choice.utterance.hanzi} inert className="font-medium" />
+                  <span className="text-xs text-primary">{choice.utterance.pinyin}</span>
                 </p>
               )}
             </button>

@@ -4,6 +4,7 @@ import { motion } from 'framer-motion';
 import { useProfile } from '@sinora-learn/core';
 import { Button } from '@/components/ui/button';
 import { RiveMascotte } from '@/components/rive/RiveMascotte';
+import { HanziText } from '@/components/tts';
 
 export function ReadyStep({ onFinish }: { onFinish: () => void }) {
   const name = useProfile((s) => s.displayName);
@@ -29,7 +30,11 @@ export function ReadyStep({ onFinish }: { onFinish: () => void }) {
             <br />
             Tu vas voir, c&apos;est plus facile que tu ne crois.
           </p>
-          <p className="hanzi-text text-4xl text-primary">加油</p>
+          <HanziText
+            text="加油"
+            as="p"
+            className="text-4xl text-primary"
+          />
           <p className="text-sm italic text-muted-foreground">
             jiā yóu : courage, donne tout.
           </p>

@@ -3,12 +3,10 @@
 import { useEffect, useMemo, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { motion } from 'framer-motion';
-import { Volume2, X } from 'lucide-react';
+import { X } from 'lucide-react';
 import {
   dueCards,
-  isSpeechAvailable,
   review as srsReview,
-  speak,
   useProgression,
   type SrsCard,
 } from '@sinora-learn/core';
@@ -17,6 +15,7 @@ import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
 import { Progress } from '@/components/ui/progress';
 import { RiveMascotte } from '@/components/rive/RiveMascotte';
+import { HanziText, SpeakButton } from '@/components/tts';
 
 export default function ReviewPage() {
   const router = useRouter();
@@ -102,7 +101,6 @@ export default function ReviewPage() {
 
   const word = current ? WORDS_BY_ID[current.wordId] : null;
   if (!word) return null;
-  const speechOk = isSpeechAvailable();
 
   return (
     <div className="mx-auto flex min-h-[100dvh] w-full max-w-xl flex-col px-5 pt-[calc(var(--safe-top)+1rem)] pb-[calc(var(--safe-bottom)+1.25rem)] md:px-0 md:py-10">
@@ -126,17 +124,13 @@ export default function ReviewPage() {
         className="flex flex-1 flex-col justify-between"
       >
         <Card className="flex flex-1 flex-col items-center justify-center px-6 py-12 text-center">
-          <p className="hanzi-text text-6xl font-bold text-foreground sm:text-7xl">{word.hanzi}</p>
+          <HanziText
+            text={word.hanzi}
+            as="p"
+            className="text-6xl font-bold text-foreground sm:text-7xl"
+          />
           <p className="mt-3 text-2xl text-primary">{word.pinyin}</p>
-          <Button
-            variant="outline"
-            size="icon"
-            className="mt-4"
-            onClick={() => speechOk && speak(word.hanzi)}
-            aria-label="Écouter"
-          >
-            <Volume2 size={16} />
-          </Button>
+          <SpeakButton text={word.hanzi} className="mt-4" />
           {revealed && (
             <motion.p
               initial={{ opacity: 0, y: 8 }}
