@@ -1,112 +1,244 @@
 @import 'tailwindcss';
 
-@theme {
+/*
+ * Sinora Learn — design tokens
+ *
+ * 3 themes (light, dark, calm), HSL channels, shadcn-compatible.
+ * Brand colors:
+ *  - cinnabar  (primary accent)
+ *  - jade      (success / progression)
+ *  - sand      (paper background)
+ *  - ink       (typography)
+ */
+
+@layer base {
+  :root {
+    --background: 40 16% 96%;
+    --foreground: 40 14% 12%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 40 14% 12%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 40 14% 12%;
+
+    --primary: 12 80% 54%;
+    --primary-foreground: 40 30% 98%;
+
+    --secondary: 40 12% 92%;
+    --secondary-foreground: 40 14% 18%;
+
+    --muted: 40 10% 93%;
+    --muted-foreground: 40 6% 40%;
+
+    --accent: 158 56% 38%;
+    --accent-foreground: 40 30% 98%;
+
+    --destructive: 0 72% 50%;
+    --destructive-foreground: 40 30% 98%;
+
+    --warning: 38 92% 50%;
+    --warning-foreground: 40 14% 12%;
+
+    --success: 158 56% 38%;
+    --success-foreground: 40 30% 98%;
+
+    --border: 40 12% 86%;
+    --input: 40 12% 86%;
+    --ring: 12 80% 54%;
+
+    --radius: 0.875rem;
+
+    --safe-top: env(safe-area-inset-top, 0px);
+    --safe-bottom: env(safe-area-inset-bottom, 0px);
+
+    color-scheme: light;
+  }
+
+  .dark {
+    --background: 40 10% 8%;
+    --foreground: 40 14% 92%;
+
+    --card: 40 10% 11%;
+    --card-foreground: 40 14% 92%;
+
+    --popover: 40 10% 11%;
+    --popover-foreground: 40 14% 92%;
+
+    --primary: 12 78% 60%;
+    --primary-foreground: 40 10% 8%;
+
+    --secondary: 40 8% 18%;
+    --secondary-foreground: 40 14% 92%;
+
+    --muted: 40 8% 18%;
+    --muted-foreground: 40 6% 62%;
+
+    --accent: 158 46% 48%;
+    --accent-foreground: 40 10% 8%;
+
+    --destructive: 0 68% 56%;
+    --destructive-foreground: 40 10% 8%;
+
+    --warning: 38 80% 56%;
+    --warning-foreground: 40 10% 8%;
+
+    --success: 158 46% 48%;
+    --success-foreground: 40 10% 8%;
+
+    --border: 40 8% 22%;
+    --input: 40 8% 22%;
+    --ring: 12 78% 60%;
+
+    color-scheme: dark;
+  }
+
+  .calm {
+    --background: 36 22% 94%;
+    --foreground: 36 14% 22%;
+
+    --card: 36 22% 97%;
+    --card-foreground: 36 14% 22%;
+
+    --popover: 36 22% 97%;
+    --popover-foreground: 36 14% 22%;
+
+    --primary: 14 38% 46%;
+    --primary-foreground: 36 24% 96%;
+
+    --secondary: 36 18% 88%;
+    --secondary-foreground: 36 14% 24%;
+
+    --muted: 36 18% 89%;
+    --muted-foreground: 36 8% 42%;
+
+    --accent: 158 24% 42%;
+    --accent-foreground: 36 24% 96%;
+
+    --destructive: 0 44% 48%;
+    --destructive-foreground: 36 24% 96%;
+
+    --warning: 38 56% 50%;
+    --warning-foreground: 36 14% 22%;
+
+    --success: 158 24% 42%;
+    --success-foreground: 36 24% 96%;
+
+    --border: 36 14% 82%;
+    --input: 36 14% 82%;
+    --ring: 14 38% 46%;
+
+    color-scheme: light;
+  }
+}
+
+@theme inline {
   --font-sans: 'Inter', 'Noto Sans SC', system-ui, sans-serif;
   --font-display: 'Fraunces', 'Noto Serif SC', Georgia, serif;
   --font-hanzi: 'Noto Serif SC', 'Songti SC', serif;
 
-  --color-brand-50: #fff4ef;
-  --color-brand-100: #ffe1d3;
-  --color-brand-200: #ffbea1;
-  --color-brand-300: #ff9469;
-  --color-brand-400: #ff6a3d;
-  --color-brand-500: #e8462a;
-  --color-brand-600: #c5331e;
-  --color-brand-700: #9c281a;
-  --color-brand-800: #71211a;
-  --color-brand-900: #4a1611;
+  --color-background: hsl(var(--background));
+  --color-foreground: hsl(var(--foreground));
 
-  --color-jade-50: #effaf5;
-  --color-jade-100: #d6f1e2;
-  --color-jade-200: #aee2c8;
-  --color-jade-300: #76cda6;
-  --color-jade-400: #3bb285;
-  --color-jade-500: #1e9970;
-  --color-jade-600: #16785a;
-  --color-jade-700: #13614a;
-  --color-jade-800: #114c3c;
-  --color-jade-900: #0d3a2f;
+  --color-card: hsl(var(--card));
+  --color-card-foreground: hsl(var(--card-foreground));
 
-  --color-gold-50: #fff9ec;
-  --color-gold-100: #fff0c6;
-  --color-gold-200: #ffdf86;
-  --color-gold-300: #ffc848;
-  --color-gold-400: #ffae1f;
-  --color-gold-500: #f08a07;
-  --color-gold-600: #c66704;
-  --color-gold-700: #9a4d09;
-  --color-gold-800: #7d3e0e;
-  --color-gold-900: #67340f;
+  --color-popover: hsl(var(--popover));
+  --color-popover-foreground: hsl(var(--popover-foreground));
 
-  --color-ink-50: #f7f6f3;
-  --color-ink-100: #ecebe5;
-  --color-ink-200: #d9d6cb;
-  --color-ink-300: #b8b3a4;
-  --color-ink-400: #8c8674;
-  --color-ink-500: #6a6555;
-  --color-ink-600: #4e4a3e;
-  --color-ink-700: #39362d;
-  --color-ink-800: #26241e;
-  --color-ink-900: #171612;
+  --color-primary: hsl(var(--primary));
+  --color-primary-foreground: hsl(var(--primary-foreground));
 
-  --radius-card: 1.25rem;
+  --color-secondary: hsl(var(--secondary));
+  --color-secondary-foreground: hsl(var(--secondary-foreground));
+
+  --color-muted: hsl(var(--muted));
+  --color-muted-foreground: hsl(var(--muted-foreground));
+
+  --color-accent: hsl(var(--accent));
+  --color-accent-foreground: hsl(var(--accent-foreground));
+
+  --color-destructive: hsl(var(--destructive));
+  --color-destructive-foreground: hsl(var(--destructive-foreground));
+
+  --color-warning: hsl(var(--warning));
+  --color-warning-foreground: hsl(var(--warning-foreground));
+
+  --color-success: hsl(var(--success));
+  --color-success-foreground: hsl(var(--success-foreground));
+
+  --color-border: hsl(var(--border));
+  --color-input: hsl(var(--input));
+  --color-ring: hsl(var(--ring));
+
+  --radius-sm: calc(var(--radius) - 6px);
+  --radius-md: calc(var(--radius) - 3px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 6px);
+  --radius-2xl: calc(var(--radius) + 12px);
+  --radius-card: var(--radius);
   --radius-pill: 9999px;
 }
 
-:root {
-  color-scheme: light;
-  --safe-top: env(safe-area-inset-top, 0px);
-  --safe-bottom: env(safe-area-inset-bottom, 0px);
-}
+@layer base {
+  * {
+    border-color: hsl(var(--border));
+  }
 
-html,
-body {
-  background:
-    radial-gradient(1200px 600px at 100% -20%, var(--color-gold-100), transparent 60%),
-    radial-gradient(900px 500px at -10% 110%, var(--color-brand-100), transparent 55%),
-    var(--color-ink-50);
-  color: var(--color-ink-800);
-  font-family: var(--font-sans);
-  -webkit-font-smoothing: antialiased;
-  text-rendering: optimizeLegibility;
-  overscroll-behavior-y: contain;
-}
+  html,
+  body {
+    background-color: hsl(var(--background));
+    color: hsl(var(--foreground));
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    overscroll-behavior-y: contain;
+  }
 
-body {
-  min-height: 100dvh;
-}
+  body {
+    min-height: 100dvh;
+  }
 
-* {
-  -webkit-tap-highlight-color: transparent;
-}
+  * {
+    -webkit-tap-highlight-color: transparent;
+  }
 
-.hanzi-text {
-  font-family: var(--font-hanzi);
-  letter-spacing: 0.02em;
-}
+  ::selection {
+    background-color: hsl(var(--primary) / 0.25);
+    color: hsl(var(--foreground));
+  }
 
-.display-text {
-  font-family: var(--font-display);
-  letter-spacing: -0.02em;
+  .hanzi-text {
+    font-family: var(--font-hanzi);
+    letter-spacing: 0.02em;
+  }
+
+  .display-text {
+    font-family: var(--font-display);
+    letter-spacing: -0.02em;
+  }
 }
 
 @keyframes shimmer {
-  0% { background-position: -200% 0; }
-  100% { background-position: 200% 0; }
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
 }
 
 .skeleton {
   background: linear-gradient(
     90deg,
-    var(--color-ink-100) 0%,
-    var(--color-ink-200) 50%,
-    var(--color-ink-100) 100%
+    hsl(var(--muted)) 0%,
+    hsl(var(--secondary)) 50%,
+    hsl(var(--muted)) 100%
   );
   background-size: 200% 100%;
   animation: shimmer 1.6s ease-in-out infinite;
 }
 
-/* Hide scrollbars on horizontal scrollers, keep functionality */
 .scroll-x-stealth {
   scrollbar-width: none;
 }

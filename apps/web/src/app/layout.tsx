@@ -1,9 +1,10 @@
 import type { Metadata, Viewport } from 'next';
 import './globals.css';
 import { ServiceWorkerRegistrar } from '@/components/ServiceWorkerRegistrar';
+import { ThemeProvider } from '@/components/providers/ThemeProvider';
 
 export const metadata: Metadata = {
-  title: 'Sinora Learn — Chinois pour voyageurs',
+  title: 'Sinora Learn : Chinois pour voyageurs',
   description:
     "Compagnon d'apprentissage du chinois pensé pour le voyage en Chine. Mobile-first, offline-friendly, immersif.",
   applicationName: 'Sinora Learn',
@@ -25,10 +26,12 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="fr">
+    <html lang="fr" suppressHydrationWarning>
       <body>
-        {children}
-        <ServiceWorkerRegistrar />
+        <ThemeProvider>
+          {children}
+          <ServiceWorkerRegistrar />
+        </ThemeProvider>
       </body>
     </html>
   );
