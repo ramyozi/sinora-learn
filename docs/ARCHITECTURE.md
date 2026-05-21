@@ -35,12 +35,12 @@ Design system. Tokens (couleurs, radius, shadows), primitives (`Button`, `Card`,
 
 Moteurs et états :
 
-- **storage** — wrapper IndexedDB avec fallback `localStorage`, export/import JSON
-- **srs** — répétition espacée FSRS-4.5 via `ts-fsrs`
-- **progression** — XP, niveau, streak, leçons complétées (Zustand + IndexedDB)
-- **profile** — préférences capturées à l'onboarding (Zustand + IndexedDB)
-- **audio** — synthèse vocale `zh-CN`
-- **pinyin** — helpers `pinyin-pro`
+- **storage** : wrapper IndexedDB avec fallback `localStorage`, export/import JSON
+- **srs** : répétition espacée FSRS-4.5 via `ts-fsrs`
+- **progression** : XP, niveau, streak, leçons complétées (Zustand + IndexedDB)
+- **profile** : préférences capturées à l'onboarding (Zustand + IndexedDB)
+- **audio** : synthèse vocale `zh-CN`
+- **pinyin** : helpers `pinyin-pro`
 
 ### `@sinora-learn/content`
 

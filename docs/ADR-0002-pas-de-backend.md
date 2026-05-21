@@ -1,4 +1,4 @@
-# ADR 0002 — Pas de backend en V1
+# ADR 0002 : Pas de backend en V1
 
 ## Contexte
 
@@ -13,7 +13,7 @@ Aucun backend. Tout vit dans IndexedDB sur l'appareil. Export/import JSON pour m
 - ✅ Premier lancement < 1 seconde, aucune friction. L'utilisateur ouvre, clique « C'est parti », commence.
 - ✅ Zéro coût d'infra.
 - ✅ Conformité RGPD triviale : on ne collecte rien.
-- ⚠️ Pas de sync multi-appareils — l'utilisateur exporte / importe manuellement.
+- ⚠️ Pas de sync multi-appareils : l'utilisateur exporte / importe manuellement.
 - ⚠️ Si l'utilisateur efface le cache du navigateur, il perd sa progression. C'est explicité dans `/profile`.
 
 ## Quand reconsidérer

@@ -1,7 +1,7 @@
 'use client';
 
 /**
- * Profil utilisateur — données capturées pendant l'onboarding.
+ * Profil utilisateur : données capturées pendant l'onboarding.
  */
 
 import { create } from 'zustand';

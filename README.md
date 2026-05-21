@@ -11,7 +11,7 @@ Sinora Learn est une application autonome de l'écosystème **Sinora**. Elle est
 - **Tailwind 4** pour le design system
 - **Framer Motion** pour les transitions
 - **Zustand** pour l'état client
-- **IndexedDB** (avec fallback `localStorage`) — aucune donnée n'est envoyée à un serveur
+- **IndexedDB** (avec fallback `localStorage`) : aucune donnée n'est envoyée à un serveur
 - **ts-fsrs** pour le moteur de répétition espacée
 - **hanzi-writer** pour le tracing des caractères
 - **pinyin-pro** pour la conversion phonétique

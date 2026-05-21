@@ -1,5 +1,5 @@
 /**
- * Persistance locale — wrapper IndexedDB minimaliste avec fallback localStorage.
+ * Persistance locale : wrapper IndexedDB minimaliste avec fallback localStorage.
  *
  * Pas de système de compte. Toute la progression vit sur l'appareil.
  * Export/import JSON disponible pour migration entre appareils.

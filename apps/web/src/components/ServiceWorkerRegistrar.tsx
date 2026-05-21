@@ -9,7 +9,7 @@ export function ServiceWorkerRegistrar() {
     if (process.env.NODE_ENV !== 'production') return;
     const onLoad = () => {
       navigator.serviceWorker.register('/sw.js').catch(() => {
-        /* silently ignore — feature is progressive */
+        /* silently ignore : feature is progressive */
       });
     };
     window.addEventListener('load', onLoad);

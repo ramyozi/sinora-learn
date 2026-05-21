@@ -1,4 +1,4 @@
-# ADR 0001 — Monorepo pnpm plutôt qu'app unique
+# ADR 0001 : Monorepo pnpm plutôt qu'app unique
 
 ## Contexte
 
@@ -8,10 +8,10 @@ Sinora Learn démarre comme une seule application Next.js. La tentation est de t
 
 Monorepo pnpm avec trois packages :
 
-- `apps/web` — l'app Next.js
-- `packages/core` — moteurs (SRS, storage, progression, profile)
-- `packages/ui` — design system
-- `packages/content` — données statiques typées
+- `apps/web` : l'app Next.js
+- `packages/core` : moteurs (SRS, storage, progression, profile)
+- `packages/ui` : design system
+- `packages/content` : données statiques typées
 
 ## Conséquences
 

@@ -1,7 +1,7 @@
 'use client';
 
 /**
- * Progression utilisateur — XP, niveau, streak, historique.
+ * Progression utilisateur : XP, niveau, streak, historique.
  *
  * Source de vérité côté client : Zustand store hydraté depuis IndexedDB
  * au montage. Toutes les mutations re-persistent.
@@ -71,7 +71,7 @@ interface ProgressionStore extends ProgressionState {
 }
 
 async function persist(state: ProgressionState): Promise<void> {
-  // Strip Zustand-attached methods — IndexedDB structured clone rejects functions.
+  // Strip Zustand-attached methods : IndexedDB structured clone rejects functions.
   const data = {
     xp: state.xp,
     level: state.level,

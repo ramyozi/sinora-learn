@@ -6,7 +6,7 @@
  */
 
 export const colors = {
-  // Brand primary — Cinnabar / lantern red
+  // Brand primary : Cinnabar / lantern red
   brand: {
     50: '#fff4ef',
     100: '#ffe1d3',
@@ -19,7 +19,7 @@ export const colors = {
     800: '#71211a',
     900: '#4a1611',
   },
-  // Accent — Jade / Imperial teal
+  // Accent : Jade / Imperial teal
   jade: {
     50: '#effaf5',
     100: '#d6f1e2',
@@ -32,7 +32,7 @@ export const colors = {
     800: '#114c3c',
     900: '#0d3a2f',
   },
-  // Accent — Golden / Imperial yellow
+  // Accent : Golden / Imperial yellow
   gold: {
     50: '#fff9ec',
     100: '#fff0c6',
@@ -45,7 +45,7 @@ export const colors = {
     800: '#7d3e0e',
     900: '#67340f',
   },
-  // Neutrals — deep ink / paper
+  // Neutrals : deep ink / paper
   ink: {
     50: '#f7f6f3',
     100: '#ecebe5',

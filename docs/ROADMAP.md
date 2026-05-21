@@ -1,6 +1,6 @@
 # Roadmap
 
-## V1 — Survie voyage (livré)
+## V1 : Survie voyage (livré)
 
 Objectif : un voyageur peut, en 2 semaines de pratique légère, gérer une arrivée en Chine.
 
@@ -18,7 +18,7 @@ Objectif : un voyageur peut, en 2 semaines de pratique légère, gérer une arri
 - PWA installable
 - Export/import JSON pour migrer
 
-## V2 — Immersion
+## V2 : Immersion
 
 - Plus de scénarios (hôtel, marché, urgence, social, anime/manga)
 - Système de personnages récurrents avec portraits
@@ -28,7 +28,7 @@ Objectif : un voyageur peut, en 2 semaines de pratique légère, gérer une arri
 - Thèmes débloquables (nuit, lanternes, jade)
 - Sélection de difficulté à la volée
 
-## V3 — Voix
+## V3 : Voix
 
 - Shadowing (répétition à voix haute)
 - Reconnaissance vocale (Web Speech API, fallback serveur)
@@ -36,7 +36,7 @@ Objectif : un voyageur peut, en 2 semaines de pratique légère, gérer une arri
 - Évaluation prosodie
 - Plus de hanzis (jusqu'à HSK 2)
 
-## V4 — IA
+## V4 : IA
 
 - Conversation libre avec un assistant
 - OCR : prendre en photo un menu et le traduire
@@ -47,5 +47,5 @@ Objectif : un voyageur peut, en 2 semaines de pratique légère, gérer une arri
 ## Hors-roadmap explicite
 
 - Cantonais (V5+ peut-être)
-- Apprentissage de la grammaire formelle (pas notre angle — on reste sur le contextuel)
+- Apprentissage de la grammaire formelle (pas notre angle : on reste sur le contextuel)
 - Modes compétitifs / leaderboards (pas notre ton)
