@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from 'next';
 import './globals.css';
 import { ServiceWorkerRegistrar } from '@/components/ServiceWorkerRegistrar';
 import { ThemeProvider } from '@/components/providers/ThemeProvider';
+import { TTSProvider, TTSErrorBanner } from '@/components/tts';
 
 export const metadata: Metadata = {
   title: 'Sinora Learn : Chinois pour voyageurs',
@@ -29,7 +30,10 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="fr" suppressHydrationWarning>
       <body>
         <ThemeProvider>
-          {children}
+          <TTSProvider>
+            {children}
+            <TTSErrorBanner />
+          </TTSProvider>
           <ServiceWorkerRegistrar />
         </ThemeProvider>
       </body>
