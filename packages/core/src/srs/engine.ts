@@ -6,7 +6,15 @@
  * recalcule la prochaine échéance.
  */
 
-import { fsrs, generatorParameters, Rating, State, createEmptyCard, type Card } from 'ts-fsrs';
+import {
+  fsrs,
+  generatorParameters,
+  Rating,
+  State,
+  createEmptyCard,
+  type Card,
+  type Grade,
+} from 'ts-fsrs';
 import { dbAll, dbDelete, dbGet, dbSet } from '../storage';
 
 const STORE = 'srs-cards';
@@ -15,7 +23,7 @@ const scheduler = fsrs(params);
 
 export type ReviewGrade = 'again' | 'hard' | 'good' | 'easy';
 
-const GRADE_MAP: Record<ReviewGrade, Rating> = {
+const GRADE_MAP: Record<ReviewGrade, Grade> = {
   again: Rating.Again,
   hard: Rating.Hard,
   good: Rating.Good,
