@@ -13,7 +13,7 @@
  */
 
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { getTTSEngine, type TTSOptions } from './engine';
+import { getTTSEngine, type TTSOptions } from '@sinora-learn/core';
 
 export type TTSState = 'idle' | 'playing' | 'error';
 

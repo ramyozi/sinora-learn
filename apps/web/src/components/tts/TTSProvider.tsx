@@ -10,7 +10,7 @@
  */
 
 import { createContext, useContext, type ReactNode } from 'react';
-import { useChineseTTS, type UseChineseTTSReturn } from '@sinora-learn/core';
+import { useChineseTTS, type UseChineseTTSReturn } from './useChineseTTS';
 
 const TTSContext = createContext<UseChineseTTSReturn | null>(null);
 
