@@ -1,7 +1,7 @@
 import type { Word } from '../types';
 
 /**
- * Dataset de survie voyage — V1.
+ * Dataset de survie voyage : V1.
  *
  * ~50 mots/phrases essentiels pour un premier séjour.
  * Couverture : politesse, transport, restaurant, hôtel, paiement, urgence, chiffres.

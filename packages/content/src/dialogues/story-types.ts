@@ -1,5 +1,5 @@
 /**
- * Format de dialogue Sinora Learn — V1.
+ * Format de dialogue Sinora Learn : V1.
  *
  * On utilise un format JSON simple plutôt qu'un binaire inkjs pour cette V1.
  * Quand le moteur de scénario gagnera en complexité (variables, conditions,

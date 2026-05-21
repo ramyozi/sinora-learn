@@ -38,6 +38,8 @@ export interface Word {
   audio?: string;
 }
 
+export type LessonTone = 'primary' | 'accent' | 'success' | 'muted';
+
 export interface Lesson {
   id: string;
   slug: string;
@@ -46,8 +48,8 @@ export interface Lesson {
   category: WordCategory;
   difficulty: Difficulty;
   description: string;
-  emoji: string;
-  tone: 'brand' | 'jade' | 'gold' | 'ink';
+  icon: string;
+  tone: LessonTone;
   wordIds: string[];
   xpReward: number;
 }
@@ -58,8 +60,8 @@ export interface DialogueScene {
   title: string;
   subtitle: string;
   description: string;
-  emoji: string;
-  tone: 'brand' | 'jade' | 'gold' | 'ink';
+  icon: string;
+  tone: LessonTone;
   difficulty: Difficulty;
   estimatedMinutes: number;
   /** Reference to an inkjs JSON story (loaded lazily). */
@@ -69,7 +71,7 @@ export interface DialogueScene {
 export interface CultureCard {
   id: string;
   title: string;
-  emoji: string;
+  icon: string;
   body: string;
   category: 'etiquette' | 'food' | 'apps' | 'transport' | 'travel-tip';
 }
@@ -80,6 +82,6 @@ export interface CharacterPortrait {
   hanzi: string;
   role: string;
   description: string;
-  /** SVG accent color */
-  color: 'brand' | 'jade' | 'gold' | 'ink';
+  /** Tone alias for the design system. */
+  color: LessonTone;
 }
