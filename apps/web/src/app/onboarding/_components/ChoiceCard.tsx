@@ -1,81 +1,65 @@
 'use client';
 
 import type { ReactNode } from 'react';
-import { motion } from 'framer-motion';
-import { cn } from '@sinora-learn/ui';
+import { Check } from 'lucide-react';
+import { cn } from '@/lib/utils';
+import { AppIcon, type IconName } from '@/components/ui/app-icon';
 
 interface ChoiceCardProps {
-  emoji: string;
+  iconName: IconName;
   title: string;
   description?: string;
   selected?: boolean;
   onClick: () => void;
-  accent?: 'brand' | 'jade' | 'gold' | 'ink';
   trailing?: ReactNode;
 }
 
-const accents = {
-  brand: {
-    ring: 'ring-brand-400',
-    bg: 'bg-brand-50',
-    text: 'text-brand-700',
-  },
-  jade: {
-    ring: 'ring-jade-400',
-    bg: 'bg-jade-50',
-    text: 'text-jade-700',
-  },
-  gold: {
-    ring: 'ring-gold-400',
-    bg: 'bg-gold-50',
-    text: 'text-gold-700',
-  },
-  ink: {
-    ring: 'ring-ink-700',
-    bg: 'bg-ink-100',
-    text: 'text-ink-800',
-  },
-};
-
 export function ChoiceCard({
-  emoji,
+  iconName,
   title,
   description,
   selected,
   onClick,
-  accent = 'brand',
   trailing,
 }: ChoiceCardProps) {
-  const a = accents[accent];
   return (
-    <motion.button
+    <button
       type="button"
       onClick={onClick}
-      whileTap={{ scale: 0.98 }}
-      whileHover={{ y: -1 }}
+      aria-pressed={selected}
       className={cn(
-        'flex w-full items-center gap-4 rounded-card bg-white p-4 text-left ring-1 ring-ink-200 transition-all',
-        'shadow-[0_4px_16px_-8px_rgba(74,22,17,0.12)]',
-        selected && `${a.bg} ring-2 ${a.ring}`,
+        'flex w-full items-center gap-4 rounded-card border border-border bg-card p-4 text-left transition-all',
+        'shadow-sm hover:border-border hover:bg-muted/50',
+        selected && 'border-primary bg-primary/5 ring-2 ring-primary/40 ring-offset-1 ring-offset-background',
       )}
     >
       <span
         className={cn(
-          'flex h-12 w-12 flex-none items-center justify-center rounded-2xl text-2xl',
-          selected ? 'bg-white' : 'bg-ink-50',
+          'flex h-11 w-11 flex-none items-center justify-center rounded-lg transition-colors',
+          selected ? 'bg-primary/15 text-primary' : 'bg-muted text-muted-foreground',
         )}
       >
-        {emoji}
+        <AppIcon name={iconName} size={20} strokeWidth={selected ? 2.2 : 1.75} />
       </span>
-      <span className="flex-1">
-        <span className={cn('block font-semibold', selected ? a.text : 'text-ink-800')}>
+      <span className="min-w-0 flex-1">
+        <span
+          className={cn(
+            'block break-words font-semibold leading-tight',
+            selected ? 'text-foreground' : 'text-foreground',
+          )}
+        >
           {title}
         </span>
         {description && (
-          <span className="mt-0.5 block text-sm text-ink-500">{description}</span>
+          <span className="mt-0.5 block break-words text-sm text-muted-foreground">
+            {description}
+          </span>
         )}
       </span>
       {trailing}
-    </motion.button>
+      {selected && !trailing && (
+        <Check size={18} className="text-primary" aria-hidden />
+      )}
+    </button>
   );
 }

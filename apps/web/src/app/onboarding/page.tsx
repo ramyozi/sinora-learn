@@ -4,8 +4,15 @@ import { useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { motion } from 'framer-motion';
 import { useProfile } from '@sinora-learn/core';
-import { Screen, ProgressBar, HStack } from '@sinora-learn/ui';
-import { ONBOARDING_STEPS, nextStep, prevStep, stepIndex, type OnboardingStep } from './steps';
+import { Progress } from '@/components/ui/progress';
+import { Button } from '@/components/ui/button';
+import {
+  ONBOARDING_STEPS,
+  nextStep,
+  prevStep,
+  stepIndex,
+  type OnboardingStep,
+} from './steps';
 import { WelcomeStep } from './_components/WelcomeStep';
 import { LevelStep } from './_components/LevelStep';
 import { GoalStep } from './_components/GoalStep';
@@ -42,27 +49,23 @@ export default function OnboardingPage() {
     router.replace('/home');
   };
 
-  const progress = ((stepIndex(step) + 1) / ONBOARDING_STEPS.length) * 100;
+  const progressValue = ((stepIndex(step) + 1) / ONBOARDING_STEPS.length) * 100;
 
   return (
-    <Screen>
-      <HStack className="mb-6" gap={3}>
+    <main className="mx-auto flex min-h-[100dvh] w-full max-w-md flex-col px-5 pt-[calc(var(--safe-top)+1.25rem)] pb-[calc(var(--safe-bottom)+1.25rem)] md:max-w-lg md:px-8 md:py-10">
+      <div className="mb-6 flex items-center gap-3">
         {step !== 'welcome' && (
-          <button
-            type="button"
-            onClick={goBack}
-            className="text-sm font-medium text-ink-500 hover:text-ink-700"
-          >
+          <Button variant="ghost" size="sm" onClick={goBack}>
             ← retour
-          </button>
+          </Button>
         )}
         <div className="flex-1">
-          <ProgressBar value={progress} tone="brand" />
+          <Progress value={progressValue} tone="primary" />
         </div>
-        <span className="text-xs font-medium text-ink-500">
+        <span className="text-xs font-medium text-muted-foreground">
           {stepIndex(step) + 1}/{ONBOARDING_STEPS.length}
         </span>
-      </HStack>
+      </div>
 
       <motion.div
         key={step}
@@ -80,6 +83,6 @@ export default function OnboardingPage() {
         {step === 'name' && <NameStep onNext={goNext} />}
         {step === 'ready' && <ReadyStep onFinish={finish} />}
       </motion.div>
-    </Screen>
+    </main>
   );
 }

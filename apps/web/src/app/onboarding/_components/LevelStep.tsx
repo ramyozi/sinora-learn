@@ -1,26 +1,32 @@
 'use client';
 
 import { useProfile, type LearnerLevel } from '@sinora-learn/core';
-import { Button, VStack } from '@sinora-learn/ui';
+import { Button } from '@/components/ui/button';
+import type { IconName } from '@/components/ui/app-icon';
 import { StepHeader } from './StepHeader';
 import { ChoiceCard } from './ChoiceCard';
 
-const OPTIONS: Array<{ value: LearnerLevel; emoji: string; title: string; description: string }> = [
+const OPTIONS: Array<{
+  value: LearnerLevel;
+  icon: IconName;
+  title: string;
+  description: string;
+}> = [
   {
     value: 'discover',
-    emoji: '🌱',
+    icon: 'discover',
     title: 'Je découvre',
     description: 'Premier contact avec le chinois.',
   },
   {
     value: 'know-basics',
-    emoji: '🧭',
+    icon: 'basics',
     title: 'Quelques bases',
     description: 'Je connais bonjour, merci, peut-être les chiffres.',
   },
   {
     value: 'rebuilding',
-    emoji: '🔄',
+    icon: 'rebuilding',
     title: 'Je reprends',
     description: "J'avais commencé, j'aimerais réactiver.",
   },
@@ -31,29 +37,29 @@ export function LevelStep({ onNext }: { onNext: () => void }) {
   const setField = useProfile((s) => s.setField);
 
   return (
-    <VStack gap={5} className="flex-1 justify-between">
-      <VStack gap={4}>
+    <div className="flex flex-1 flex-col justify-between gap-5">
+      <div className="flex flex-col gap-4">
         <StepHeader
           eyebrow="Étape 1"
           title="Où en es-tu ?"
           subtitle="Aucune mauvaise réponse. On adapte le rythme."
         />
-        <VStack gap={3}>
+        <div className="flex flex-col gap-3">
           {OPTIONS.map((opt) => (
             <ChoiceCard
               key={opt.value}
-              emoji={opt.emoji}
+              iconName={opt.icon}
               title={opt.title}
               description={opt.description}
               selected={level === opt.value}
               onClick={() => void setField('level', opt.value)}
             />
           ))}
-        </VStack>
-      </VStack>
+        </div>
+      </div>
       <Button size="lg" block disabled={!level} onClick={onNext}>
         Continuer
       </Button>
-    </VStack>
+    </div>
   );
 }
