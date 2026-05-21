@@ -13,7 +13,10 @@ import {
   type SrsCard,
 } from '@sinora-learn/core';
 import { WORDS_BY_ID } from '@sinora-learn/content';
-import { Button, Card, HStack, Mascot, ProgressBar, VStack } from '@sinora-learn/ui';
+import { Button } from '@/components/ui/button';
+import { Card } from '@/components/ui/card';
+import { Progress } from '@/components/ui/progress';
+import { RiveMascotte } from '@/components/rive/RiveMascotte';
 
 export default function ReviewPage() {
   const router = useRouter();
@@ -42,20 +45,20 @@ export default function ReviewPage() {
 
   if (cards === null) {
     return (
-      <div className="flex min-h-[100dvh] items-center justify-center">
-        <div className="h-10 w-10 animate-pulse rounded-full bg-brand-300" />
+      <div className="flex min-h-[60vh] items-center justify-center">
+        <div className="h-10 w-10 animate-pulse rounded-full bg-primary/60" />
       </div>
     );
   }
 
   if (cards.length === 0) {
     return (
-      <div className="flex min-h-[100dvh] flex-col items-center justify-center px-5 text-center">
-        <Mascot mood="happy" size={160} />
-        <h1 className="display-text mt-4 text-2xl font-bold text-ink-900">
-          Aucune révision pour l'instant
+      <div className="flex min-h-[60vh] flex-col items-center justify-center px-5 text-center">
+        <RiveMascotte mood="happy" size={160} />
+        <h1 className="display-text mt-4 text-2xl font-bold text-foreground">
+          Aucune révision pour l&apos;instant
         </h1>
-        <p className="mt-2 text-sm text-ink-500">
+        <p className="mt-2 text-sm text-muted-foreground">
           Tes prochaines cartes apparaîtront ici quand elles seront dues.
         </p>
         <Button className="mt-6" onClick={() => router.push('/home')}>
@@ -67,14 +70,16 @@ export default function ReviewPage() {
 
   if (done) {
     return (
-      <div className="flex min-h-[100dvh] flex-col items-center justify-center px-5 text-center">
-        <Mascot mood="cheer" size={180} />
-        <h1 className="display-text mt-4 text-3xl font-bold text-ink-900">Révisions faites.</h1>
-        <p className="mt-2 text-sm text-ink-600">
+      <div className="flex min-h-[60vh] flex-col items-center justify-center px-5 text-center">
+        <RiveMascotte mood="cheer" size={180} />
+        <h1 className="display-text mt-4 text-3xl font-bold text-foreground">
+          Révisions faites.
+        </h1>
+        <p className="mt-2 text-sm text-muted-foreground">
           {reviewed} carte{reviewed > 1 ? 's' : ''} revues. +{reviewed * 2} XP
         </p>
         <Button className="mt-6" onClick={() => router.push('/home')}>
-          Retour à l'accueil
+          Retour à l&apos;accueil
         </Button>
       </div>
     );
@@ -100,20 +105,15 @@ export default function ReviewPage() {
   const speechOk = isSpeechAvailable();
 
   return (
-    <div className="flex min-h-[100dvh] flex-col px-5 pt-[calc(var(--safe-top)+1rem)] pb-[calc(var(--safe-bottom)+1.25rem)]">
+    <div className="mx-auto flex min-h-[100dvh] w-full max-w-xl flex-col px-5 pt-[calc(var(--safe-top)+1rem)] pb-[calc(var(--safe-bottom)+1.25rem)] md:px-0 md:py-10">
       <header className="mb-4 flex items-center gap-3">
-        <button
-          type="button"
-          onClick={() => router.back()}
-          aria-label="fermer"
-          className="flex h-9 w-9 items-center justify-center rounded-full bg-white text-ink-600 ring-1 ring-ink-200"
-        >
+        <Button variant="outline" size="icon" onClick={() => router.back()} aria-label="Quitter">
           <X size={18} />
-        </button>
+        </Button>
         <div className="flex-1">
-          <ProgressBar value={index} max={cards.length} tone="jade" />
+          <Progress value={index} max={cards.length} tone="success" />
         </div>
-        <span className="text-xs font-medium text-ink-500">
+        <span className="text-xs font-medium text-muted-foreground">
           {index + 1}/{cards.length}
         </span>
       </header>
@@ -125,54 +125,50 @@ export default function ReviewPage() {
         transition={{ duration: 0.22 }}
         className="flex flex-1 flex-col justify-between"
       >
-          <Card padded className="flex flex-1 flex-col items-center justify-center text-center !py-12">
-            <p className="hanzi-text text-7xl font-bold text-ink-900">{word.hanzi}</p>
-            <p className="mt-3 text-2xl text-brand-600">{word.pinyin}</p>
-            <button
-              type="button"
-              onClick={() => speechOk && speak(word.hanzi)}
-              className="mt-4 inline-flex h-9 w-9 items-center justify-center rounded-full bg-brand-50 text-brand-600 ring-1 ring-brand-200"
-              aria-label="écouter"
+        <Card className="flex flex-1 flex-col items-center justify-center px-6 py-12 text-center">
+          <p className="hanzi-text text-6xl font-bold text-foreground sm:text-7xl">{word.hanzi}</p>
+          <p className="mt-3 text-2xl text-primary">{word.pinyin}</p>
+          <Button
+            variant="outline"
+            size="icon"
+            className="mt-4"
+            onClick={() => speechOk && speak(word.hanzi)}
+            aria-label="Écouter"
+          >
+            <Volume2 size={16} />
+          </Button>
+          {revealed && (
+            <motion.p
+              initial={{ opacity: 0, y: 8 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.2 }}
+              className="mt-6 text-lg font-semibold text-foreground"
             >
-              <Volume2 size={16} />
-            </button>
-            {revealed && (
-              <motion.p
-                key="t"
-                initial={{ opacity: 0, y: 8 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.2 }}
-                className="mt-6 text-lg font-semibold text-ink-800"
-              >
-                {word.translation}
-              </motion.p>
-            )}
-          </Card>
-
-          {!revealed ? (
-            <Button size="lg" block onClick={() => setRevealed(true)}>
-              Voir la réponse
-            </Button>
-          ) : (
-            <VStack gap={2}>
-              <HStack gap={2}>
-                <Button variant="secondary" block onClick={() => grade('again')}>
-                  Encore
-                </Button>
-                <Button variant="ghost" block onClick={() => grade('hard')}>
-                  Dur
-                </Button>
-              </HStack>
-              <HStack gap={2}>
-                <Button variant="jade" block onClick={() => grade('good')}>
-                  Bien
-                </Button>
-                <Button variant="gold" block onClick={() => grade('easy')}>
-                  Facile
-                </Button>
-              </HStack>
-            </VStack>
+              {word.translation}
+            </motion.p>
           )}
+        </Card>
+
+        {!revealed ? (
+          <Button size="lg" block className="mt-4" onClick={() => setRevealed(true)}>
+            Voir la réponse
+          </Button>
+        ) : (
+          <div className="mt-4 grid grid-cols-2 gap-2">
+            <Button variant="outline" block onClick={() => grade('again')}>
+              Encore
+            </Button>
+            <Button variant="ghost" block onClick={() => grade('hard')}>
+              Dur
+            </Button>
+            <Button variant="accent" block onClick={() => grade('good')}>
+              Bien
+            </Button>
+            <Button variant="default" block onClick={() => grade('easy')}>
+              Facile
+            </Button>
+          </div>
+        )}
       </motion.div>
     </div>
   );

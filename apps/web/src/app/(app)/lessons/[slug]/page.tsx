@@ -4,7 +4,7 @@ import { use, useEffect, useMemo, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { notFound } from 'next/navigation';
 import { motion } from 'framer-motion';
-import { ArrowLeft, ArrowRight, Volume2, X } from 'lucide-react';
+import { Volume2, X } from 'lucide-react';
 import {
   isSpeechAvailable,
   review as srsReview,
@@ -13,7 +13,12 @@ import {
   useProgression,
 } from '@sinora-learn/core';
 import { LESSON_BY_SLUG, wordsByIds, type Word } from '@sinora-learn/content';
-import { Button, Card, HStack, Mascot, ProgressBar, VStack } from '@sinora-learn/ui';
+import { Button } from '@/components/ui/button';
+import { Card } from '@/components/ui/card';
+import { Progress } from '@/components/ui/progress';
+import { AppIcon, type IconName } from '@/components/ui/app-icon';
+import { RiveMascotte } from '@/components/rive/RiveMascotte';
+import { cn } from '@/lib/utils';
 
 type Stage =
   | { kind: 'intro' }
@@ -82,18 +87,13 @@ export default function LessonRunner({ params }: { params: Promise<{ slug: strin
   }, [stage.kind, correctCount, lesson, markLessonDone, quizSet.length]);
 
   return (
-    <div className="flex min-h-[100dvh] flex-col px-5 pt-[calc(var(--safe-top)+1rem)] pb-[calc(var(--safe-bottom)+1.25rem)]">
+    <div className="mx-auto flex min-h-[100dvh] w-full max-w-xl flex-col px-5 pt-[calc(var(--safe-top)+1rem)] pb-[calc(var(--safe-bottom)+1.25rem)] md:px-0 md:py-10">
       <header className="mb-4 flex items-center gap-3">
-        <button
-          type="button"
-          onClick={() => router.back()}
-          aria-label="fermer"
-          className="flex h-9 w-9 items-center justify-center rounded-full bg-white text-ink-600 ring-1 ring-ink-200"
-        >
+        <Button variant="outline" size="icon" onClick={() => router.back()} aria-label="Quitter">
           <X size={18} />
-        </button>
+        </Button>
         <div className="flex-1">
-          <ProgressBar value={progressValue} max={total} tone="brand" />
+          <Progress value={progressValue} max={total} tone="primary" />
         </div>
       </header>
 
@@ -104,34 +104,34 @@ export default function LessonRunner({ params }: { params: Promise<{ slug: strin
         transition={{ duration: 0.22, ease: 'easeOut' }}
         className="flex flex-1 flex-col"
       >
-          {stage.kind === 'intro' && (
-            <IntroStage lesson={lesson!} onStart={startLesson} wordCount={words.length} />
-          )}
-          {stage.kind === 'flash' && words[stage.index] && (
-            <FlashStage
-              word={words[stage.index]!}
-              revealed={stage.revealed}
-              onReveal={() => setStage({ ...stage, revealed: true })}
-              onGrade={nextAfterFlash}
-            />
-          )}
-          {stage.kind === 'quiz' && quizSet[stage.index] && (
-            <QuizStage
-              question={quizSet[stage.index]!}
-              selected={stage.selected}
-              correct={stage.correct}
-              onAnswer={answerQuiz}
-              onContinue={nextAfterQuiz}
-            />
-          )}
-          {stage.kind === 'result' && (
-            <ResultStage
-              lesson={lesson!}
-              correctCount={correctCount}
-              quizTotal={quizSet.length}
-              onClose={() => router.push('/home')}
-            />
-          )}
+        {stage.kind === 'intro' && (
+          <IntroStage lesson={lesson!} onStart={startLesson} wordCount={words.length} />
+        )}
+        {stage.kind === 'flash' && words[stage.index] && (
+          <FlashStage
+            word={words[stage.index]!}
+            revealed={stage.revealed}
+            onReveal={() => setStage({ ...stage, revealed: true })}
+            onGrade={nextAfterFlash}
+          />
+        )}
+        {stage.kind === 'quiz' && quizSet[stage.index] && (
+          <QuizStage
+            question={quizSet[stage.index]!}
+            selected={stage.selected}
+            correct={stage.correct}
+            onAnswer={answerQuiz}
+            onContinue={nextAfterQuiz}
+          />
+        )}
+        {stage.kind === 'result' && (
+          <ResultStage
+            lesson={lesson!}
+            correctCount={correctCount}
+            quizTotal={quizSet.length}
+            onClose={() => router.push('/home')}
+          />
+        )}
       </motion.div>
     </div>
   );
@@ -155,30 +155,30 @@ function IntroStage({
   wordCount,
   onStart,
 }: {
-  lesson: { title: string; subtitle: string; emoji: string; description: string; xpReward: number };
+  lesson: { title: string; subtitle: string; icon: string; description: string; xpReward: number };
   wordCount: number;
   onStart: () => void;
 }) {
   return (
-    <VStack gap={6} className="flex-1 justify-between pt-6">
-      <VStack gap={5} className="text-center">
-        <div className="flex justify-center">
-          <Mascot mood="happy" size={160} />
+    <div className="flex flex-1 flex-col justify-between gap-6 pt-6">
+      <div className="flex flex-col items-center gap-5 text-center">
+        <RiveMascotte mood="happy" size={160} />
+        <div className="flex flex-col items-center gap-2">
+          <span className="flex h-14 w-14 items-center justify-center rounded-2xl bg-primary/10 text-primary">
+            <AppIcon name={lesson.icon as IconName} size={28} />
+          </span>
+          <h1 className="display-text text-3xl font-bold text-foreground">{lesson.title}</h1>
+          <p className="text-sm text-muted-foreground">{lesson.subtitle}</p>
         </div>
-        <VStack gap={2}>
-          <span className="text-5xl">{lesson.emoji}</span>
-          <h1 className="display-text text-3xl font-bold text-ink-900">{lesson.title}</h1>
-          <p className="text-sm text-ink-500">{lesson.subtitle}</p>
-        </VStack>
-        <p className="text-base text-ink-700">{lesson.description}</p>
-        <p className="text-sm text-ink-500">
+        <p className="text-base text-foreground">{lesson.description}</p>
+        <p className="text-sm text-muted-foreground">
           {wordCount} mots à découvrir · {lesson.xpReward} XP en jeu
         </p>
-      </VStack>
+      </div>
       <Button size="lg" block onClick={onStart}>
         Commencer
       </Button>
-    </VStack>
+    </div>
   );
 }
 
@@ -196,54 +196,44 @@ function FlashStage({
   const speechOk = isSpeechAvailable();
 
   return (
-    <VStack gap={5} className="flex-1 justify-between">
-      <Card padded className="flex flex-1 flex-col items-center justify-center text-center !py-12">
-        <button
-          type="button"
-          onClick={() => speechOk && speak(word.hanzi)}
-          className="absolute top-4 right-4 flex h-10 w-10 items-center justify-center rounded-full bg-brand-50 text-brand-600 ring-1 ring-brand-200"
-          aria-label="écouter"
-          style={{ position: 'relative' }}
-        />
-        <VStack gap={3}>
-          <p className="hanzi-text text-7xl font-bold text-ink-900">{word.hanzi}</p>
-          <p className="text-2xl text-brand-600">{word.pinyin}</p>
-          <HStack className="justify-center" gap={2}>
-            <button
-              type="button"
-              onClick={() => speechOk && speak(word.hanzi)}
-              className="inline-flex h-9 w-9 items-center justify-center rounded-full bg-brand-50 text-brand-600 ring-1 ring-brand-200"
-              aria-label="écouter à vitesse normale"
-            >
-              <Volume2 size={16} />
-            </button>
-            <button
-              type="button"
-              onClick={() => speechOk && speakSlow(word.hanzi)}
-              className="inline-flex h-9 items-center justify-center rounded-full bg-brand-50 px-3 text-xs font-semibold text-brand-700 ring-1 ring-brand-200"
-              aria-label="écouter au ralenti"
-            >
-              0.5×
-            </button>
-          </HStack>
-        </VStack>
+    <div className="flex flex-1 flex-col justify-between gap-5">
+      <Card className="flex flex-1 flex-col items-center justify-center px-6 py-12 text-center">
+        <p className="hanzi-text text-6xl font-bold text-foreground sm:text-7xl">{word.hanzi}</p>
+        <p className="mt-3 text-2xl text-primary">{word.pinyin}</p>
+        <div className="mt-4 flex items-center justify-center gap-2">
+          <Button
+            variant="outline"
+            size="icon"
+            onClick={() => speechOk && speak(word.hanzi)}
+            aria-label="Écouter"
+          >
+            <Volume2 size={16} />
+          </Button>
+          <Button
+            variant="outline"
+            size="sm"
+            onClick={() => speechOk && speakSlow(word.hanzi)}
+            aria-label="Écouter au ralenti"
+          >
+            0.5x
+          </Button>
+        </div>
 
         {revealed && (
           <motion.div
-            key="reveal"
             initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.2 }}
             className="mt-8 w-full"
           >
-            <p className="text-base text-ink-700">
-              <span className="font-semibold">{word.translation}</span>
-            </p>
+            <p className="text-base font-semibold text-foreground">{word.translation}</p>
             {word.example && (
-              <div className="mt-4 rounded-xl bg-ink-50 p-3 text-left">
-                <p className="hanzi-text text-base text-ink-800">{word.example.hanzi}</p>
-                <p className="text-sm text-brand-600">{word.example.pinyin}</p>
-                <p className="mt-1 text-xs text-ink-500">{word.example.translation}</p>
+              <div className="mt-4 rounded-lg bg-muted p-4 text-left">
+                <p className="hanzi-text break-words text-base text-foreground">
+                  {word.example.hanzi}
+                </p>
+                <p className="text-sm text-primary">{word.example.pinyin}</p>
+                <p className="mt-1 text-xs text-muted-foreground">{word.example.translation}</p>
               </div>
             )}
           </motion.div>
@@ -255,19 +245,19 @@ function FlashStage({
           Montrer la traduction
         </Button>
       ) : (
-        <HStack gap={2}>
-          <Button variant="secondary" block onClick={() => onGrade('again')}>
+        <div className="grid grid-cols-3 gap-2">
+          <Button variant="outline" block onClick={() => onGrade('again')}>
             À revoir
           </Button>
-          <Button variant="jade" block onClick={() => onGrade('good')}>
+          <Button variant="accent" block onClick={() => onGrade('good')}>
             Je sais
           </Button>
-          <Button variant="gold" block onClick={() => onGrade('easy')}>
+          <Button variant="default" block onClick={() => onGrade('easy')}>
             Facile
           </Button>
-        </HStack>
+        </div>
       )}
-    </VStack>
+    </div>
   );
 }
 
@@ -294,7 +284,7 @@ function buildQuiz(words: Word[]): QuizQuestion[] {
       .map((w) => w.translation);
     const options = [correct.translation, ...distractors].sort(() => Math.random() - 0.5);
     return {
-      prompt: `Que signifie…`,
+      prompt: 'Que signifie',
       promptHanzi: correct.hanzi,
       promptPinyin: correct.pinyin,
       options,
@@ -317,16 +307,18 @@ function QuizStage({
   onContinue: () => void;
 }) {
   return (
-    <VStack gap={5} className="flex-1 justify-between">
-      <VStack gap={5}>
-        <p className="text-sm font-semibold uppercase tracking-wider text-brand-600">
+    <div className="flex flex-1 flex-col justify-between gap-5">
+      <div className="flex flex-col gap-5">
+        <p className="text-xs font-semibold uppercase tracking-wider text-primary">
           {question.prompt}
         </p>
-        <Card padded className="text-center !py-10">
-          <p className="hanzi-text text-6xl font-bold text-ink-900">{question.promptHanzi}</p>
-          <p className="mt-2 text-xl text-brand-600">{question.promptPinyin}</p>
+        <Card className="px-6 py-10 text-center">
+          <p className="hanzi-text text-5xl font-bold text-foreground sm:text-6xl">
+            {question.promptHanzi}
+          </p>
+          <p className="mt-2 text-xl text-primary">{question.promptPinyin}</p>
         </Card>
-        <VStack gap={2}>
+        <div className="flex flex-col gap-2">
           {question.options.map((opt) => {
             const isPicked = selected === opt;
             const isRight = correct !== null && opt === question.correct;
@@ -337,24 +329,23 @@ function QuizStage({
                 type="button"
                 disabled={selected !== null}
                 onClick={() => onAnswer(opt)}
-                className={`rounded-card bg-white px-4 py-4 text-left text-base font-medium ring-1 transition ${
-                  isRight
-                    ? 'bg-jade-50 text-jade-800 ring-jade-400'
-                    : isWrong
-                      ? 'bg-brand-50 text-brand-800 ring-brand-400'
-                      : 'text-ink-800 ring-ink-200 hover:bg-ink-50'
-                }`}
+                className={cn(
+                  'rounded-lg border bg-card px-4 py-4 text-left text-base font-medium transition-colors',
+                  isRight && 'border-success/60 bg-success/10 text-success',
+                  isWrong && 'border-destructive/60 bg-destructive/10 text-destructive',
+                  !isRight && !isWrong && 'border-border text-foreground hover:bg-muted',
+                )}
               >
-                {opt}
+                <span className="break-words">{opt}</span>
               </button>
             );
           })}
-        </VStack>
-      </VStack>
+        </div>
+      </div>
       <Button size="lg" block disabled={selected === null} onClick={onContinue}>
         Continuer
       </Button>
-    </VStack>
+    </div>
   );
 }
 
@@ -372,35 +363,35 @@ function ResultStage({
   const bonus = Math.round((correctCount / Math.max(quizTotal, 1)) * 10);
   const total = lesson.xpReward + bonus;
   return (
-    <VStack gap={6} className="flex-1 justify-between pt-4">
-      <VStack gap={5} className="text-center">
-        <div className="flex justify-center">
-          <Mascot mood="cheer" size={200} />
+    <div className="flex flex-1 flex-col justify-between gap-6 pt-4">
+      <div className="flex flex-col items-center gap-5 text-center">
+        <RiveMascotte mood="cheer" size={200} />
+        <div className="flex flex-col gap-2">
+          <h2 className="display-text text-3xl font-bold text-foreground">Bien joué.</h2>
+          <p className="text-base text-muted-foreground">
+            Tu as terminé <span className="font-semibold text-foreground">{lesson.title}</span>.
+          </p>
         </div>
-        <VStack gap={2}>
-          <h2 className="display-text text-3xl font-bold text-ink-900">Bien joué.</h2>
-          <p className="text-base text-ink-600">
-            Tu as terminé <span className="font-semibold">{lesson.title}</span>.
-          </p>
-        </VStack>
-        <Card tone="gold" className="text-center">
-          <p className="text-sm font-semibold uppercase tracking-wider text-ink-900/70">
-            XP gagnés
-          </p>
-          <p className="display-text text-4xl font-bold text-ink-900">+{total}</p>
-          <p className="mt-1 text-xs text-ink-800/80">
-            base {lesson.xpReward} + bonus précision {bonus}
-          </p>
+        <Card className="w-full bg-accent text-accent-foreground">
+          <div className="p-5 text-center">
+            <p className="text-xs font-semibold uppercase tracking-wider text-accent-foreground/80">
+              XP gagnés
+            </p>
+            <p className="display-text mt-1 text-4xl font-bold">+{total}</p>
+            <p className="mt-1 text-xs text-accent-foreground/80">
+              base {lesson.xpReward} + bonus précision {bonus}
+            </p>
+          </div>
         </Card>
         {quizTotal > 0 && (
-          <p className="text-sm text-ink-500">
+          <p className="text-sm text-muted-foreground">
             Quiz : {correctCount} / {quizTotal} bonnes réponses
           </p>
         )}
-      </VStack>
+      </div>
       <Button size="lg" block onClick={onClose}>
-        Retour à l'accueil
+        Retour à l&apos;accueil
       </Button>
-    </VStack>
+    </div>
   );
 }

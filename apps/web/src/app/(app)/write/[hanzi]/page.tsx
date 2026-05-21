@@ -3,14 +3,10 @@
 import { use, useEffect, useRef, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { Eraser, Play, RotateCcw, X } from 'lucide-react';
-import { Button, Card, HStack, Mascot, VStack } from '@sinora-learn/ui';
+import { Button } from '@/components/ui/button';
+import { Card } from '@/components/ui/card';
+import { RiveMascotte } from '@/components/rive/RiveMascotte';
 
-/**
- * Tracing d'un caractère via hanzi-writer.
- *
- * Le composant charge la lib dynamiquement (côté client uniquement) car elle
- * dépend de canvas DOM et n'a pas d'utilité en SSR.
- */
 export default function WritePage({ params }: { params: Promise<{ hanzi: string }> }) {
   const router = useRouter();
   const { hanzi } = use(params);
@@ -23,7 +19,6 @@ export default function WritePage({ params }: { params: Promise<{ hanzi: string 
 
   useEffect(() => {
     let cancelled = false;
-    let cleanup: (() => void) | undefined;
 
     (async () => {
       try {
@@ -34,23 +29,20 @@ export default function WritePage({ params }: { params: Promise<{ hanzi: string 
           width: 240,
           height: 240,
           padding: 8,
-          strokeColor: '#171612',
-          radicalColor: '#e8462a',
-          drawingColor: '#1e9970',
+          strokeColor: 'hsl(var(--foreground))',
+          radicalColor: 'hsl(var(--primary))',
+          drawingColor: 'hsl(var(--accent))',
           showHintAfterMisses: 1,
           strokeAnimationSpeed: 1,
           delayBetweenStrokes: 150,
         });
         writerRef.current = writer;
-        cleanup = () => {
-          /* writer has no destroy in v3; clearing container is enough */
-        };
       } catch (e) {
         if (!cancelled) {
           setError(
             e instanceof Error && e.message.includes('character data')
               ? `Caractère « ${character} » indisponible hors-ligne pour le moment.`
-              : 'Impossible de charger le module d\'écriture.',
+              : "Impossible de charger le module d'écriture.",
           );
         }
       }
@@ -58,7 +50,6 @@ export default function WritePage({ params }: { params: Promise<{ hanzi: string 
 
     return () => {
       cancelled = true;
-      cleanup?.();
     };
   }, [character]);
 
@@ -81,8 +72,8 @@ export default function WritePage({ params }: { params: Promise<{ hanzi: string 
       | null;
     w?.quiz?.({
       onComplete: (s) => {
-        const score = Math.max(0, 100 - s.totalMistakes * 12);
-        setScore(score);
+        const s2 = Math.max(0, 100 - s.totalMistakes * 12);
+        setScore(s2);
       },
     });
   }
@@ -94,38 +85,33 @@ export default function WritePage({ params }: { params: Promise<{ hanzi: string 
   }
 
   return (
-    <div className="flex min-h-[100dvh] flex-col px-5 pt-[calc(var(--safe-top)+1rem)] pb-[calc(var(--safe-bottom)+1.25rem)]">
+    <div className="mx-auto flex min-h-[100dvh] w-full max-w-xl flex-col px-5 pt-[calc(var(--safe-top)+1rem)] pb-[calc(var(--safe-bottom)+1.25rem)] md:px-0 md:py-10">
       <header className="mb-4 flex items-center gap-3">
-        <button
-          type="button"
-          onClick={() => router.back()}
-          aria-label="fermer"
-          className="flex h-9 w-9 items-center justify-center rounded-full bg-white text-ink-600 ring-1 ring-ink-200"
-        >
+        <Button variant="outline" size="icon" onClick={() => router.back()} aria-label="Fermer">
           <X size={18} />
-        </button>
-        <h1 className="display-text text-xl font-bold text-ink-900">Tracer</h1>
+        </Button>
+        <h1 className="display-text text-xl font-bold text-foreground">Tracer</h1>
       </header>
 
-      <VStack gap={6} className="flex-1">
-        <Card className="flex flex-col items-center !py-8">
+      <div className="flex flex-1 flex-col gap-5">
+        <Card className="flex flex-col items-center px-6 py-8">
           {error ? (
-            <VStack gap={3} className="text-center">
-              <Mascot mood="sad" size={120} />
-              <p className="text-sm text-ink-600">{error}</p>
-            </VStack>
+            <div className="flex flex-col items-center gap-3 text-center">
+              <RiveMascotte mood="sad" size={120} />
+              <p className="text-sm text-muted-foreground">{error}</p>
+            </div>
           ) : (
             <>
               <div
                 ref={containerRef}
-                className="rounded-2xl bg-ink-50 ring-1 ring-ink-100"
+                className="rounded-2xl bg-muted"
                 style={{ width: 240, height: 240 }}
               />
-              <p className="mt-4 text-xs text-ink-500">
+              <p className="mt-4 text-xs text-muted-foreground">
                 {mode === 'quiz'
-                  ? 'Trace les traits dans l\'ordre. Tu peux te tromper deux fois.'
+                  ? "Trace les traits dans l'ordre. Tu peux te tromper deux fois."
                   : mode === 'animate'
-                    ? 'Observe l\'ordre des traits.'
+                    ? "Observe l'ordre des traits."
                     : 'Démarre par regarder, puis essaie à ton tour.'}
               </p>
             </>
@@ -133,29 +119,35 @@ export default function WritePage({ params }: { params: Promise<{ hanzi: string 
         </Card>
 
         {score !== null && (
-          <Card tone={score >= 80 ? 'jade' : score >= 50 ? 'gold' : 'brand'} className="text-center">
-            <p className="text-sm font-semibold uppercase tracking-wider opacity-80">Précision</p>
-            <p className="display-text text-4xl font-bold">{score}%</p>
-            <p className="mt-1 text-xs opacity-80">
-              {score >= 80
-                ? 'Excellent.'
-                : score >= 50
-                  ? 'Bien. Réessaie pour viser le haut.'
-                  : 'Pas grave — recommence pour ancrer l\'ordre.'}
-            </p>
+          <Card className="bg-accent text-accent-foreground">
+            <div className="p-5 text-center">
+              <p className="text-xs font-semibold uppercase tracking-wider opacity-80">
+                Précision
+              </p>
+              <p className="display-text mt-1 text-4xl font-bold">{score}%</p>
+              <p className="mt-1 text-xs opacity-80">
+                {score >= 80
+                  ? 'Excellent.'
+                  : score >= 50
+                    ? 'Bien. Réessaie pour viser le haut.'
+                    : "Pas grave : recommence pour ancrer l'ordre."}
+              </p>
+            </div>
           </Card>
         )}
 
-        <HStack gap={2}>
-          <Button variant="secondary" block leadingIcon={<Play size={16} />} onClick={animate}>
-            Animer
+        <div className="flex gap-2">
+          <Button variant="outline" block onClick={animate}>
+            <Play size={16} /> Animer
           </Button>
-          <Button block leadingIcon={<Eraser size={16} />} onClick={quiz}>
-            S'entraîner
+          <Button block onClick={quiz}>
+            <Eraser size={16} /> S&apos;entraîner
           </Button>
-          <Button variant="ghost" leadingIcon={<RotateCcw size={16} />} onClick={reset} aria-label="reset" />
-        </HStack>
-      </VStack>
+          <Button variant="ghost" size="icon" onClick={reset} aria-label="Réinitialiser">
+            <RotateCcw size={16} />
+          </Button>
+        </div>
+      </div>
     </div>
   );
 }
