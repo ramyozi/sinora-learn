@@ -1,7 +1,7 @@
 'use client';
 
 /**
- * Mei — mascotte de Sinora Learn.
+ * Mei : mascotte de Sinora Learn.
  *
  * Petit panda voyageur. SVG animé via Framer Motion.
  * Une intégration Rive viendra dans une version ultérieure ; cette implémentation
@@ -58,7 +58,7 @@ export function Mascot({ mood = 'idle', size = 160, className, withShadow = true
       {withShadow && (
         <motion.div
           aria-hidden
-          className="absolute bottom-0 left-1/2 h-2 rounded-pill bg-ink-900/20 blur-[2px]"
+          className="absolute bottom-0 left-1/2 h-2 rounded-pill bg-foreground/20 blur-[2px]"
           style={{ width: size * 0.55, translateX: '-50%' }}
           animate={{ scaleX: mood === 'cheer' ? [1, 0.8, 1] : [1, 0.95, 1] }}
           transition={{ duration: bobDuration, repeat: Infinity, ease: 'easeInOut' }}
@@ -210,19 +210,26 @@ function Sparkles({ size }: { size: number }) {
     { cx: '8%', cy: '60%', delay: 0.45 },
   ];
 
+  const sparkleSize = size * 0.14;
+
   return (
     <>
       {sparkles.map((s, i) => (
-        <motion.span
+        <motion.svg
           key={i}
-          className="pointer-events-none absolute text-gold-400"
-          style={{ left: s.cx, top: s.cy, fontSize: size * 0.12 }}
+          viewBox="0 0 24 24"
+          width={sparkleSize}
+          height={sparkleSize}
+          fill="currentColor"
+          aria-hidden
+          className="pointer-events-none absolute text-amber-400"
+          style={{ left: s.cx, top: s.cy }}
           initial={{ scale: 0, opacity: 0, rotate: 0 }}
           animate={{ scale: [0, 1.2, 0], opacity: [0, 1, 0], rotate: 180 }}
           transition={{ duration: 1.2, repeat: Infinity, delay: s.delay, ease: 'easeOut' }}
         >
-          ✦
-        </motion.span>
+          <path d="M12 2 L13.5 9 L20 10.5 L13.5 12 L12 19 L10.5 12 L4 10.5 L10.5 9 Z" />
+        </motion.svg>
       ))}
     </>
   );
