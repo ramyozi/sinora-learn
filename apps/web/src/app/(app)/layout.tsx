@@ -21,8 +21,8 @@ export default function AppGroupLayout({ children }: { children: ReactNode }) {
 
   if (!hydrated) {
     return (
-      <div className="flex min-h-[100dvh] items-center justify-center">
-        <div className="h-10 w-10 animate-pulse rounded-full bg-brand-300" />
+      <div className="flex min-h-[100dvh] items-center justify-center bg-background">
+        <div className="h-10 w-10 animate-pulse rounded-full bg-primary/60" />
       </div>
     );
   }
