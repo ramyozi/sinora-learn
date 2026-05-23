@@ -20,3 +20,12 @@ export {
   type StoryChoice,
 } from './dialogues';
 export { CULTURE_CARDS } from './culture';
+export {
+  HSK1_CHARACTERS,
+  HSK1_BY_ID,
+  HSK1_BY_HANZI,
+  CHARACTER_GROUPS,
+  charactersByGroup,
+  type CharacterGroup,
+} from './writing';
+export type { CharacterCard } from './types-writing';
