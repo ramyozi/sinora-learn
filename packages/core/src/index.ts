@@ -4,3 +4,4 @@ export * from './pinyin';
 export * from './audio';
 export * from './progression';
 export * from './profile';
+export * from './writing';
