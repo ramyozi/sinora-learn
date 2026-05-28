@@ -6,7 +6,7 @@
  */
 
 const DB_NAME = 'sinora-learn';
-const DB_VERSION = 1;
+const DB_VERSION = 2;
 
 export type StoreName =
   | 'profile'
@@ -14,7 +14,8 @@ export type StoreName =
   | 'srs-cards'
   | 'lesson-history'
   | 'dialogue-state'
-  | 'settings';
+  | 'settings'
+  | 'writing-cards';
 
 const STORES: StoreName[] = [
   'profile',
@@ -23,6 +24,7 @@ const STORES: StoreName[] = [
   'lesson-history',
   'dialogue-state',
   'settings',
+  'writing-cards',
 ];
 
 const isBrowser = typeof window !== 'undefined';
