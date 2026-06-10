@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
-import { ArrowRight, Flame, Sparkles, Check } from 'lucide-react';
+import { ArrowRight, Flame, Sparkles, Check, PenLine } from 'lucide-react';
 import {
   stats as srsStats,
   useProfile,
@@ -116,6 +116,16 @@ export default function HomePage() {
               />
             </Link>
           )}
+
+          <Link href="/learn/writing" className="block">
+            <ActionCard
+              accent="primary"
+              icon={<PenLine size={16} aria-hidden />}
+              eyebrow="Écriture"
+              title="Tracer les caractères"
+              subtitle="HSK1, mode trace ou challenge"
+            />
+          </Link>
 
           {featuredDialogue && (
             <Link href={`/dialogues/${featuredDialogue.slug}`} className="block md:col-span-2">
