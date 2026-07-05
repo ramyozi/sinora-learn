@@ -5,21 +5,46 @@ import { useRouter } from 'next/navigation';
 import { notFound } from 'next/navigation';
 import { motion } from 'framer-motion';
 import { X } from 'lucide-react';
-import { review as srsReview, useProgression } from '@sinora-learn/core';
-import { LESSON_BY_SLUG, wordsByIds, type Word } from '@sinora-learn/content';
+import {
+  review as srsReview,
+  reviewWriting,
+  useProfile,
+  useProgression,
+  type QuizMode,
+  type WritingScoreSummary,
+} from '@sinora-learn/core';
+import { HSK1_BY_HANZI, LESSON_BY_SLUG, wordsByIds, type Word } from '@sinora-learn/content';
 import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
 import { Progress } from '@/components/ui/progress';
 import { AppIcon, type IconName } from '@/components/ui/app-icon';
 import { RiveMascotte } from '@/components/rive/RiveMascotte';
 import { HanziText, SpeakButton } from '@/components/tts';
+import { WritingPad } from '@/components/writing';
 import { cn } from '@/lib/utils';
 
 type Stage =
   | { kind: 'intro' }
   | { kind: 'flash'; index: number; revealed: boolean }
-  | { kind: 'quiz'; index: number; selected: string | null; correct: boolean | null }
+  | { kind: 'quiz'; index: number; selected: string | null; correct: boolean | null; writeScore: WritingScoreSummary | null }
   | { kind: 'result' };
+
+type QuizQuestion =
+  | {
+      kind: 'comprehension';
+      prompt: string;
+      promptHanzi: string;
+      promptPinyin: string;
+      options: string[];
+      correct: string;
+    }
+  | {
+      kind: 'writing';
+      prompt: string;
+      character: string;
+      pinyin: string;
+      meaning: string;
+    };
 
 export default function LessonRunner({ params }: { params: Promise<{ slug: string }> }) {
   const router = useRouter();
@@ -28,7 +53,8 @@ export default function LessonRunner({ params }: { params: Promise<{ slug: strin
   if (!lesson) notFound();
 
   const words = useMemo(() => wordsByIds(lesson!.wordIds), [lesson]);
-  const quizSet = useMemo(() => buildQuiz(words), [words]);
+  const quizMode = useProfile((s) => s.quizMode);
+  const quizSet = useMemo(() => buildQuiz(words, quizMode), [words, quizMode]);
   const [stage, setStage] = useState<Stage>({ kind: 'intro' });
   const [correctCount, setCorrectCount] = useState(0);
   const markLessonDone = useProgression((s) => s.markLessonDone);
@@ -51,25 +77,36 @@ export default function LessonRunner({ params }: { params: Promise<{ slug: strin
     const nextIndex = stage.index + 1;
     if (nextIndex < words.length) {
       setStage({ kind: 'flash', index: nextIndex, revealed: false });
+    } else if (quizSet.length > 0) {
+      setStage({ kind: 'quiz', index: 0, selected: null, correct: null, writeScore: null });
     } else {
-      setStage({ kind: 'quiz', index: 0, selected: null, correct: null });
+      setStage({ kind: 'result' });
     }
   }
 
   function answerQuiz(choice: string) {
     if (stage.kind !== 'quiz') return;
     const q = quizSet[stage.index];
-    if (!q) return;
+    if (!q || q.kind !== 'comprehension') return;
     const ok = choice === q.correct;
     setStage({ ...stage, selected: choice, correct: ok });
     if (ok) setCorrectCount((c) => c + 1);
+  }
+
+  async function answerWriting(summary: WritingScoreSummary) {
+    if (stage.kind !== 'quiz') return;
+    const q = quizSet[stage.index];
+    if (!q || q.kind !== 'writing') return;
+    setStage({ ...stage, writeScore: summary, correct: summary.score >= 50 });
+    if (summary.score >= 50) setCorrectCount((c) => c + 1);
+    await reviewWriting(q.character, { score: summary.score });
   }
 
   function nextAfterQuiz() {
     if (stage.kind !== 'quiz') return;
     const nextIndex = stage.index + 1;
     if (nextIndex < quizSet.length) {
-      setStage({ kind: 'quiz', index: nextIndex, selected: null, correct: null });
+      setStage({ kind: 'quiz', index: nextIndex, selected: null, correct: null, writeScore: null });
     } else {
       setStage({ kind: 'result' });
     }
@@ -115,7 +152,9 @@ export default function LessonRunner({ params }: { params: Promise<{ slug: strin
             question={quizSet[stage.index]!}
             selected={stage.selected}
             correct={stage.correct}
-            onAnswer={answerQuiz}
+            writeScore={stage.writeScore}
+            onAnswerMcq={answerQuiz}
+            onAnswerWriting={answerWriting}
             onContinue={nextAfterQuiz}
           />
         )}
@@ -246,35 +285,69 @@ function FlashStage({
   );
 }
 
-interface QuizQuestion {
-  prompt: string;
-  promptHanzi: string;
-  promptPinyin: string;
-  options: string[];
-  correct: string;
-}
-
-function buildQuiz(words: Word[]): QuizQuestion[] {
+/**
+ * Construit le set de questions du quiz selon le mode utilisateur.
+ *
+ *  - 'comprehension' : QCM traduction sur des mots tirés au hasard
+ *  - 'writing'       : tracer chaque caractère HSK1 mono-hanzi de la leçon ;
+ *                      si aucun ne qualifie, retombe sur QCM
+ *  - 'mixed'         : alterne, priorité au type qui qualifie
+ *
+ * Une question d'écriture ne peut être posée que sur un mot dont le hanzi
+ * est un caractère unique et présent dans `HSK1_BY_HANZI`. Les autres
+ * tombent en QCM traduction.
+ */
+function buildQuiz(words: Word[], mode: QuizMode): QuizQuestion[] {
   if (words.length < 3) return [];
-  const pickIdx = words
-    .map((_, i) => i)
-    .sort(() => Math.random() - 0.5)
-    .slice(0, Math.min(4, words.length));
-  return pickIdx.map((i) => {
-    const correct = words[i]!;
+
+  const writable = words.filter(
+    (w) => Array.from(w.hanzi).length === 1 && HSK1_BY_HANZI[w.hanzi],
+  );
+
+  const buildMcq = (correct: Word): QuizQuestion => {
     const distractors = words
-      .filter((_, j) => j !== i)
+      .filter((w) => w.id !== correct.id)
       .sort(() => Math.random() - 0.5)
       .slice(0, 3)
       .map((w) => w.translation);
     const options = [correct.translation, ...distractors].sort(() => Math.random() - 0.5);
     return {
+      kind: 'comprehension',
       prompt: 'Que signifie',
       promptHanzi: correct.hanzi,
       promptPinyin: correct.pinyin,
       options,
       correct: correct.translation,
     };
+  };
+
+  const buildWriting = (w: Word): QuizQuestion => ({
+    kind: 'writing',
+    prompt: 'Écris ce caractère',
+    character: w.hanzi,
+    pinyin: w.pinyin,
+    meaning: w.translation,
+  });
+
+  // Tire au hasard 4 mots de la leçon pour le quiz.
+  const sample = words.slice().sort(() => Math.random() - 0.5).slice(0, Math.min(4, words.length));
+
+  if (mode === 'comprehension') {
+    return sample.map((w) => buildMcq(w));
+  }
+
+  if (mode === 'writing') {
+    if (writable.length === 0) return sample.map(buildMcq);
+    return sample.map((w) =>
+      Array.from(w.hanzi).length === 1 && HSK1_BY_HANZI[w.hanzi] ? buildWriting(w) : buildMcq(w),
+    );
+  }
+
+  // mixed : alterne, en privilégiant writing quand qualifie
+  return sample.map((w, i) => {
+    const canWrite = Array.from(w.hanzi).length === 1 && HSK1_BY_HANZI[w.hanzi];
+    const useWriting = canWrite && i % 2 === 0;
+    return useWriting ? buildWriting(w) : buildMcq(w);
   });
 }
 
@@ -282,15 +355,40 @@ function QuizStage({
   question,
   selected,
   correct,
-  onAnswer,
+  writeScore,
+  onAnswerMcq,
+  onAnswerWriting,
   onContinue,
 }: {
   question: QuizQuestion;
   selected: string | null;
   correct: boolean | null;
-  onAnswer: (choice: string) => void;
+  writeScore: WritingScoreSummary | null;
+  onAnswerMcq: (choice: string) => void;
+  onAnswerWriting: (summary: WritingScoreSummary) => void;
   onContinue: () => void;
 }) {
+  if (question.kind === 'writing') {
+    return (
+      <div className="flex flex-1 flex-col justify-between gap-5">
+        <div className="flex flex-col gap-4">
+          <p className="text-xs font-semibold uppercase tracking-wider text-primary">
+            {question.prompt}
+          </p>
+          <Card className="px-6 py-6 text-center">
+            <p className="text-base text-muted-foreground">{question.meaning}</p>
+            <p className="mt-1 text-2xl text-primary">{question.pinyin}</p>
+            <SpeakButton text={question.character} className="mt-3" size="sm" variant="outline" label="Écouter" />
+          </Card>
+          <WritingPad character={question.character} onScore={onAnswerWriting} />
+        </div>
+        <Button size="lg" block disabled={!writeScore} onClick={onContinue}>
+          Continuer
+        </Button>
+      </div>
+    );
+  }
+
   return (
     <div className="flex flex-1 flex-col justify-between gap-5">
       <div className="flex flex-col gap-5">
@@ -315,7 +413,7 @@ function QuizStage({
                 key={opt}
                 type="button"
                 disabled={selected !== null}
-                onClick={() => onAnswer(opt)}
+                onClick={() => onAnswerMcq(opt)}
                 className={cn(
                   'rounded-lg border bg-card px-4 py-4 text-left text-base font-medium transition-colors',
                   isRight && 'border-success/60 bg-success/10 text-success',
