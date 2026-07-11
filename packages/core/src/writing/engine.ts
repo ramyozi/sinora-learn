@@ -50,12 +50,80 @@ export interface WritingEngineOptions {
 
 const DEFAULT_OPTIONS: Required<Omit<WritingEngineOptions, 'hidden'>> & { hidden: boolean } = {
   size: 240,
-  strokeColor: 'hsl(var(--foreground))',
-  drawingColor: 'hsl(var(--accent))',
-  radicalColor: 'hsl(var(--primary))',
+  // Important : on résout les couleurs au moment du `create` via
+  // resolveTheme(). Ces valeurs ne sont utilisées que si l'appelant
+  // surcharge avec une couleur concrète. hanzi-writer applique ces
+  // strings directement comme attribut `fill` SVG, et les CSS vars
+  // (`hsl(var(--name))`) ne sont pas garanties d'être résolues dans ce
+  // contexte par tous les navigateurs : on s'épargne le risque.
+  strokeColor: '#1c1b17',
+  drawingColor: '#1e9970',
+  radicalColor: '#e8462a',
   showHintAfterMisses: 1,
   hidden: false,
 };
+
+/**
+ * Convertit un triplet HSL (`h s% l%`) en hex.
+ *
+ * hanzi-writer 3.x parse seulement les couleurs avec un parseur maison qui
+ * accepte hex et `rgb(r, g, b)` mais REJETTE la syntaxe CSS Color L4
+ * `hsl(h s% l%)` (sans virgules) renvoyée par `getComputedStyle` quand on
+ * lit une CSS var. On convertit donc systématiquement en hex.
+ */
+function hslTripletToHex(triplet: string): string | null {
+  const match = triplet.trim().match(/^(\d+(?:\.\d+)?)[ ,]+(\d+(?:\.\d+)?)%[ ,]+(\d+(?:\.\d+)?)%/);
+  if (!match) return null;
+  const h = Number(match[1]);
+  const s = Number(match[2]) / 100;
+  const l = Number(match[3]) / 100;
+  const c = (1 - Math.abs(2 * l - 1)) * s;
+  const hp = h / 60;
+  const x = c * (1 - Math.abs((hp % 2) - 1));
+  let r1 = 0;
+  let g1 = 0;
+  let b1 = 0;
+  if (hp >= 0 && hp < 1) [r1, g1, b1] = [c, x, 0];
+  else if (hp < 2) [r1, g1, b1] = [x, c, 0];
+  else if (hp < 3) [r1, g1, b1] = [0, c, x];
+  else if (hp < 4) [r1, g1, b1] = [0, x, c];
+  else if (hp < 5) [r1, g1, b1] = [x, 0, c];
+  else [r1, g1, b1] = [c, 0, x];
+  const m = l - c / 2;
+  const to255 = (v: number) => Math.round((v + m) * 255);
+  const hex = (n: number) => n.toString(16).padStart(2, '0');
+  return `#${hex(to255(r1))}${hex(to255(g1))}${hex(to255(b1))}`;
+}
+
+/**
+ * Résout les variables CSS de thème en couleurs hex compatibles hanzi-writer.
+ *
+ * Si l'élément hôte n'est pas dans le DOM, on retombe sur les couleurs
+ * statiques de la V1 light theme.
+ */
+function resolveTheme(): {
+  strokeColor: string;
+  drawingColor: string;
+  radicalColor: string;
+} {
+  const fallback = {
+    strokeColor: '#1c1b17',
+    drawingColor: '#1e9970',
+    radicalColor: '#e8462a',
+  };
+  if (typeof window === 'undefined' || typeof document === 'undefined') return fallback;
+  const cs = getComputedStyle(document.documentElement);
+  const pick = (name: string, fb: string) => {
+    const v = cs.getPropertyValue(name).trim();
+    if (!v) return fb;
+    return hslTripletToHex(v) ?? fb;
+  };
+  return {
+    strokeColor: pick('--foreground', fallback.strokeColor),
+    drawingColor: pick('--accent', fallback.drawingColor),
+    radicalColor: pick('--primary', fallback.radicalColor),
+  };
+}
 
 /**
  * Crée un engine attaché à un élément du DOM, pour un caractère donné.
@@ -69,10 +137,15 @@ export async function createEngine(
   if (typeof window === 'undefined') {
     throw new Error('writing engine is browser-only');
   }
-  const opts = { ...DEFAULT_OPTIONS, ...options };
+  const theme = resolveTheme();
+  const opts = { ...DEFAULT_OPTIONS, ...theme, ...options };
 
   const mod = await import('hanzi-writer');
-  const HanziWriter = mod.default;
+  // hanzi-writer expose le constructeur comme default ou comme l'export
+  // entier selon le bundler. On gère les deux cas.
+  const HanziWriter =
+    (mod as unknown as { default?: typeof import('hanzi-writer').default }).default ??
+    (mod as unknown as typeof import('hanzi-writer').default);
 
   container.innerHTML = '';
   const writer = HanziWriter.create(container, character, {
@@ -86,6 +159,10 @@ export async function createEngine(
     strokeAnimationSpeed: 1,
     delayBetweenStrokes: 150,
     showCharacter: !opts.hidden,
+    onLoadCharDataError: (err: unknown) => {
+      // eslint-disable-next-line no-console
+      console.error('[writing-engine] data load failed', character, err);
+    },
   });
 
   // Capture pour mesurer le nombre total de traits une fois le caractère chargé.

@@ -16,6 +16,7 @@ import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { ThemeSwitcher } from '@/components/ThemeSwitcher';
 import { AudioSettings } from '@/components/tts/AudioSettings';
+import { QuizModeSelector } from '@/components/settings/QuizModeSelector';
 
 export default function ProfilePage() {
   const router = useRouter();
@@ -111,6 +112,17 @@ export default function ProfilePage() {
             Lecture audio
           </h2>
           <AudioSettings />
+        </Card>
+
+        <Card className="p-5 md:col-span-2">
+          <h2 className="mb-2 text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+            Mode de quiz dans les leçons
+          </h2>
+          <p className="mb-3 text-xs text-muted-foreground">
+            « Écriture » et « Mixte » nécessitent que les caractères du quiz fassent partie du
+            dataset HSK1 du module écriture.
+          </p>
+          <QuizModeSelector />
         </Card>
 
         <Card className="p-5 md:col-span-2">

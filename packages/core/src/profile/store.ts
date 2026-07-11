@@ -13,6 +13,7 @@ const KEY = 'state';
 export type LearnerLevel = 'discover' | 'know-basics' | 'rebuilding';
 export type DailyGoal = 5 | 10 | 15 | 25;
 export type LearnerStyle = 'casual' | 'serious' | 'travel-focused';
+export type QuizMode = 'comprehension' | 'writing' | 'mixed';
 
 export interface ProfileState {
   hydrated: boolean;
@@ -23,6 +24,7 @@ export interface ProfileState {
   travelPlanned: boolean | null;
   favoriteCity: string | null;
   style: LearnerStyle | null;
+  quizMode: QuizMode;
   createdAt: string | null;
 }
 
@@ -35,6 +37,7 @@ const initialState: ProfileState = {
   travelPlanned: null,
   favoriteCity: null,
   style: null,
+  quizMode: 'comprehension',
   createdAt: null,
 };
 
@@ -55,6 +58,7 @@ async function persist(state: ProfileState): Promise<void> {
     travelPlanned: state.travelPlanned,
     favoriteCity: state.favoriteCity,
     style: state.style,
+    quizMode: state.quizMode,
     createdAt: state.createdAt,
   };
   await dbSet(STORE, KEY, data);
