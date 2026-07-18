@@ -47,6 +47,28 @@
     --input: 40 12% 86%;
     --ring: 12 80% 54%;
 
+    /* Tokens dédiés au tracé de caractère hanzi-writer.
+     * stroke : trait principal du caractère (visible)
+     * outline : squelette indicatif sous les traits (faible présence)
+     * guide  : repères / hint flash après faute
+     * success : trait dessiné correctement par l'utilisateur
+     * error  : trait incorrect / faute
+     */
+    --hanzi-stroke: 25 8% 22%;
+    --hanzi-outline: 25 6% 78%;
+    --hanzi-guide: 25 8% 60%;
+    --hanzi-success: 158 50% 38%;
+    --hanzi-error: 0 65% 50%;
+
+    /* Tokens mascotte : couleurs panda lisibles dans tous les thèmes.
+     * mascot-ink : oreilles / cernes / bouche (sombre en light, plus clair en dark)
+     * mascot-skin : tête + ventre (clair en light, légèrement plus sombre en dark)
+     * mascot-cheek : joues / blush (rose chaud)
+     */
+    --mascot-ink: 25 12% 14%;
+    --mascot-skin: 40 30% 97%;
+    --mascot-cheek: 12 70% 82%;
+
     --radius: 0.875rem;
 
     --safe-top: env(safe-area-inset-top, 0px);
@@ -90,6 +112,24 @@
     --input: 40 8% 22%;
     --ring: 12 78% 60%;
 
+    /* Dark : strokes en cream doux (pas pur blanc), outline gris medium,
+     * guide assez visible pour servir d'indice après faute, success et
+     * error légèrement plus clairs pour ressortir sur fond sombre.
+     */
+    --hanzi-stroke: 40 14% 88%;
+    --hanzi-outline: 40 6% 42%;
+    --hanzi-guide: 40 8% 60%;
+    --hanzi-success: 158 50% 58%;
+    --hanzi-error: 0 65% 65%;
+
+    /* Mascotte en dark : on inverse la palette pour garder le panda
+     * lisible sur le fond. Oreilles et yeux deviennent gris clair
+     * (pour ne pas se confondre avec le bg sombre), tête reste cream.
+     */
+    --mascot-ink: 40 14% 80%;
+    --mascot-skin: 40 14% 92%;
+    --mascot-cheek: 12 50% 65%;
+
     color-scheme: dark;
   }
 
@@ -127,6 +167,17 @@
     --border: 36 14% 82%;
     --input: 36 14% 82%;
     --ring: 14 38% 46%;
+
+    /* Calm : palette désaturée, contraste doux mais lisible. */
+    --hanzi-stroke: 32 14% 28%;
+    --hanzi-outline: 32 10% 70%;
+    --hanzi-guide: 32 12% 55%;
+    --hanzi-success: 158 28% 38%;
+    --hanzi-error: 0 44% 50%;
+
+    --mascot-ink: 32 18% 22%;
+    --mascot-skin: 36 26% 96%;
+    --mascot-cheek: 12 40% 80%;
 
     color-scheme: light;
   }
