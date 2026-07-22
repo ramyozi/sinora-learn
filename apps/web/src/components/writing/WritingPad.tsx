@@ -9,6 +9,7 @@
 
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { Eraser, Play, RotateCcw, Trophy } from 'lucide-react';
+import { useTheme } from 'next-themes';
 import { createEngine, type WritingEngineHandle, type WritingScoreSummary } from '@sinora-learn/core';
 import { Button } from '@/components/ui/button';
 import { Loader2 } from 'lucide-react';
@@ -30,6 +31,11 @@ export function WritingPad({ character, size = 260, className, onScore }: Writin
   const [error, setError] = useState<string | null>(null);
   const [mode, setMode] = useState<WritingPadMode>('study');
   const [lastScore, setLastScore] = useState<WritingScoreSummary | null>(null);
+  // `resolvedTheme` change quand l'utilisateur bascule light/dark/calm.
+  // L'engine doit être ré-instancié pour relire les tokens hanzi-* et
+  // appliquer les nouvelles couleurs au SVG (hanzi-writer ne supporte
+  // pas le re-paint dynamique des couleurs).
+  const { resolvedTheme } = useTheme();
 
   const handleScore = useCallback(
     (summary: WritingScoreSummary) => {
@@ -72,7 +78,7 @@ export function WritingPad({ character, size = 260, className, onScore }: Writin
       engineRef.current?.destroy();
       engineRef.current = null;
     };
-  }, [character, size]);
+  }, [character, size, resolvedTheme]);
 
   function animate() {
     setMode('study');
