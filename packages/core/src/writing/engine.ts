@@ -40,7 +40,10 @@ export interface WritingEngineHandle {
 
 export interface WritingEngineOptions {
   size?: number;
+  /** Override les couleurs résolues depuis les tokens `--hanzi-*`. */
   strokeColor?: string;
+  outlineColor?: string;
+  highlightColor?: string;
   drawingColor?: string;
   radicalColor?: string;
   showHintAfterMisses?: number;
@@ -48,20 +51,11 @@ export interface WritingEngineOptions {
   hidden?: boolean;
 }
 
-const DEFAULT_OPTIONS: Required<Omit<WritingEngineOptions, 'hidden'>> & { hidden: boolean } = {
+const DEFAULT_OPTIONS = {
   size: 240,
-  // Important : on résout les couleurs au moment du `create` via
-  // resolveTheme(). Ces valeurs ne sont utilisées que si l'appelant
-  // surcharge avec une couleur concrète. hanzi-writer applique ces
-  // strings directement comme attribut `fill` SVG, et les CSS vars
-  // (`hsl(var(--name))`) ne sont pas garanties d'être résolues dans ce
-  // contexte par tous les navigateurs : on s'épargne le risque.
-  strokeColor: '#1c1b17',
-  drawingColor: '#1e9970',
-  radicalColor: '#e8462a',
   showHintAfterMisses: 1,
   hidden: false,
-};
+} as const;
 
 /**
  * Convertit un triplet HSL (`h s% l%`) en hex.
@@ -96,19 +90,27 @@ function hslTripletToHex(triplet: string): string | null {
 }
 
 /**
- * Résout les variables CSS de thème en couleurs hex compatibles hanzi-writer.
+ * Résout les tokens hanzi (`--hanzi-stroke`, `--hanzi-outline`,
+ * `--hanzi-guide`, `--hanzi-success`, `--hanzi-error`) en couleurs hex
+ * compatibles avec le parseur interne de hanzi-writer (qui ne supporte
+ * pas la syntaxe CSS Color Level 4).
  *
- * Si l'élément hôte n'est pas dans le DOM, on retombe sur les couleurs
- * statiques de la V1 light theme.
+ * Hors navigateur, retombe sur les couleurs statiques du thème light.
  */
 function resolveTheme(): {
   strokeColor: string;
+  outlineColor: string;
+  highlightColor: string;
   drawingColor: string;
+  errorColor: string;
   radicalColor: string;
 } {
   const fallback = {
-    strokeColor: '#1c1b17',
-    drawingColor: '#1e9970',
+    strokeColor: '#3a352d',
+    outlineColor: '#c9c5bf',
+    highlightColor: '#9d9385',
+    drawingColor: '#319a64',
+    errorColor: '#d23434',
     radicalColor: '#e8462a',
   };
   if (typeof window === 'undefined' || typeof document === 'undefined') return fallback;
@@ -119,8 +121,13 @@ function resolveTheme(): {
     return hslTripletToHex(v) ?? fb;
   };
   return {
-    strokeColor: pick('--foreground', fallback.strokeColor),
-    drawingColor: pick('--accent', fallback.drawingColor),
+    strokeColor: pick('--hanzi-stroke', fallback.strokeColor),
+    outlineColor: pick('--hanzi-outline', fallback.outlineColor),
+    highlightColor: pick('--hanzi-guide', fallback.highlightColor),
+    drawingColor: pick('--hanzi-success', fallback.drawingColor),
+    errorColor: pick('--hanzi-error', fallback.errorColor),
+    // Le radical reste sur la teinte cinnabar pour distinguer les radicaux
+    // dans le caractère ; on lit `--primary` qui suit déjà le thème.
     radicalColor: pick('--primary', fallback.radicalColor),
   };
 }
@@ -153,8 +160,10 @@ export async function createEngine(
     height: opts.size,
     padding: 8,
     strokeColor: opts.strokeColor,
-    radicalColor: opts.radicalColor,
+    outlineColor: opts.outlineColor,
+    highlightColor: opts.highlightColor,
     drawingColor: opts.drawingColor,
+    radicalColor: opts.radicalColor,
     showHintAfterMisses: opts.showHintAfterMisses,
     strokeAnimationSpeed: 1,
     delayBetweenStrokes: 150,

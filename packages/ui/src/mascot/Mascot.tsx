@@ -100,14 +100,14 @@ function PandaSVG({ mood }: { mood: MascotMood }) {
         animate={{ y: mood === 'sad' ? 6 : 0 }}
         transition={{ type: 'spring', stiffness: 180, damping: 18 }}
       >
-        <ellipse cx="50" cy="55" rx="22" ry="24" fill="#1a1714" />
-        <ellipse cx="150" cy="55" rx="22" ry="24" fill="#1a1714" />
+        <ellipse cx="50" cy="55" rx="22" ry="24" fill="hsl(var(--mascot-ink))" />
+        <ellipse cx="150" cy="55" rx="22" ry="24" fill="hsl(var(--mascot-ink))" />
         <ellipse cx="50" cy="58" rx="11" ry="12" fill="#f4b9a4" opacity="0.7" />
         <ellipse cx="150" cy="58" rx="11" ry="12" fill="#f4b9a4" opacity="0.7" />
       </motion.g>
 
       {/* Head */}
-      <ellipse cx="100" cy="105" rx="68" ry="62" fill="#fdfaf3" stroke="#1a1714" strokeWidth="3" />
+      <ellipse cx="100" cy="105" rx="68" ry="62" fill="hsl(var(--mascot-skin))" stroke="hsl(var(--mascot-ink))" strokeWidth="3" />
 
       {/* Eye patches */}
       <motion.ellipse
@@ -115,7 +115,7 @@ function PandaSVG({ mood }: { mood: MascotMood }) {
         cy={108 + eyeY}
         rx="18"
         ry={eyeSquint ? 10 : 20}
-        fill="#1a1714"
+        fill="hsl(var(--mascot-ink))"
         transform="rotate(-15 74 108)"
         animate={{ ry: eyeSquint ? 10 : 20 }}
         transition={{ type: 'spring', stiffness: 260, damping: 20 }}
@@ -125,7 +125,7 @@ function PandaSVG({ mood }: { mood: MascotMood }) {
         cy={108 + eyeY}
         rx="18"
         ry={eyeSquint ? 10 : 20}
-        fill="#1a1714"
+        fill="hsl(var(--mascot-ink))"
         transform="rotate(15 126 108)"
         animate={{ ry: eyeSquint ? 10 : 20 }}
         transition={{ type: 'spring', stiffness: 260, damping: 20 }}
@@ -134,19 +134,19 @@ function PandaSVG({ mood }: { mood: MascotMood }) {
       {/* Eyes shine */}
       {!eyeSquint && (
         <>
-          <circle cx="78" cy="106" r="4" fill="#fdfaf3" />
-          <circle cx="130" cy="106" r="4" fill="#fdfaf3" />
+          <circle cx="78" cy="106" r="4" fill="hsl(var(--mascot-skin))" />
+          <circle cx="130" cy="106" r="4" fill="hsl(var(--mascot-skin))" />
         </>
       )}
 
       {/* Cheeks */}
-      <circle cx="64" cy="132" r="7" fill="#ffb6a0" opacity="0.6" />
-      <circle cx="136" cy="132" r="7" fill="#ffb6a0" opacity="0.6" />
+      <circle cx="64" cy="132" r="7" fill="hsl(var(--mascot-cheek))" opacity="0.7" />
+      <circle cx="136" cy="132" r="7" fill="hsl(var(--mascot-cheek))" opacity="0.7" />
 
       {/* Mouth */}
       <motion.path
         d={mouthPath}
-        stroke="#1a1714"
+        stroke="hsl(var(--mascot-ink))"
         strokeWidth="3"
         strokeLinecap="round"
         fill="none"
@@ -161,8 +161,8 @@ function PandaSVG({ mood }: { mood: MascotMood }) {
           animate={{ rotate: [-15, 15, -15] }}
           transition={{ duration: 0.7, repeat: Infinity, ease: 'easeInOut' }}
         >
-          <ellipse cx="38" cy="155" rx="14" ry="18" fill="#1a1714" />
-          <ellipse cx="34" cy="142" rx="6" ry="7" fill="#1a1714" />
+          <ellipse cx="38" cy="155" rx="14" ry="18" fill="hsl(var(--mascot-ink))" />
+          <ellipse cx="34" cy="142" rx="6" ry="7" fill="hsl(var(--mascot-ink))" />
         </motion.g>
       )}
 
@@ -175,7 +175,7 @@ function PandaSVG({ mood }: { mood: MascotMood }) {
             transition={{ duration: 0.4, type: 'spring' }}
             style={{ originX: '40px', originY: '150px' }}
           >
-            <ellipse cx="40" cy="135" rx="12" ry="22" fill="#1a1714" />
+            <ellipse cx="40" cy="135" rx="12" ry="22" fill="hsl(var(--mascot-ink))" />
           </motion.g>
           <motion.g
             initial={{ rotate: 0 }}
@@ -183,7 +183,7 @@ function PandaSVG({ mood }: { mood: MascotMood }) {
             transition={{ duration: 0.4, type: 'spring' }}
             style={{ originX: '160px', originY: '150px' }}
           >
-            <ellipse cx="160" cy="135" rx="12" ry="22" fill="#1a1714" />
+            <ellipse cx="160" cy="135" rx="12" ry="22" fill="hsl(var(--mascot-ink))" />
           </motion.g>
         </>
       )}
@@ -195,7 +195,7 @@ function PandaSVG({ mood }: { mood: MascotMood }) {
           animate={{ scale: 1, opacity: 1 }}
           transition={{ delay: 0.1 }}
         >
-          <ellipse cx="135" cy="148" rx="10" ry="12" fill="#1a1714" />
+          <ellipse cx="135" cy="148" rx="10" ry="12" fill="hsl(var(--mascot-ink))" />
         </motion.g>
       )}
     </svg>
