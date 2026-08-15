@@ -34,8 +34,32 @@ function tabActive(pathname: string | null, href: string): boolean {
   return false;
 }
 
+/**
+ * Routes "immersives" : leçons, dialogues, écriture d'un caractère,
+ * révisions. Ce sont des expériences focalisées avec leur propre bouton
+ * de fermeture (X). On retire la navigation (sidebar + tab bar) pour
+ * qu'elles occupent tout l'écran et que leur CTA bas ne soit jamais
+ * masqué par la tab bar mobile.
+ *
+ * Les catalogues (`/lessons`, `/dialogues`, `/learn/writing`) gardent
+ * la navigation : seules leurs sous-routes sont immersives.
+ */
+const IMMERSIVE_PREFIXES = ['/lessons/', '/dialogues/', '/learn/writing/', '/write/'];
+
+function isImmersiveRoute(pathname: string | null): boolean {
+  if (!pathname) return false;
+  if (pathname === '/review') return true;
+  return IMMERSIVE_PREFIXES.some((prefix) => pathname.startsWith(prefix));
+}
+
 export function AppShell({ children }: { children: ReactNode }) {
   const pathname = usePathname();
+
+  if (isImmersiveRoute(pathname)) {
+    // Plein écran : pas de sidebar, pas de tab bar. Le contenu runner
+    // gère lui-même son layout (min-h-[100dvh], safe-area, bouton X).
+    return <div className="min-h-[100dvh] bg-background text-foreground">{children}</div>;
+  }
 
   return (
     <div className="min-h-[100dvh] bg-background text-foreground md:flex">
