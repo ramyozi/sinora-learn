@@ -93,7 +93,9 @@ export default function WritingHomePage() {
       )}
 
       <Tabs defaultValue="people">
-        <TabsList className="flex w-full flex-wrap justify-start gap-1 bg-muted p-1">
+        {/* h-auto : sans ça, la base shadcn `h-10` fige la hauteur et les
+            filtres qui passent à la ligne débordent sous les cartes. */}
+        <TabsList className="flex h-auto w-full flex-wrap justify-start gap-1.5 bg-muted p-1.5">
           {CHARACTER_GROUPS.map((g) => (
             <TabsTrigger key={g} value={g}>
               {GROUP_LABELS[g]}
