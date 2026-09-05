@@ -24,22 +24,51 @@ interface WritingPadProps {
   onScore?: (summary: WritingScoreSummary) => void;
 }
 
-export function WritingPad({ character, size = 260, className, onScore }: WritingPadProps) {
+/**
+ * Calcule une taille de canvas adaptée à la largeur du viewport.
+ * Basée sur la largeur seulement (stable : ne change pas quand la barre
+ * d'adresse mobile apparaît/disparaît, contrairement à la hauteur).
+ */
+function responsiveSize(maxSize: number): number {
+  if (typeof window === 'undefined') return Math.min(maxSize, 260);
+  const fromWidth = window.innerWidth - 80;
+  return Math.max(196, Math.min(maxSize, fromWidth));
+}
+
+export function WritingPad({ character, size = 280, className, onScore }: WritingPadProps) {
   const containerRef = useRef<HTMLDivElement | null>(null);
   const engineRef = useRef<WritingEngineHandle | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [mode, setMode] = useState<WritingPadMode>('study');
   const [lastScore, setLastScore] = useState<WritingScoreSummary | null>(null);
+  // Le canvas piège le tactile (`touch-action: none`) uniquement pendant
+  // un tracé actif. En mode study, le tactile reste libre pour que le
+  // scroll de la page fonctionne même si le canvas remplit l'écran.
+  const [quizActive, setQuizActive] = useState(false);
+  // Taille du canvas adaptée au viewport, recalculée au resize.
+  const [padSize, setPadSize] = useState(() => responsiveSize(size));
   // `resolvedTheme` change quand l'utilisateur bascule light/dark/calm.
   // L'engine doit être ré-instancié pour relire les tokens hanzi-* et
   // appliquer les nouvelles couleurs au SVG (hanzi-writer ne supporte
   // pas le re-paint dynamique des couleurs).
   const { resolvedTheme } = useTheme();
 
+  useEffect(() => {
+    const onResize = () => setPadSize(responsiveSize(size));
+    onResize();
+    window.addEventListener('resize', onResize);
+    window.addEventListener('orientationchange', onResize);
+    return () => {
+      window.removeEventListener('resize', onResize);
+      window.removeEventListener('orientationchange', onResize);
+    };
+  }, [size]);
+
   const handleScore = useCallback(
     (summary: WritingScoreSummary) => {
       setLastScore(summary);
+      setQuizActive(false);
       onScore?.(summary);
     },
     [onScore],
@@ -52,10 +81,12 @@ export function WritingPad({ character, size = 260, className, onScore }: Writin
     setLastScore(null);
     setMode('study');
 
+    setQuizActive(false);
+
     (async () => {
       if (!containerRef.current) return;
       try {
-        const engine = await createEngine(containerRef.current, character, { size });
+        const engine = await createEngine(containerRef.current, character, { size: padSize });
         if (cancelled) {
           engine.destroy();
           return;
@@ -78,34 +109,40 @@ export function WritingPad({ character, size = 260, className, onScore }: Writin
       engineRef.current?.destroy();
       engineRef.current = null;
     };
-  }, [character, size, resolvedTheme]);
+  }, [character, padSize, resolvedTheme]);
 
   function animate() {
     setMode('study');
     setLastScore(null);
+    setQuizActive(false);
+    engineRef.current?.cancelQuiz();
+    engineRef.current?.showCharacter();
     engineRef.current?.animate();
   }
 
   function startTrace() {
-    setMode('trace');
-    setLastScore(null);
     const engine = engineRef.current;
     if (!engine) return;
+    setMode('trace');
+    setLastScore(null);
+    setQuizActive(true);
     engine.showCharacter();
     engine.quiz({ onComplete: handleScore });
   }
 
   function startChallenge() {
-    setMode('challenge');
-    setLastScore(null);
     const engine = engineRef.current;
     if (!engine) return;
+    setMode('challenge');
+    setLastScore(null);
+    setQuizActive(true);
     engine.hideCharacter();
     engine.quiz({ onComplete: handleScore });
   }
 
   function reset() {
     setLastScore(null);
+    setQuizActive(false);
     engineRef.current?.cancelQuiz();
     engineRef.current?.showCharacter();
     setMode('study');
@@ -123,8 +160,13 @@ export function WritingPad({ character, size = 260, className, onScore }: Writin
       <div className="relative">
         <div
           ref={containerRef}
-          className="rounded-2xl bg-muted ring-1 ring-border touch-none"
-          style={{ width: size, height: size }}
+          className={cn(
+            'rounded-2xl bg-muted ring-1 ring-border',
+            // Le tactile n'est piégé que pendant un tracé actif : sinon le
+            // scroll de la page reste possible en swipant sur le canvas.
+            quizActive ? 'touch-none' : 'touch-pan-y',
+          )}
+          style={{ width: padSize, height: padSize }}
           aria-label={`Zone d'écriture pour ${character}`}
         />
         {loading && (
