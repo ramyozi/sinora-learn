@@ -28,11 +28,17 @@ interface WritingPadProps {
  * Calcule une taille de canvas adaptée à la largeur du viewport.
  * Basée sur la largeur seulement (stable : ne change pas quand la barre
  * d'adresse mobile apparaît/disparaît, contrairement à la hauteur).
+ *
+ * Sur tablette et desktop (largeur >= 768px), on laisse le canvas grandir
+ * au-delà de `maxSize` jusqu'à 340px : la colonne de pratique y est large
+ * et un canvas plus grand est plus confortable pour tracer.
  */
 function responsiveSize(maxSize: number): number {
   if (typeof window === 'undefined') return Math.min(maxSize, 260);
-  const fromWidth = window.innerWidth - 80;
-  return Math.max(196, Math.min(maxSize, fromWidth));
+  const w = window.innerWidth;
+  const ceiling = w >= 768 ? Math.max(maxSize, 340) : maxSize;
+  const fromWidth = w - 80;
+  return Math.max(196, Math.min(ceiling, fromWidth));
 }
 
 export function WritingPad({ character, size = 280, className, onScore }: WritingPadProps) {
