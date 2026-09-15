@@ -3,11 +3,25 @@
  *
  * Le contenu est typé strictement pour qu'on puisse l'enrichir
  * sans casser les écrans qui le consomment.
+ *
+ * V2 : ajout des champs hsk, tonePattern, components, similarTo, appearsIn.
+ * Tous les champs ajoutés sont optionnels — les datasets V1 restent valides.
  */
 
 export type Difficulty = 'starter' | 'easy' | 'medium' | 'hard';
 
+/**
+ * Catégories de vocabulaire.
+ *
+ * V1 : 12 catégories de survie voyage.
+ * V2 : ajout de catégories plus fines (airport, metro, taxi, food, drink,
+ * wechat-alipay, family, work, medical, internet, lifestyle, negotiation).
+ *
+ * Les anciennes catégories restent utilisables ; les nouvelles permettent
+ * une filtration plus précise dans les écrans V2 (paths, travel mode).
+ */
 export type WordCategory =
+  // V1 (conservées)
   | 'greetings'
   | 'transport'
   | 'restaurant'
@@ -19,23 +33,93 @@ export type WordCategory =
   | 'social'
   | 'numbers'
   | 'time'
-  | 'culture';
+  | 'culture'
+  // V2 (granularité voyage)
+  | 'airport'
+  | 'metro'
+  | 'taxi'
+  | 'train'
+  | 'food'
+  | 'drink'
+  | 'negotiation'
+  | 'wechat-alipay'
+  | 'family'
+  | 'work'
+  | 'medical'
+  | 'internet'
+  | 'lifestyle';
+
+/**
+ * Tons du mandarin standard.
+ *
+ * 1 = ton plat (¯), 2 = montant (´), 3 = descendant-montant (ˇ),
+ * 4 = descendant (`), 5 = neutre (sans marque).
+ *
+ * Un mot composé porte un pattern de plusieurs tons (一个 = [1, 5]).
+ */
+export type Tone = 1 | 2 | 3 | 4 | 5;
+export type TonePattern = Tone[];
+
+/**
+ * Niveau HSK officiel (test de compétence en chinois).
+ *
+ * En V2, on couvre HSK 1 (~150 mots) et amorce HSK 2.
+ * `null` = mot voyage hors-HSK (utile mais pas dans la liste officielle).
+ */
+export type HskLevel = 1 | 2 | 3 | null;
+
+/**
+ * Villes chinoises proposées dans l'onboarding et le travel mode.
+ * Influence le vocabulaire prioritaire et les dialogues.
+ */
+export type City = 'Beijing' | 'Shanghai' | 'Guangzhou' | 'Xi\'an' | 'Chengdu' | 'Chongqing';
+
+/**
+ * Phrase d'exemple contextuelle.
+ *
+ * En V1, juste hanzi/pinyin/translation.
+ * En V2, on peut associer un locuteur (un personnage) et un audio dédié.
+ */
+export interface ExampleSentence {
+  hanzi: string;
+  pinyin: string;
+  translation: string;
+  /** ID d'un personnage pour le rendu (voix + portrait). V2+. */
+  speakerId?: string;
+  /** URL d'asset audio pré-enregistré. V2.x. */
+  audio?: string;
+}
 
 export interface Word {
   id: string;
   hanzi: string;
   pinyin: string;
   translation: string;
+  /** Sens littéral, utile pour comprendre la composition. */
   literal?: string;
   category: WordCategory;
   difficulty: Difficulty;
-  example?: {
-    hanzi: string;
-    pinyin: string;
-    translation: string;
-  };
+  example?: ExampleSentence;
   tags?: string[];
+  /** URL audio principal (voix native). */
   audio?: string;
+  /** URL audio version lente (pédagogique). V2+. */
+  audioSlow?: string;
+
+  // V2 — métadonnées pédagogiques
+
+  /** Niveau HSK officiel (1, 2, 3) ou null pour vocabulaire voyage hors-HSK. */
+  hsk?: HskLevel;
+  /** Pattern de tons, un nombre par syllabe (你好 → [3, 3]). */
+  tonePattern?: TonePattern;
+  /** Composants/radicaux d'un caractère composé (清 → ['氵', '青']). */
+  components?: string[];
+  /** Mots à confondre, utilisés comme distracteurs intelligents dans les quiz. */
+  similarTo?: string[];
+  /** Scènes/dialogues où le mot apparaît naturellement. */
+  appearsIn?: string[];
+  /** Villes où ce mot/sens est spécifique (ex: dialecte local). */
+  citySpecific?: City[];
 }
 
 export type LessonTone = 'primary' | 'accent' | 'success' | 'muted';
@@ -52,6 +136,8 @@ export interface Lesson {
   tone: LessonTone;
   wordIds: string[];
   xpReward: number;
+  /** V2 : leçon liée à un niveau HSK pour les paths. */
+  hsk?: HskLevel;
 }
 
 export interface DialogueScene {
@@ -68,12 +154,31 @@ export interface DialogueScene {
   storyId: string;
 }
 
+/**
+ * Catégories de cartes culturelles.
+ * V2 étend la liste pour couvrir étiquette, internet, superstitions, etc.
+ */
+export type CultureCategory =
+  | 'etiquette'
+  | 'food'
+  | 'apps'
+  | 'transport'
+  | 'travel-tip'
+  // V2
+  | 'internet'
+  | 'superstition'
+  | 'lifestyle'
+  | 'regional'
+  | 'language';
+
 export interface CultureCard {
   id: string;
   title: string;
   icon: string;
   body: string;
-  category: 'etiquette' | 'food' | 'apps' | 'transport' | 'travel-tip';
+  category: CultureCategory;
+  /** Contexte régional optionnel pour les cartes spécifiques. */
+  region?: City | 'mainland' | 'south' | 'north';
 }
 
 export interface CharacterPortrait {

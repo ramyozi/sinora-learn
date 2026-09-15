@@ -5,7 +5,13 @@ export type {
   Lesson,
   DialogueScene,
   CultureCard,
+  CultureCategory,
   CharacterPortrait,
+  ExampleSentence,
+  Tone,
+  TonePattern,
+  HskLevel,
+  City,
 } from './types';
 
 export { SEED_WORDS, WORDS_BY_ID, wordsByCategory, wordsByIds } from './vocab';
