@@ -14,7 +14,21 @@ export type {
   City,
 } from './types';
 
-export { SEED_WORDS, WORDS_BY_ID, wordsByCategory, wordsByIds } from './vocab';
+export {
+  SEED_WORDS,
+  WORDS_BY_ID,
+  wordsByCategory,
+  wordsByIds,
+  wordsByHsk,
+  GREETINGS_WORDS,
+  RESTAURANT_WORDS,
+  TRANSPORT_WORDS,
+  HOTEL_WORDS,
+  PAYMENT_WORDS,
+  DIRECTIONS_WORDS,
+  EMERGENCY_WORDS,
+  NUMBERS_WORDS,
+} from './vocab';
 export { LESSONS, LESSON_BY_ID, LESSON_BY_SLUG } from './lessons';
 export {
   DIALOGUES,

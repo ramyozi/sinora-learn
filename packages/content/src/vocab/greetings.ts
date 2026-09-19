@@ -1,0 +1,107 @@
+import type { Word } from '../types';
+
+/**
+ * Politesse et salutations — la base de toute interaction.
+ *
+ * Tous les mots sont en mandarin standard (普通话, mainland simplified).
+ * tonePattern : un nombre par syllabe (1-4 + 5 pour neutre).
+ */
+export const GREETINGS_WORDS: Word[] = [
+  {
+    id: 'g-hello',
+    hanzi: '你好',
+    pinyin: 'nǐ hǎo',
+    translation: 'bonjour',
+    category: 'greetings',
+    difficulty: 'starter',
+    hsk: 1,
+    tonePattern: [3, 3],
+    example: { hanzi: '你好！', pinyin: 'nǐ hǎo!', translation: 'bonjour !' },
+  },
+  {
+    id: 'g-thanks',
+    hanzi: '谢谢',
+    pinyin: 'xièxie',
+    translation: 'merci',
+    category: 'greetings',
+    difficulty: 'starter',
+    hsk: 1,
+    tonePattern: [4, 5],
+  },
+  {
+    id: 'g-sorry',
+    hanzi: '对不起',
+    pinyin: 'duìbuqǐ',
+    translation: 'pardon, désolé',
+    category: 'greetings',
+    difficulty: 'starter',
+    hsk: 1,
+    tonePattern: [4, 5, 3],
+  },
+  {
+    id: 'g-noworries',
+    hanzi: '没关系',
+    pinyin: 'méi guānxi',
+    translation: 'pas de souci',
+    category: 'greetings',
+    difficulty: 'easy',
+    hsk: 1,
+    tonePattern: [2, 1, 5],
+  },
+  {
+    id: 'g-please',
+    hanzi: '请',
+    pinyin: 'qǐng',
+    translation: "s'il vous plaît / je vous en prie",
+    category: 'greetings',
+    difficulty: 'starter',
+    hsk: 1,
+    tonePattern: [3],
+  },
+  {
+    id: 'g-bye',
+    hanzi: '再见',
+    pinyin: 'zàijiàn',
+    translation: 'au revoir',
+    category: 'greetings',
+    difficulty: 'starter',
+    hsk: 1,
+    tonePattern: [4, 4],
+  },
+  {
+    id: 'g-yes',
+    hanzi: '是',
+    pinyin: 'shì',
+    translation: 'oui (être)',
+    category: 'greetings',
+    difficulty: 'starter',
+    hsk: 1,
+    tonePattern: [4],
+  },
+  {
+    id: 'g-no',
+    hanzi: '不是',
+    pinyin: 'bú shì',
+    translation: 'non (ne pas être)',
+    category: 'greetings',
+    difficulty: 'starter',
+    hsk: 1,
+    tonePattern: [2, 4],
+    literal: 'pas-être',
+  },
+  {
+    id: 'g-name',
+    hanzi: '我叫',
+    pinyin: 'wǒ jiào',
+    translation: "je m'appelle",
+    category: 'greetings',
+    difficulty: 'easy',
+    hsk: 1,
+    tonePattern: [3, 4],
+    example: {
+      hanzi: '我叫马克。',
+      pinyin: 'wǒ jiào Mǎkè.',
+      translation: "je m'appelle Marc.",
+    },
+  },
+];

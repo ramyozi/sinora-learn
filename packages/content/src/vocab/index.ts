@@ -1,1 +1,60 @@
-export { SEED_WORDS, WORDS_BY_ID, wordsByCategory, wordsByIds } from './data';
+import type { Word, WordCategory, HskLevel } from '../types';
+
+import { GREETINGS_WORDS } from './greetings';
+import { RESTAURANT_WORDS } from './restaurant';
+import { TRANSPORT_WORDS } from './transport';
+import { HOTEL_WORDS } from './hotel';
+import { PAYMENT_WORDS } from './payment';
+import { DIRECTIONS_WORDS } from './directions';
+import { EMERGENCY_WORDS } from './emergency';
+import { NUMBERS_WORDS } from './numbers';
+
+/**
+ * Tous les mots Sinora, agrégés depuis les modules thématiques.
+ *
+ * L'ordre suit la difficulté pédagogique : salutations en premier,
+ * puis nourriture, mobilité, hébergement, paiement, orientation, urgence,
+ * et enfin les chiffres (drillés à part).
+ */
+export const SEED_WORDS: Word[] = [
+  ...GREETINGS_WORDS,
+  ...RESTAURANT_WORDS,
+  ...TRANSPORT_WORDS,
+  ...HOTEL_WORDS,
+  ...PAYMENT_WORDS,
+  ...DIRECTIONS_WORDS,
+  ...EMERGENCY_WORDS,
+  ...NUMBERS_WORDS,
+];
+
+export const WORDS_BY_ID: Record<string, Word> = Object.fromEntries(
+  SEED_WORDS.map((w) => [w.id, w]),
+);
+
+export function wordsByCategory(category: WordCategory): Word[] {
+  return SEED_WORDS.filter((w) => w.category === category);
+}
+
+export function wordsByIds(ids: string[]): Word[] {
+  return ids.map((id) => WORDS_BY_ID[id]).filter((w): w is Word => Boolean(w));
+}
+
+/**
+ * V2 : filtration par niveau HSK pour la vue de progression et les paths.
+ * `null` retourne les mots voyage hors-HSK.
+ */
+export function wordsByHsk(level: HskLevel): Word[] {
+  return SEED_WORDS.filter((w) => (w.hsk ?? null) === level);
+}
+
+// Ré-exports des packs individuels (utiles pour les leçons ciblées)
+export {
+  GREETINGS_WORDS,
+  RESTAURANT_WORDS,
+  TRANSPORT_WORDS,
+  HOTEL_WORDS,
+  PAYMENT_WORDS,
+  DIRECTIONS_WORDS,
+  EMERGENCY_WORDS,
+  NUMBERS_WORDS,
+};

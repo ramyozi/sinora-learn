@@ -1,0 +1,118 @@
+import type { Word } from '../types';
+
+/**
+ * Au restaurant — commander, exprimer ses préférences, payer.
+ *
+ * Ce pack couvre les briques de base. Les vocabulaires
+ * `food.ts` et `drink.ts` détaillent plats et boissons.
+ */
+export const RESTAURANT_WORDS: Word[] = [
+  {
+    id: 'r-menu',
+    hanzi: '菜单',
+    pinyin: 'càidān',
+    translation: 'menu',
+    category: 'restaurant',
+    difficulty: 'easy',
+    hsk: 1,
+    tonePattern: [4, 1],
+  },
+  {
+    id: 'r-water',
+    hanzi: '水',
+    pinyin: 'shuǐ',
+    translation: 'eau',
+    category: 'restaurant',
+    difficulty: 'starter',
+    hsk: 1,
+    tonePattern: [3],
+  },
+  {
+    id: 'r-tea',
+    hanzi: '茶',
+    pinyin: 'chá',
+    translation: 'thé',
+    category: 'restaurant',
+    difficulty: 'starter',
+    hsk: 1,
+    tonePattern: [2],
+  },
+  {
+    id: 'r-rice',
+    hanzi: '米饭',
+    pinyin: 'mǐfàn',
+    translation: 'riz cuit',
+    category: 'restaurant',
+    difficulty: 'easy',
+    hsk: 1,
+    tonePattern: [3, 4],
+  },
+  {
+    id: 'r-noodles',
+    hanzi: '面条',
+    pinyin: 'miàntiáo',
+    translation: 'nouilles',
+    category: 'restaurant',
+    difficulty: 'easy',
+    tonePattern: [4, 2],
+  },
+  {
+    id: 'r-spicy',
+    hanzi: '辣',
+    pinyin: 'là',
+    translation: 'épicé',
+    category: 'restaurant',
+    difficulty: 'easy',
+    tonePattern: [4],
+  },
+  {
+    id: 'r-notspicy',
+    hanzi: '不要辣',
+    pinyin: 'bú yào là',
+    translation: 'pas épicé',
+    category: 'restaurant',
+    difficulty: 'easy',
+    tonePattern: [2, 4, 4],
+    example: {
+      hanzi: '请不要辣。',
+      pinyin: 'qǐng bú yào là.',
+      translation: 'sans piquant, s\'il vous plaît.',
+    },
+  },
+  {
+    id: 'r-bill',
+    hanzi: '买单',
+    pinyin: 'mǎidān',
+    translation: "l'addition",
+    category: 'restaurant',
+    difficulty: 'easy',
+    tonePattern: [3, 1],
+    literal: 'acheter-liste',
+  },
+  {
+    id: 'r-delicious',
+    hanzi: '好吃',
+    pinyin: 'hǎochī',
+    translation: 'délicieux',
+    category: 'restaurant',
+    difficulty: 'starter',
+    hsk: 1,
+    tonePattern: [3, 1],
+    literal: 'bon-manger',
+  },
+  {
+    id: 'r-iwant',
+    hanzi: '我要',
+    pinyin: 'wǒ yào',
+    translation: 'je voudrais',
+    category: 'restaurant',
+    difficulty: 'starter',
+    hsk: 1,
+    tonePattern: [3, 4],
+    example: {
+      hanzi: '我要一个茶。',
+      pinyin: 'wǒ yào yí ge chá.',
+      translation: 'je voudrais un thé.',
+    },
+  },
+];
