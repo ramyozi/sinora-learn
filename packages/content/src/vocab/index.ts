@@ -3,6 +3,9 @@ import type { Word, WordCategory, HskLevel } from '../types';
 import { GREETINGS_WORDS } from './greetings';
 import { RESTAURANT_WORDS } from './restaurant';
 import { TRANSPORT_WORDS } from './transport';
+import { AIRPORT_WORDS } from './airport';
+import { METRO_WORDS } from './metro';
+import { TAXI_WORDS } from './taxi';
 import { HOTEL_WORDS } from './hotel';
 import { PAYMENT_WORDS } from './payment';
 import { DIRECTIONS_WORDS } from './directions';
@@ -20,6 +23,9 @@ export const SEED_WORDS: Word[] = [
   ...GREETINGS_WORDS,
   ...RESTAURANT_WORDS,
   ...TRANSPORT_WORDS,
+  ...AIRPORT_WORDS,
+  ...METRO_WORDS,
+  ...TAXI_WORDS,
   ...HOTEL_WORDS,
   ...PAYMENT_WORDS,
   ...DIRECTIONS_WORDS,
@@ -52,6 +58,9 @@ export {
   GREETINGS_WORDS,
   RESTAURANT_WORDS,
   TRANSPORT_WORDS,
+  AIRPORT_WORDS,
+  METRO_WORDS,
+  TAXI_WORDS,
   HOTEL_WORDS,
   PAYMENT_WORDS,
   DIRECTIONS_WORDS,
