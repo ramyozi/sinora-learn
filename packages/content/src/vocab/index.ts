@@ -8,6 +8,7 @@ import { METRO_WORDS } from './metro';
 import { TAXI_WORDS } from './taxi';
 import { HOTEL_WORDS } from './hotel';
 import { PAYMENT_WORDS } from './payment';
+import { WECHAT_ALIPAY_WORDS } from './wechat-alipay';
 import { DIRECTIONS_WORDS } from './directions';
 import { EMERGENCY_WORDS } from './emergency';
 import { NUMBERS_WORDS } from './numbers';
@@ -28,6 +29,7 @@ export const SEED_WORDS: Word[] = [
   ...TAXI_WORDS,
   ...HOTEL_WORDS,
   ...PAYMENT_WORDS,
+  ...WECHAT_ALIPAY_WORDS,
   ...DIRECTIONS_WORDS,
   ...EMERGENCY_WORDS,
   ...NUMBERS_WORDS,
@@ -63,6 +65,7 @@ export {
   TAXI_WORDS,
   HOTEL_WORDS,
   PAYMENT_WORDS,
+  WECHAT_ALIPAY_WORDS,
   DIRECTIONS_WORDS,
   EMERGENCY_WORDS,
   NUMBERS_WORDS,
