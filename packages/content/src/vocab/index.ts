@@ -11,6 +11,7 @@ import { PAYMENT_WORDS } from './payment';
 import { WECHAT_ALIPAY_WORDS } from './wechat-alipay';
 import { DIRECTIONS_WORDS } from './directions';
 import { EMERGENCY_WORDS } from './emergency';
+import { MEDICAL_WORDS } from './medical';
 import { NUMBERS_WORDS } from './numbers';
 
 /**
@@ -32,6 +33,7 @@ export const SEED_WORDS: Word[] = [
   ...WECHAT_ALIPAY_WORDS,
   ...DIRECTIONS_WORDS,
   ...EMERGENCY_WORDS,
+  ...MEDICAL_WORDS,
   ...NUMBERS_WORDS,
 ];
 
@@ -68,5 +70,6 @@ export {
   WECHAT_ALIPAY_WORDS,
   DIRECTIONS_WORDS,
   EMERGENCY_WORDS,
+  MEDICAL_WORDS,
   NUMBERS_WORDS,
 };

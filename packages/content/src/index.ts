@@ -31,6 +31,7 @@ export {
   WECHAT_ALIPAY_WORDS,
   DIRECTIONS_WORDS,
   EMERGENCY_WORDS,
+  MEDICAL_WORDS,
   NUMBERS_WORDS,
 } from './vocab';
 export { LESSONS, LESSON_BY_ID, LESSON_BY_SLUG } from './lessons';
