@@ -33,6 +33,7 @@ export {
   EMERGENCY_WORDS,
   MEDICAL_WORDS,
   NUMBERS_WORDS,
+  HSK1_WORDS,
 } from './vocab';
 export { LESSONS, LESSON_BY_ID, LESSON_BY_SLUG } from './lessons';
 export {
