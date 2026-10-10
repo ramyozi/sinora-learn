@@ -12,12 +12,14 @@
     "./progression": "./src/progression/index.ts",
     "./audio": "./src/audio/index.ts",
     "./pinyin": "./src/pinyin/index.ts",
-    "./writing": "./src/writing/index.ts"
+    "./writing": "./src/writing/index.ts",
+    "./quiz": "./src/quiz/index.ts"
   },
   "scripts": {
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
+    "@sinora-learn/content": "workspace:*",
     "hanzi-writer": "^3.7.2",
     "pinyin-pro": "^3.25.0",
     "ts-fsrs": "^4.5.1",

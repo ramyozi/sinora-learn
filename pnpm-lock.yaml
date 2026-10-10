@@ -126,6 +126,9 @@ importers:
 
   packages/core:
     dependencies:
+      '@sinora-learn/content':
+        specifier: workspace:*
+        version: link:../content
       hanzi-writer:
         specifier: ^3.7.2
         version: 3.7.3
