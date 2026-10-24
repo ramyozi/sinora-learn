@@ -13,7 +13,14 @@ const KEY = 'state';
 export type LearnerLevel = 'discover' | 'know-basics' | 'rebuilding';
 export type DailyGoal = 5 | 10 | 15 | 25;
 export type LearnerStyle = 'casual' | 'serious' | 'travel-focused';
-export type QuizMode = 'comprehension' | 'writing' | 'mixed';
+/**
+ * Modes de quiz disponibles.
+ *
+ * V1 : `comprehension`, `writing`, `mixed` (alternance comp + writing).
+ * V2 : ajout de `mixed-v2` qui exploite le quiz engine V2 (tone, fill,
+ * reorder, matching en plus du QCM). Les anciens modes restent valides.
+ */
+export type QuizMode = 'comprehension' | 'writing' | 'mixed' | 'mixed-v2';
 
 export interface ProfileState {
   hydrated: boolean;

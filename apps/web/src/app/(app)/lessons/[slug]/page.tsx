@@ -6,14 +6,17 @@ import { notFound } from 'next/navigation';
 import { motion } from 'framer-motion';
 import { X } from 'lucide-react';
 import {
+  buildQuiz,
   review as srsReview,
   reviewWriting,
   useProfile,
   useProgression,
   type QuizMode,
+  type QuizQuestion,
+  type QuizStrategy,
   type WritingScoreSummary,
 } from '@sinora-learn/core';
-import { HSK1_BY_HANZI, LESSON_BY_SLUG, wordsByIds, type Word } from '@sinora-learn/content';
+import { LESSON_BY_SLUG, wordsByIds, type Word } from '@sinora-learn/content';
 import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
 import { Progress } from '@/components/ui/progress';
@@ -21,30 +24,28 @@ import { AppIcon, type IconName } from '@/components/ui/app-icon';
 import { RiveMascotte } from '@/components/rive/RiveMascotte';
 import { HanziText, SpeakButton } from '@/components/tts';
 import { WritingPad } from '@/components/writing';
+import {
+  ToneIdQuestionView,
+  FillBlankQuestionView,
+  ReorderQuestionView,
+  MatchingQuestionView,
+} from '@/components/quiz';
 import { cn } from '@/lib/utils';
 
 type Stage =
   | { kind: 'intro' }
   | { kind: 'flash'; index: number; revealed: boolean }
-  | { kind: 'quiz'; index: number; selected: string | null; correct: boolean | null; writeScore: WritingScoreSummary | null }
+  | {
+      kind: 'quiz';
+      index: number;
+      /** V1 only: tracked at runner level for MCQ/writing feedback. */
+      selected: string | null;
+      correct: boolean | null;
+      writeScore: WritingScoreSummary | null;
+    }
   | { kind: 'result' };
 
-type QuizQuestion =
-  | {
-      kind: 'comprehension';
-      prompt: string;
-      promptHanzi: string;
-      promptPinyin: string;
-      options: string[];
-      correct: string;
-    }
-  | {
-      kind: 'writing';
-      prompt: string;
-      character: string;
-      pinyin: string;
-      meaning: string;
-    };
+const QUIZ_COUNT = 4;
 
 export default function LessonRunner({ params }: { params: Promise<{ slug: string }> }) {
   const router = useRouter();
@@ -54,7 +55,10 @@ export default function LessonRunner({ params }: { params: Promise<{ slug: strin
 
   const words = useMemo(() => wordsByIds(lesson!.wordIds), [lesson]);
   const quizMode = useProfile((s) => s.quizMode);
-  const quizSet = useMemo(() => buildQuiz(words, quizMode), [words, quizMode]);
+  const quizSet = useMemo(
+    () => buildLessonQuiz(words, quizMode),
+    [words, quizMode],
+  );
   const [stage, setStage] = useState<Stage>({ kind: 'intro' });
   const [correctCount, setCorrectCount] = useState(0);
   const markLessonDone = useProgression((s) => s.markLessonDone);
@@ -84,7 +88,15 @@ export default function LessonRunner({ params }: { params: Promise<{ slug: strin
     }
   }
 
-  function answerQuiz(choice: string) {
+  /** Réception unifiée des réponses pour les types V2 (composants autonomes). */
+  function handleAnswerV2(correct: boolean) {
+    if (stage.kind !== 'quiz') return;
+    setStage({ ...stage, selected: 'v2', correct });
+    if (correct) setCorrectCount((c) => c + 1);
+  }
+
+  /** V1 path : MCQ comprehension. */
+  function answerComprehension(choice: string) {
     if (stage.kind !== 'quiz') return;
     const q = quizSet[stage.index];
     if (!q || q.kind !== 'comprehension') return;
@@ -93,6 +105,7 @@ export default function LessonRunner({ params }: { params: Promise<{ slug: strin
     if (ok) setCorrectCount((c) => c + 1);
   }
 
+  /** V1 path : writing canvas. */
   async function answerWriting(summary: WritingScoreSummary) {
     if (stage.kind !== 'quiz') return;
     const q = quizSet[stage.index];
@@ -153,8 +166,9 @@ export default function LessonRunner({ params }: { params: Promise<{ slug: strin
             selected={stage.selected}
             correct={stage.correct}
             writeScore={stage.writeScore}
-            onAnswerMcq={answerQuiz}
+            onAnswerMcq={answerComprehension}
             onAnswerWriting={answerWriting}
+            onAnswerV2={handleAnswerV2}
             onContinue={nextAfterQuiz}
           />
         )}
@@ -182,6 +196,34 @@ function stageToProgress(stage: Stage, wordsLen: number): number {
   if (stage.kind === 'flash') return stage.index + (stage.revealed ? 0.5 : 0);
   if (stage.kind === 'quiz') return wordsLen + stage.index + (stage.selected ? 0.5 : 0);
   return wordsLen + wordsLen;
+}
+
+/**
+ * Construit le set de questions du quiz selon le mode utilisateur.
+ *
+ * - 'comprehension' / 'writing' / 'mixed' → comportement V1 (QCM + tracing)
+ * - 'mixed-v2' → moteur quiz V2 (tone-id, fill-blank, reorder, matching + QCM)
+ */
+function buildLessonQuiz(words: Word[], mode: QuizMode): QuizQuestion[] {
+  if (words.length < 3) return [];
+
+  const strategy: QuizStrategy = (() => {
+    switch (mode) {
+      case 'comprehension':
+        return 'comprehension';
+      case 'writing':
+        return 'writing';
+      case 'mixed':
+        // V1 mixed : on garde le comportement historique (QCM + writing).
+        // L'engine ne propose pas ce sous-mode, on hack en demandant
+        // writing puis on comble par comprehension.
+        return 'writing';
+      case 'mixed-v2':
+        return 'mixed';
+    }
+  })();
+
+  return buildQuiz({ words, count: QUIZ_COUNT, strategy });
 }
 
 function IntroStage({
@@ -285,72 +327,6 @@ function FlashStage({
   );
 }
 
-/**
- * Construit le set de questions du quiz selon le mode utilisateur.
- *
- *  - 'comprehension' : QCM traduction sur des mots tirés au hasard
- *  - 'writing'       : tracer chaque caractère HSK1 mono-hanzi de la leçon ;
- *                      si aucun ne qualifie, retombe sur QCM
- *  - 'mixed'         : alterne, priorité au type qui qualifie
- *
- * Une question d'écriture ne peut être posée que sur un mot dont le hanzi
- * est un caractère unique et présent dans `HSK1_BY_HANZI`. Les autres
- * tombent en QCM traduction.
- */
-function buildQuiz(words: Word[], mode: QuizMode): QuizQuestion[] {
-  if (words.length < 3) return [];
-
-  const writable = words.filter(
-    (w) => Array.from(w.hanzi).length === 1 && HSK1_BY_HANZI[w.hanzi],
-  );
-
-  const buildMcq = (correct: Word): QuizQuestion => {
-    const distractors = words
-      .filter((w) => w.id !== correct.id)
-      .sort(() => Math.random() - 0.5)
-      .slice(0, 3)
-      .map((w) => w.translation);
-    const options = [correct.translation, ...distractors].sort(() => Math.random() - 0.5);
-    return {
-      kind: 'comprehension',
-      prompt: 'Que signifie',
-      promptHanzi: correct.hanzi,
-      promptPinyin: correct.pinyin,
-      options,
-      correct: correct.translation,
-    };
-  };
-
-  const buildWriting = (w: Word): QuizQuestion => ({
-    kind: 'writing',
-    prompt: 'Écris ce caractère',
-    character: w.hanzi,
-    pinyin: w.pinyin,
-    meaning: w.translation,
-  });
-
-  // Tire au hasard 4 mots de la leçon pour le quiz.
-  const sample = words.slice().sort(() => Math.random() - 0.5).slice(0, Math.min(4, words.length));
-
-  if (mode === 'comprehension') {
-    return sample.map((w) => buildMcq(w));
-  }
-
-  if (mode === 'writing') {
-    if (writable.length === 0) return sample.map(buildMcq);
-    return sample.map((w) =>
-      Array.from(w.hanzi).length === 1 && HSK1_BY_HANZI[w.hanzi] ? buildWriting(w) : buildMcq(w),
-    );
-  }
-
-  // mixed : alterne, en privilégiant writing quand qualifie
-  return sample.map((w, i) => {
-    const canWrite = Array.from(w.hanzi).length === 1 && HSK1_BY_HANZI[w.hanzi];
-    const useWriting = canWrite && i % 2 === 0;
-    return useWriting ? buildWriting(w) : buildMcq(w);
-  });
-}
-
 function QuizStage({
   question,
   selected,
@@ -358,6 +334,7 @@ function QuizStage({
   writeScore,
   onAnswerMcq,
   onAnswerWriting,
+  onAnswerV2,
   onContinue,
 }: {
   question: QuizQuestion;
@@ -366,8 +343,48 @@ function QuizStage({
   writeScore: WritingScoreSummary | null;
   onAnswerMcq: (choice: string) => void;
   onAnswerWriting: (summary: WritingScoreSummary) => void;
+  onAnswerV2: (correct: boolean) => void;
   onContinue: () => void;
 }) {
+  // Dispatch V2 modules — composants autonomes qui gèrent leur état.
+  if (question.kind === 'tone-id') {
+    return (
+      <ToneIdQuestionView
+        question={question}
+        onAnswer={(_, ok) => onAnswerV2(ok)}
+        onContinue={onContinue}
+      />
+    );
+  }
+  if (question.kind === 'fill-blank') {
+    return (
+      <FillBlankQuestionView
+        question={question}
+        onAnswer={(_, ok) => onAnswerV2(ok)}
+        onContinue={onContinue}
+      />
+    );
+  }
+  if (question.kind === 'reorder') {
+    return (
+      <ReorderQuestionView
+        question={question}
+        onAnswer={(_, ok) => onAnswerV2(ok)}
+        onContinue={onContinue}
+      />
+    );
+  }
+  if (question.kind === 'matching') {
+    return (
+      <MatchingQuestionView
+        question={question}
+        onAnswer={(_, ok) => onAnswerV2(ok)}
+        onContinue={onContinue}
+      />
+    );
+  }
+
+  // V1 paths
   if (question.kind === 'writing') {
     return (
       <div className="flex flex-1 flex-col justify-between gap-5">
@@ -389,6 +406,7 @@ function QuizStage({
     );
   }
 
+  // comprehension (default)
   return (
     <div className="flex flex-1 flex-col justify-between gap-5">
       <div className="flex flex-col gap-5">

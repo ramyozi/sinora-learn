@@ -3,13 +3,14 @@
 /**
  * Sélecteur du mode de quiz appliqué dans les leçons.
  *
- *  - comprehension : QCM traduction (existant)
- *  - writing       : tracer le caractère
- *  - mixed         : alterne les deux
+ *  - comprehension : QCM traduction (V1)
+ *  - writing       : tracer le caractère (V1)
+ *  - mixed         : alterne les deux (V1)
+ *  - mixed-v2      : moteur V2 — tons, à trous, remettre dans l'ordre, appariement
  */
 
 import { useProfile, type QuizMode } from '@sinora-learn/core';
-import { BookOpen, PenLine, Shuffle } from 'lucide-react';
+import { BookOpen, PenLine, Shuffle, Sparkles } from 'lucide-react';
 import { cn } from '@/lib/utils';
 
 const OPTIONS: Array<{ value: QuizMode; label: string; description: string; icon: typeof BookOpen }> = [
@@ -31,6 +32,12 @@ const OPTIONS: Array<{ value: QuizMode; label: string; description: string; icon
     description: 'Alterne les deux.',
     icon: Shuffle,
   },
+  {
+    value: 'mixed-v2',
+    label: 'Immersif',
+    description: 'Tons, à trous, remettre en ordre, appariement.',
+    icon: Sparkles,
+  },
 ];
 
 export function QuizModeSelector() {
@@ -38,7 +45,7 @@ export function QuizModeSelector() {
   const setField = useProfile((s) => s.setField);
 
   return (
-    <div className="grid grid-cols-3 gap-2 rounded-lg bg-muted p-1">
+    <div className="grid grid-cols-2 gap-2 rounded-lg bg-muted p-1 md:grid-cols-4">
       {OPTIONS.map((opt) => {
         const Icon = opt.icon;
         const active = quizMode === opt.value;
