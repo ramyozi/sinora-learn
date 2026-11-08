@@ -1,11 +1,12 @@
 'use client';
 
 import Link from 'next/link';
-import { Check, Clock } from 'lucide-react';
+import { Check, Clock, Users } from 'lucide-react';
 import { useProgression } from '@sinora-learn/core';
 import { DIALOGUES } from '@sinora-learn/content';
 import { Card } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
+import { Button } from '@/components/ui/button';
 import { AppIcon, type IconName } from '@/components/ui/app-icon';
 import { cn } from '@/lib/utils';
 
@@ -26,6 +27,14 @@ export default function DialoguesPage() {
         <p className="mt-1 text-sm text-muted-foreground">
           Des petites scènes pour t&apos;entraîner à vraiment parler.
         </p>
+        <div className="mt-3">
+          <Link href="/characters">
+            <Button size="sm" variant="outline">
+              <Users size={14} className="mr-1.5" />
+              Voir les personnages
+            </Button>
+          </Link>
+        </div>
       </header>
 
       <div className="grid gap-3 md:grid-cols-2">

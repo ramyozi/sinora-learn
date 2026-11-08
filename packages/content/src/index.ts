@@ -56,3 +56,20 @@ export {
   type CharacterGroup,
 } from './writing';
 export type { CharacterCard } from './types-writing';
+
+export {
+  CHARACTERS,
+  CHARACTER_BY_ID,
+  getCharacter,
+  MEI,
+} from './characters';
+export type {
+  Character,
+  CharacterId,
+  CharacterRole,
+  CharacterName,
+  CharacterMood,
+  CharacterTone,
+  PortraitAsset,
+  SpeakingStyle,
+} from './characters';
