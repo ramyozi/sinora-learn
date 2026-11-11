@@ -152,6 +152,10 @@ export interface DialogueScene {
   estimatedMinutes: number;
   /** Reference to an inkjs JSON story (loaded lazily). */
   storyId: string;
+  /** V2 : ville cadre du scenario. */
+  city?: City;
+  /** V2 : IDs des personnages presents. Utile pour pre-affichage et filtre. */
+  characterIds?: string[];
 }
 
 /**

@@ -1,10 +1,13 @@
 /**
- * Format de dialogue Sinora Learn : V1.
+ * Format de dialogue Sinora Learn.
  *
- * On utilise un format JSON simple plutôt qu'un binaire inkjs pour cette V1.
- * Quand le moteur de scénario gagnera en complexité (variables, conditions,
- * boucles), on basculera vers ink/inkjs. L'interface du runner restera la même.
+ * V1 : structure JSON simple. Pas de variables, pas de conditions.
+ * V2 : annotations character + city + vocabIds pour relier au reste du contenu.
+ * Futur : bascule vers ink/inkjs quand on aura besoin de variables et branchements complexes.
+ * L'interface du runner reste stable a chaque etape.
  */
+
+import type { CharacterId } from '../characters/types';
 
 export type SpeakerSide = 'user' | 'npc' | 'narrator';
 
@@ -33,6 +36,8 @@ export interface StoryNode {
   id: string;
   speaker: SpeakerSide;
   speakerName?: string;
+  /** V2 : reference vers Character pour afficher portrait et metadonnees. */
+  characterId?: CharacterId;
   background?: string;
   line?: StoryLine;
   /** Note libre (narration, indication scénique). */
@@ -52,4 +57,8 @@ export interface Story {
   id: string;
   start: string;
   nodes: Record<string, StoryNode>;
+  /** V2 : personnages presents dans ce scenario. */
+  characters?: CharacterId[];
+  /** V2 : IDs de vocab mobilises (pour pre-requis et statistiques). */
+  vocabIds?: string[];
 }
