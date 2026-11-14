@@ -9,6 +9,7 @@ import {
   DIALOGUE_BY_SLUG,
   restaurantOrderStory,
   taxiRideStory,
+  airportArrivalStory,
   type Story,
   type StoryNode,
 } from '@sinora-learn/content';
@@ -21,6 +22,7 @@ import { cn } from '@/lib/utils';
 const STORIES: Record<string, Story> = {
   'restaurant-order': restaurantOrderStory,
   'taxi-ride': taxiRideStory,
+  'airport-arrival': airportArrivalStory,
 };
 
 export default function DialogueRunner({ params }: { params: Promise<{ slug: string }> }) {

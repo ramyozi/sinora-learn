@@ -31,6 +31,21 @@ export const DIALOGUES: DialogueScene[] = [
     city: 'Beijing',
     characterIds: ['wang'],
   },
+  {
+    id: 'airport-arrival',
+    slug: 'arrivee-aeroport',
+    title: 'Arrivee a Pekin',
+    subtitle: 'Hall des arrivees, Yuán t\'accueille',
+    description:
+      "Tu sors de l'avion. Ton ami Yuán t'attend. Il faut recuperer les bagages et trouver un transport.",
+    icon: 'airplane',
+    tone: 'primary',
+    difficulty: 'starter',
+    estimatedMinutes: 5,
+    storyId: 'airport-arrival',
+    city: 'Beijing',
+    characterIds: ['yuan'],
+  },
 ];
 
 export const DIALOGUE_BY_SLUG: Record<string, DialogueScene> = Object.fromEntries(
