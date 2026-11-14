@@ -13,6 +13,8 @@ export const DIALOGUES: DialogueScene[] = [
     difficulty: 'starter',
     estimatedMinutes: 4,
     storyId: 'restaurant-order',
+    city: 'Shanghai',
+    characterIds: ['liu'],
   },
   {
     id: 'taxi-ride',
@@ -26,6 +28,8 @@ export const DIALOGUES: DialogueScene[] = [
     difficulty: 'easy',
     estimatedMinutes: 5,
     storyId: 'taxi-ride',
+    city: 'Beijing',
+    characterIds: ['wang'],
   },
 ];
 

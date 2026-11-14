@@ -3,6 +3,8 @@ import type { Story } from '../story-types';
 export const taxiRideStory: Story = {
   id: 'taxi-ride',
   start: 'arrive',
+  characters: ['wang'],
+  vocabIds: ['g-hello', 't-goto', 'h-hotel', 'tx-stophere', 'p-howmuch', 'g-thanks'],
   nodes: {
     arrive: {
       id: 'arrive',
@@ -14,7 +16,8 @@ export const taxiRideStory: Story = {
     'driver-greet': {
       id: 'driver-greet',
       speaker: 'npc',
-      speakerName: 'Chauffeur',
+      speakerName: 'Wang Shifu',
+      characterId: 'wang',
       background: 'taxi-night',
       line: { hanzi: '你好，去哪里？', pinyin: 'nǐ hǎo, qù nǎli?', translation: 'Bonjour, où allez-vous ?' },
       choices: [
@@ -33,7 +36,8 @@ export const taxiRideStory: Story = {
     'driver-ok': {
       id: 'driver-ok',
       speaker: 'npc',
-      speakerName: 'Chauffeur',
+      speakerName: 'Wang Shifu',
+      characterId: 'wang',
       background: 'taxi-night',
       line: { hanzi: '好的。', pinyin: 'hǎo de.', translation: 'D\'accord.' },
       next: 'arrive-hotel',
@@ -61,7 +65,8 @@ export const taxiRideStory: Story = {
     price: {
       id: 'price',
       speaker: 'npc',
-      speakerName: 'Chauffeur',
+      speakerName: 'Wang Shifu',
+      characterId: 'wang',
       background: 'hotel-front',
       line: { hanzi: '三十五元。', pinyin: 'sānshíwǔ yuán.', translation: 'Trente-cinq yuans.' },
       next: 'pay',
