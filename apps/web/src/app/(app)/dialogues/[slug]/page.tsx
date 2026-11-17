@@ -10,6 +10,7 @@ import {
   restaurantOrderStory,
   taxiRideStory,
   airportArrivalStory,
+  marketHaggleStory,
   type Story,
   type StoryNode,
 } from '@sinora-learn/content';
@@ -23,6 +24,7 @@ const STORIES: Record<string, Story> = {
   'restaurant-order': restaurantOrderStory,
   'taxi-ride': taxiRideStory,
   'airport-arrival': airportArrivalStory,
+  'market-haggle': marketHaggleStory,
 };
 
 export default function DialogueRunner({ params }: { params: Promise<{ slug: string }> }) {

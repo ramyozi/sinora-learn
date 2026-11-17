@@ -46,6 +46,21 @@ export const DIALOGUES: DialogueScene[] = [
     city: 'Beijing',
     characterIds: ['yuan'],
   },
+  {
+    id: 'market-haggle',
+    slug: 'marche-negocier',
+    title: 'Negocier au marche',
+    subtitle: 'Marche de Qingping, Guangzhou',
+    description:
+      "Stand de the de M. Chen. Le prix annonce n'est jamais le bon. A toi de jouer.",
+    icon: 'shopping',
+    tone: 'muted',
+    difficulty: 'medium',
+    estimatedMinutes: 5,
+    storyId: 'market-haggle',
+    city: 'Guangzhou',
+    characterIds: ['chen'],
+  },
 ];
 
 export const DIALOGUE_BY_SLUG: Record<string, DialogueScene> = Object.fromEntries(
