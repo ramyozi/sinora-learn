@@ -7,16 +7,19 @@ import { X } from 'lucide-react';
 import { useProgression } from '@sinora-learn/core';
 import {
   DIALOGUE_BY_SLUG,
+  CHARACTER_BY_ID,
   restaurantOrderStory,
   taxiRideStory,
   airportArrivalStory,
   marketHaggleStory,
   type Story,
   type StoryNode,
+  type CharacterId,
 } from '@sinora-learn/content';
 import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
 import { RiveMascotte } from '@/components/rive/RiveMascotte';
+import { CharacterPortrait } from '@/components/characters';
 import { HanziText, SpeakButton } from '@/components/tts';
 import { cn } from '@/lib/utils';
 
@@ -121,7 +124,7 @@ function NodeView({
     <div className="flex flex-col gap-4">
       {node.speakerName && !isUser && (
         <div className="flex items-end gap-3">
-          <RiveMascotte mood="idle" size={56} withShadow={false} />
+          <SpeakerAvatar characterId={node.characterId} />
           <span className="mb-1 text-xs font-semibold uppercase tracking-wider text-muted-foreground">
             {node.speakerName}
           </span>
@@ -175,6 +178,19 @@ function NodeView({
       ) : null}
     </div>
   );
+}
+
+/**
+ * Avatar du speaker en cours.
+ * Si characterId connu, on rend le portrait du personnage.
+ * Sinon fallback sur la mascotte pour preserver V1.
+ */
+function SpeakerAvatar({ characterId }: { characterId?: CharacterId }) {
+  const character = characterId ? CHARACTER_BY_ID[characterId] : undefined;
+  if (character) {
+    return <CharacterPortrait character={character} size={56} animated />;
+  }
+  return <RiveMascotte mood="idle" size={56} withShadow={false} />;
 }
 
 function EndNode({
