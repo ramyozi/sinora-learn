@@ -1,9 +1,10 @@
 'use client';
 
+import { useMemo, useState } from 'react';
 import Link from 'next/link';
-import { Check, Clock, Users } from 'lucide-react';
+import { Check, Clock, MapPin, Users } from 'lucide-react';
 import { useProgression } from '@sinora-learn/core';
-import { DIALOGUES } from '@sinora-learn/content';
+import { DIALOGUES, type City } from '@sinora-learn/content';
 import { Card } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
@@ -17,8 +18,24 @@ const TONE_BG: Record<string, string> = {
   muted: 'bg-muted text-foreground',
 };
 
+type CityFilter = 'all' | City;
+
 export default function DialoguesPage() {
   const completed = useProgression((s) => s.completedDialogues);
+  const [cityFilter, setCityFilter] = useState<CityFilter>('all');
+
+  const availableCities = useMemo(() => {
+    const set = new Set<City>();
+    DIALOGUES.forEach((d) => {
+      if (d.city) set.add(d.city);
+    });
+    return Array.from(set).sort();
+  }, []);
+
+  const visible = useMemo(() => {
+    if (cityFilter === 'all') return DIALOGUES;
+    return DIALOGUES.filter((d) => d.city === cityFilter);
+  }, [cityFilter]);
 
   return (
     <div className="pt-[calc(var(--safe-top)+1.5rem)] md:pt-10">
@@ -37,8 +54,31 @@ export default function DialoguesPage() {
         </div>
       </header>
 
+      {availableCities.length > 0 && (
+        <div className="mb-4 flex flex-wrap gap-2">
+          <Button
+            size="sm"
+            variant={cityFilter === 'all' ? 'default' : 'outline'}
+            onClick={() => setCityFilter('all')}
+          >
+            Toutes
+          </Button>
+          {availableCities.map((c) => (
+            <Button
+              key={c}
+              size="sm"
+              variant={cityFilter === c ? 'default' : 'outline'}
+              onClick={() => setCityFilter(c)}
+            >
+              <MapPin size={12} className="mr-1.5" />
+              {c}
+            </Button>
+          ))}
+        </div>
+      )}
+
       <div className="grid gap-3 md:grid-cols-2">
-        {DIALOGUES.map((d) => {
+        {visible.map((d) => {
           const done = completed.includes(d.id);
           return (
             <Link key={d.id} href={`/dialogues/${d.slug}`} className="block">
@@ -57,6 +97,11 @@ export default function DialoguesPage() {
                       <Badge variant="outline">
                         <Clock size={12} className="mr-1" /> {d.estimatedMinutes} min
                       </Badge>
+                      {d.city && (
+                        <Badge variant="outline">
+                          <MapPin size={12} className="mr-1" /> {d.city}
+                        </Badge>
+                      )}
                     </div>
                     <p className="mt-2 break-words text-lg font-bold leading-tight text-foreground">
                       {d.title}
@@ -74,6 +119,12 @@ export default function DialoguesPage() {
           );
         })}
       </div>
+
+      {visible.length === 0 && (
+        <p className="mt-8 text-center text-sm text-muted-foreground">
+          Aucun scenario pour cette ville pour l&apos;instant.
+        </p>
+      )}
     </div>
   );
 }
