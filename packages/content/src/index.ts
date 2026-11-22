@@ -42,6 +42,8 @@ export {
   DIALOGUE_BY_SLUG,
   restaurantOrderStory,
   taxiRideStory,
+  airportArrivalStory,
+  marketHaggleStory,
   type Story,
   type StoryNode,
   type StoryChoice,

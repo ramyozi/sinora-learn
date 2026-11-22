@@ -3,6 +3,8 @@ import type { Story } from '../story-types';
 export const restaurantOrderStory: Story = {
   id: 'restaurant-order',
   start: 'enter',
+  characters: ['liu'],
+  vocabIds: ['g-hello', 'r-menu', 'r-tea', 'r-iwant', 'p-howmuch', 'g-thanks'],
   nodes: {
     enter: {
       id: 'enter',
@@ -15,6 +17,7 @@ export const restaurantOrderStory: Story = {
       id: 'greet',
       speaker: 'npc',
       speakerName: 'Madame Liu',
+      characterId: 'liu',
       background: 'teahouse',
       line: { hanzi: '你好！', pinyin: 'nǐ hǎo!', translation: 'Bonjour !' },
       choices: [
@@ -34,6 +37,7 @@ export const restaurantOrderStory: Story = {
       id: 'silent-pass',
       speaker: 'npc',
       speakerName: 'Madame Liu',
+      characterId: 'liu',
       background: 'teahouse',
       line: { hanzi: '你想要什么？', pinyin: 'nǐ xiǎng yào shénme?', translation: 'Que voulez-vous ?' },
       next: 'choose-drink',
@@ -42,6 +46,7 @@ export const restaurantOrderStory: Story = {
       id: 'ask-menu',
       speaker: 'npc',
       speakerName: 'Madame Liu',
+      characterId: 'liu',
       background: 'teahouse',
       line: { hanzi: '这是菜单。', pinyin: 'zhè shì càidān.', translation: 'Voici le menu.' },
       next: 'choose-drink',
@@ -69,6 +74,7 @@ export const restaurantOrderStory: Story = {
       id: 'confirm-tea',
       speaker: 'npc',
       speakerName: 'Madame Liu',
+      characterId: 'liu',
       background: 'teahouse',
       line: { hanzi: '好的。', pinyin: 'hǎo de.', translation: 'D\'accord.' },
       next: 'serve',
@@ -77,6 +83,7 @@ export const restaurantOrderStory: Story = {
       id: 'confirm-water',
       speaker: 'npc',
       speakerName: 'Madame Liu',
+      characterId: 'liu',
       background: 'teahouse',
       line: { hanzi: '好的。', pinyin: 'hǎo de.', translation: 'D\'accord.' },
       next: 'serve',
