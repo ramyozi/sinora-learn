@@ -4,6 +4,8 @@ export {
   achievementsByCategory,
 } from './achievements';
 
+export { generateDailyQuests } from './quests';
+
 export type {
   Achievement,
   AchievementCategory,
