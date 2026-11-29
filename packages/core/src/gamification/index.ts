@@ -6,6 +6,12 @@ export {
 
 export { generateDailyQuests } from './quests';
 
+export {
+  detectUnlockedAchievements,
+  achievementById,
+  type ProgressionSnapshot,
+} from './detection';
+
 export type {
   Achievement,
   AchievementCategory,

@@ -5,10 +5,12 @@
  *
  * Source de vérité côté client : Zustand store hydraté depuis IndexedDB
  * au montage. Toutes les mutations re-persistent.
+ * V2 : detection automatique des achievements apres chaque mutation marquante.
  */
 
 import { create } from 'zustand';
 import { dbGet, dbSet } from '../storage';
+import { detectUnlockedAchievements } from '../gamification/detection';
 
 const STORE = 'progression';
 const KEY = 'state';
@@ -67,6 +69,8 @@ interface ProgressionStore extends ProgressionState {
   markDialogueDone: (dialogueId: string, xp: number) => Promise<void>;
   touchStreak: () => Promise<void>;
   unlockAchievement: (id: string) => Promise<void>;
+  /** Evalue toutes les conditions et unlock celles satisfaites. */
+  detectAchievements: () => Promise<string[]>;
   reset: () => Promise<void>;
 }
 
@@ -109,6 +113,7 @@ export const useProgression = create<ProgressionStore>((set, get) => ({
     if (current.completedLessons.includes(lessonId)) {
       await get().addXp(Math.floor(xp / 3));
       await get().touchStreak();
+      await get().detectAchievements();
       return;
     }
     const next: ProgressionState = {
@@ -120,6 +125,7 @@ export const useProgression = create<ProgressionStore>((set, get) => ({
     set(next);
     await persist(next);
     await get().touchStreak();
+    await get().detectAchievements();
   },
 
   markDialogueDone: async (dialogueId, xp) => {
@@ -135,6 +141,7 @@ export const useProgression = create<ProgressionStore>((set, get) => ({
     set(next);
     await persist(next);
     await get().touchStreak();
+    await get().detectAchievements();
   },
 
   touchStreak: async () => {
@@ -150,6 +157,7 @@ export const useProgression = create<ProgressionStore>((set, get) => ({
     };
     set(next);
     await persist(next);
+    await get().detectAchievements();
   },
 
   unlockAchievement: async (id) => {
@@ -161,6 +169,26 @@ export const useProgression = create<ProgressionStore>((set, get) => ({
     };
     set(next);
     await persist(next);
+  },
+
+  detectAchievements: async () => {
+    const current = get();
+    const eligible = detectUnlockedAchievements({
+      xp: current.xp,
+      level: current.level,
+      streak: current.streak,
+      completedLessons: current.completedLessons,
+      completedDialogues: current.completedDialogues,
+    });
+    const fresh = eligible.filter((id) => !current.unlockedAchievements.includes(id));
+    if (fresh.length === 0) return [];
+    const next: ProgressionState = {
+      ...current,
+      unlockedAchievements: [...current.unlockedAchievements, ...fresh],
+    };
+    set(next);
+    await persist(next);
+    return fresh;
   },
 
   reset: async () => {
