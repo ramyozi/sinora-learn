@@ -1,13 +1,16 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import Link from 'next/link';
-import { ArrowRight, Flame, Sparkles, Check, PenLine } from 'lucide-react';
+import { ArrowRight, Flame, Sparkles, Check, PenLine, Trophy } from 'lucide-react';
 import {
   stats as srsStats,
   useProfile,
   useProgression,
   levelFromXp,
+  generateDailyQuests,
+  ACHIEVEMENT_BY_ID,
+  type DailyQuest,
 } from '@sinora-learn/core';
 import { LESSONS, DIALOGUES } from '@sinora-learn/content';
 import { Card } from '@/components/ui/card';
@@ -16,6 +19,7 @@ import { Progress } from '@/components/ui/progress';
 import { AppIcon } from '@/components/ui/app-icon';
 import { RiveMascotte } from '@/components/rive/RiveMascotte';
 import { HanziText } from '@/components/tts';
+import { AchievementBadge, DailyQuestCard } from '@/components/gamification';
 import { cn } from '@/lib/utils';
 
 const TONE_BG: Record<string, string> = {
@@ -28,8 +32,30 @@ const TONE_BG: Record<string, string> = {
 export default function HomePage() {
   const name = useProfile((s) => s.displayName);
   const goal = useProfile((s) => s.dailyGoalMinutes);
-  const { xp, streak, completedLessons } = useProgression();
+  const createdAt = useProfile((s) => s.createdAt);
+  const {
+    xp,
+    level,
+    streak,
+    completedLessons,
+    completedDialogues,
+    unlockedAchievements,
+    dailyLessonsCount,
+    dailyDialoguesCount,
+    lastActiveDay,
+  } = useProgression();
   const [due, setDue] = useState<number>(0);
+
+  const today = isoDay(new Date());
+  const dailyQuests = useMemo(
+    () => generateDailyQuests(today, createdAt ?? name ?? 'guest', 3),
+    [today, createdAt, name],
+  );
+  const recentAchievements = unlockedAchievements
+    .slice(-3)
+    .reverse()
+    .map((id) => ACHIEVEMENT_BY_ID[id])
+    .filter((a): a is NonNullable<typeof a> => Boolean(a));
 
   useEffect(() => {
     let cancelled = false;
@@ -140,6 +166,67 @@ export default function HomePage() {
           )}
         </div>
       </section>
+
+      <section className="mt-8">
+        <div className="mb-3 flex items-center justify-between">
+          <h2 className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+            Quetes du jour
+          </h2>
+          <span className="text-[10px] uppercase tracking-wider text-muted-foreground">
+            reset 00:00
+          </span>
+        </div>
+        <div className="grid gap-2 md:grid-cols-3">
+          {dailyQuests.map((q) => (
+            <DailyQuestCard
+              key={q.id}
+              quest={q}
+              current={questCurrent(q, {
+                dailyLessonsCount,
+                dailyDialoguesCount,
+                streak,
+                level,
+                lastActiveDay,
+                today,
+              })}
+            />
+          ))}
+        </div>
+      </section>
+
+      {recentAchievements.length > 0 && (
+        <section className="mt-8">
+          <div className="mb-3 flex items-center justify-between">
+            <h2 className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+              Dernieres medailles
+            </h2>
+            <Link
+              href="/achievements"
+              className="text-xs font-semibold text-primary hover:underline"
+            >
+              voir tout
+            </Link>
+          </div>
+          <Card className="p-4">
+            <div className="flex items-center gap-4">
+              {recentAchievements.map((a) => (
+                <div key={a.id} className="flex flex-col items-center gap-1">
+                  <AchievementBadge achievement={a} unlocked size="md" />
+                  <span className="line-clamp-1 max-w-[80px] text-center text-[10px] text-muted-foreground">
+                    {a.title}
+                  </span>
+                </div>
+              ))}
+              <div className="ml-auto text-right">
+                <Trophy size={14} className="ml-auto text-primary" />
+                <p className="mt-1 text-xs font-semibold text-foreground">
+                  {unlockedAchievements.length} / 25
+                </p>
+              </div>
+            </div>
+          </Card>
+        </section>
+      )}
 
       <section className="mt-8">
         <div className="mb-3 flex items-center justify-between">
@@ -261,4 +348,35 @@ function greetingFor(d: Date): string {
   if (h < 12) return 'Bon matin';
   if (h < 18) return 'Bon après-midi';
   return 'Bonsoir';
+}
+
+function isoDay(d: Date): string {
+  return d.toISOString().slice(0, 10);
+}
+
+interface QuestContext {
+  dailyLessonsCount: number;
+  dailyDialoguesCount: number;
+  streak: number;
+  level: number;
+  lastActiveDay: string | null;
+  today: string;
+}
+
+/**
+ * Calcule la progression actuelle d'une quete journaliere.
+ * Note : reachLevel n'est pas trackee precisement (pas de baseline persistee).
+ */
+function questCurrent(quest: DailyQuest, ctx: QuestContext): number {
+  switch (quest.kind) {
+    case 'completeLessonCount':
+      return ctx.dailyLessonsCount;
+    case 'completeDialogueCount':
+      return ctx.dailyDialoguesCount;
+    case 'maintainStreak':
+      return ctx.lastActiveDay === ctx.today ? 1 : 0;
+    case 'reachLevel':
+      // Heuristique : on considere accompli si une action aujourd'hui a apporte du XP.
+      return ctx.dailyLessonsCount + ctx.dailyDialoguesCount > 0 ? 1 : 0;
+  }
 }

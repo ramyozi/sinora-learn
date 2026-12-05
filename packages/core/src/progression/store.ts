@@ -23,6 +23,10 @@ export interface ProgressionState {
   completedLessons: string[];
   completedDialogues: string[];
   unlockedAchievements: string[];
+  /** V2 : compteur de lecons terminees aujourd'hui (reset a chaque jour). */
+  dailyLessonsCount: number;
+  /** V2 : compteur de dialogues termines aujourd'hui (reset a chaque jour). */
+  dailyDialoguesCount: number;
   hydrated: boolean;
 }
 
@@ -34,6 +38,8 @@ const initialState: ProgressionState = {
   completedLessons: [],
   completedDialogues: [],
   unlockedAchievements: [],
+  dailyLessonsCount: 0,
+  dailyDialoguesCount: 0,
   hydrated: false,
 };
 
@@ -84,8 +90,20 @@ async function persist(state: ProgressionState): Promise<void> {
     completedLessons: state.completedLessons,
     completedDialogues: state.completedDialogues,
     unlockedAchievements: state.unlockedAchievements,
+    dailyLessonsCount: state.dailyLessonsCount,
+    dailyDialoguesCount: state.dailyDialoguesCount,
   };
   await dbSet(STORE, KEY, data);
+}
+
+/**
+ * Reset des compteurs journaliers si le jour a change depuis lastActiveDay.
+ * Retourne le state avec compteurs eventuellement remis a zero.
+ */
+function maybeResetDaily(state: ProgressionState): ProgressionState {
+  const today = isoDay();
+  if (state.lastActiveDay === today) return state;
+  return { ...state, dailyLessonsCount: 0, dailyDialoguesCount: 0 };
 }
 
 export const useProgression = create<ProgressionStore>((set, get) => ({
@@ -109,17 +127,24 @@ export const useProgression = create<ProgressionStore>((set, get) => ({
   },
 
   markLessonDone: async (lessonId, xp) => {
-    const current = get();
-    if (current.completedLessons.includes(lessonId)) {
+    const base = maybeResetDaily(get());
+    if (base.completedLessons.includes(lessonId)) {
+      const replay: ProgressionState = {
+        ...base,
+        dailyLessonsCount: base.dailyLessonsCount + 1,
+      };
+      set(replay);
+      await persist(replay);
       await get().addXp(Math.floor(xp / 3));
       await get().touchStreak();
       await get().detectAchievements();
       return;
     }
     const next: ProgressionState = {
-      ...current,
-      xp: current.xp + xp,
-      completedLessons: [...current.completedLessons, lessonId],
+      ...base,
+      xp: base.xp + xp,
+      completedLessons: [...base.completedLessons, lessonId],
+      dailyLessonsCount: base.dailyLessonsCount + 1,
     };
     next.level = levelFromXp(next.xp).level;
     set(next);
@@ -129,13 +154,14 @@ export const useProgression = create<ProgressionStore>((set, get) => ({
   },
 
   markDialogueDone: async (dialogueId, xp) => {
-    const current = get();
-    const already = current.completedDialogues.includes(dialogueId);
-    const nextDialogues = already ? current.completedDialogues : [...current.completedDialogues, dialogueId];
+    const base = maybeResetDaily(get());
+    const already = base.completedDialogues.includes(dialogueId);
+    const nextDialogues = already ? base.completedDialogues : [...base.completedDialogues, dialogueId];
     const next: ProgressionState = {
-      ...current,
-      xp: current.xp + (already ? Math.floor(xp / 3) : xp),
+      ...base,
+      xp: base.xp + (already ? Math.floor(xp / 3) : xp),
       completedDialogues: nextDialogues,
+      dailyDialoguesCount: base.dailyDialoguesCount + 1,
     };
     next.level = levelFromXp(next.xp).level;
     set(next);
