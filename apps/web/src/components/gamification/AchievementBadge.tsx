@@ -1,8 +1,28 @@
 'use client';
 
 import { motion } from 'framer-motion';
-import * as Icons from 'lucide-react';
-import type { LucideIcon } from 'lucide-react';
+import {
+  Award,
+  BookOpen,
+  Car,
+  Check,
+  CheckCheck,
+  Coffee,
+  Crown,
+  Flame,
+  GraduationCap,
+  Layers,
+  MapPin,
+  MessageCircle,
+  MessagesSquare,
+  Plane,
+  ShoppingBag,
+  Sparkles,
+  Star,
+  TrendingUp,
+  Trophy,
+  type LucideIcon,
+} from 'lucide-react';
 import type { Achievement } from '@sinora-learn/core';
 
 import { cn } from '@/lib/utils';
@@ -28,6 +48,32 @@ const SIZE_MAP = {
   lg: { box: 80, icon: 38 },
 };
 
+/**
+ * Map explicite des icones utilisees par le catalog d'achievements.
+ * Permet le tree-shaking de lucide-react au build.
+ */
+const ICON_MAP: Record<string, LucideIcon> = {
+  Award,
+  BookOpen,
+  Car,
+  Check,
+  CheckCheck,
+  Coffee,
+  Crown,
+  Flame,
+  GraduationCap,
+  Layers,
+  MapPin,
+  MessageCircle,
+  MessagesSquare,
+  Plane,
+  ShoppingBag,
+  Sparkles,
+  Star,
+  TrendingUp,
+  Trophy,
+};
+
 export function AchievementBadge({
   achievement,
   unlocked = false,
@@ -36,7 +82,7 @@ export function AchievementBadge({
 }: Props) {
   const dims = SIZE_MAP[size];
   const palette = TONE_STYLES[achievement.tone];
-  const IconCmp = (Icons as unknown as Record<string, LucideIcon>)[achievement.icon] ?? Icons.Trophy;
+  const IconCmp = ICON_MAP[achievement.icon] ?? Trophy;
 
   return (
     <motion.div
