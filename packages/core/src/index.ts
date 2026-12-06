@@ -6,3 +6,4 @@ export * from './progression';
 export * from './profile';
 export * from './writing';
 export * from './quiz';
+export * from './gamification';
