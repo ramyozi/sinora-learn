@@ -2,7 +2,7 @@
 
 import { useEffect, useMemo, useState } from 'react';
 import Link from 'next/link';
-import { ArrowRight, Flame, Sparkles, Check, PenLine, Trophy } from 'lucide-react';
+import { ArrowRight, Flame, Sparkles, Check, PenLine, Trophy, Route } from 'lucide-react';
 import {
   stats as srsStats,
   useProfile,
@@ -150,6 +150,16 @@ export default function HomePage() {
               eyebrow="Écriture"
               title="Tracer les caractères"
               subtitle="HSK1, mode trace ou challenge"
+            />
+          </Link>
+
+          <Link href="/paths" className="block">
+            <ActionCard
+              accent="accent"
+              icon={<Route size={16} aria-hidden />}
+              eyebrow="Parcours"
+              title="Suivre un parcours"
+              subtitle="Travail guide chapitre par chapitre"
             />
           </Link>
 
