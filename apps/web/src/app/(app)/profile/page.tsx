@@ -17,6 +17,7 @@ import { Badge } from '@/components/ui/badge';
 import { ThemeSwitcher } from '@/components/ThemeSwitcher';
 import { AudioSettings } from '@/components/tts/AudioSettings';
 import { QuizModeSelector } from '@/components/settings/QuizModeSelector';
+import { CompactModeToggle } from '@/components/settings/CompactModeToggle';
 
 export default function ProfilePage() {
   const router = useRouter();
@@ -123,6 +124,13 @@ export default function ProfilePage() {
             dataset HSK1 du module écriture.
           </p>
           <QuizModeSelector />
+        </Card>
+
+        <Card className="p-5 md:col-span-2">
+          <h2 className="mb-3 text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+            Affichage
+          </h2>
+          <CompactModeToggle />
         </Card>
 
         <Card className="p-5 md:col-span-2">

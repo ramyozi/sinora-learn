@@ -32,6 +32,8 @@ export interface ProfileState {
   favoriteCity: string | null;
   style: LearnerStyle | null;
   quizMode: QuizMode;
+  /** V2 : densite augmentee, animations reduites. */
+  compactMode: boolean;
   createdAt: string | null;
 }
 
@@ -45,6 +47,7 @@ const initialState: ProfileState = {
   favoriteCity: null,
   style: null,
   quizMode: 'comprehension',
+  compactMode: false,
   createdAt: null,
 };
 
@@ -66,6 +69,7 @@ async function persist(state: ProfileState): Promise<void> {
     favoriteCity: state.favoriteCity,
     style: state.style,
     quizMode: state.quizMode,
+    compactMode: state.compactMode,
     createdAt: state.createdAt,
   };
   await dbSet(STORE, KEY, data);
