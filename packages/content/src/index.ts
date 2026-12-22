@@ -65,6 +65,15 @@ export {
   getCharacter,
   MEI,
 } from './characters';
+
+export {
+  PATHS,
+  PATH_BY_ID,
+  PATH_BY_SLUG,
+  TRAVEL_SURVIVAL_PATH,
+  HSK1_FOUNDATIONS_PATH,
+} from './paths';
+export type { LearningPath, PathChapter, PathUnit, PathId } from './paths';
 export type {
   Character,
   CharacterId,
