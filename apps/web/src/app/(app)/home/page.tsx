@@ -33,6 +33,7 @@ export default function HomePage() {
   const name = useProfile((s) => s.displayName);
   const goal = useProfile((s) => s.dailyGoalMinutes);
   const createdAt = useProfile((s) => s.createdAt);
+  const compact = useProfile((s) => s.compactMode);
   const {
     xp,
     level,
@@ -73,8 +74,13 @@ export default function HomePage() {
   const featuredDialogue = DIALOGUES[0];
 
   return (
-    <div className="pt-[calc(var(--safe-top)+1.5rem)] md:pt-10">
-      <header className="mb-6 flex items-end justify-between">
+    <div
+      className={cn(
+        'pt-[calc(var(--safe-top)+1.5rem)] md:pt-10',
+        compact && 'pt-[calc(var(--safe-top)+0.75rem)] md:pt-6',
+      )}
+    >
+      <header className={cn('mb-6 flex items-end justify-between', compact && 'mb-3')}>
         <div className="flex flex-col gap-1">
           <span className="text-sm font-medium text-muted-foreground">{greeting}</span>
           {name ? (
@@ -114,7 +120,7 @@ export default function HomePage() {
         </div>
       </Card>
 
-      <section className="mt-8">
+      <section className={cn('mt-8', compact && 'mt-4')}>
         <h2 className="mb-3 text-xs font-semibold uppercase tracking-wider text-muted-foreground">
           À faire maintenant
         </h2>
@@ -177,7 +183,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="mt-8">
+      <section className={cn('mt-8', compact && 'mt-4')}>
         <div className="mb-3 flex items-center justify-between">
           <h2 className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
             Quetes du jour
@@ -205,7 +211,7 @@ export default function HomePage() {
       </section>
 
       {recentAchievements.length > 0 && (
-        <section className="mt-8">
+        <section className={cn('mt-8', compact && 'mt-4')}>
           <div className="mb-3 flex items-center justify-between">
             <h2 className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
               Dernieres medailles
@@ -238,7 +244,7 @@ export default function HomePage() {
         </section>
       )}
 
-      <section className="mt-8">
+      <section className={cn('mt-8', compact && 'mt-4')}>
         <div className="mb-3 flex items-center justify-between">
           <h2 className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
             Cap journalier
@@ -265,7 +271,7 @@ export default function HomePage() {
         </Card>
       </section>
 
-      <section className="mt-8">
+      <section className={cn('mt-8', compact && 'mt-4')}>
         <div className="mb-3 flex items-center justify-between">
           <h2 className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
             Toutes les leçons
@@ -274,7 +280,12 @@ export default function HomePage() {
             voir tout
           </Link>
         </div>
-        <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
+        <div
+          className={cn(
+            'grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4',
+            compact && 'gap-2 sm:grid-cols-4 lg:grid-cols-6',
+          )}
+        >
           {LESSONS.map((l) => {
             const done = completedLessons.includes(l.id);
             return (
