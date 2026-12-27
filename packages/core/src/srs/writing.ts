@@ -145,3 +145,52 @@ export async function writingStats(now: Date = new Date()): Promise<WritingStats
     { total: 0, newCount: 0, learning: 0, review: 0, dueNow: 0, averageScore } as WritingStats,
   );
 }
+
+/**
+ * Stats etendues V2 : maitrise, faiblesses, total reviews.
+ *
+ * `mastered` : caracteres avec lastScore >= 85 (consideres fluents).
+ * `weak`     : caracteres avec lastScore < 50 apres au moins 1 review.
+ * `totalReviews` : somme des `reps` FSRS sur toutes les cards.
+ */
+export interface ExtendedWritingStats extends WritingStats {
+  mastered: number;
+  weak: number;
+  totalReviews: number;
+  weakHanziIds: string[];
+  masteredHanziIds: string[];
+}
+
+export async function extendedWritingStats(
+  now: Date = new Date(),
+): Promise<ExtendedWritingStats> {
+  const cards = await allWritingCards();
+  const base = await writingStats(now);
+  let mastered = 0;
+  let weak = 0;
+  let totalReviews = 0;
+  const weakHanziIds: string[] = [];
+  const masteredHanziIds: string[] = [];
+
+  for (const c of cards) {
+    totalReviews += c.card.reps ?? 0;
+    if (typeof c.lastScore === 'number') {
+      if (c.lastScore >= 85) {
+        mastered += 1;
+        masteredHanziIds.push(c.characterId);
+      } else if (c.lastScore < 50 && (c.card.reps ?? 0) >= 1) {
+        weak += 1;
+        weakHanziIds.push(c.characterId);
+      }
+    }
+  }
+
+  return {
+    ...base,
+    mastered,
+    weak,
+    totalReviews,
+    weakHanziIds,
+    masteredHanziIds,
+  };
+}
